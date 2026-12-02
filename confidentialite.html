@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Politique de confidentialité – Depth Blitz</title>
+  <meta name="db-title-fr" content="Politique de confidentialité – Depth Blitz">
+  <meta name="db-title-en" content="Privacy policy – Depth Blitz">
+  <meta name="description" content="Politique de confidentialité du jeu mobile Depth Blitz.">
+  <meta name="theme-color" content="#0f4a86">
+  <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <script src="assets/js/config.js?v=5"></script>
+  <script src="assets/js/site.js?v=4"></script>
+</head>
+<body>
+  <canvas id="plancton" aria-hidden="true"></canvas>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="index.html">DEPTH <b>BLITZ</b></a>
+      <button class="lang" type="button">EN</button>
+    </div>
+  </header>
+
+  <!--
+    Texte fidele au jeu tel qu'il est le 24/11/2026 (verifie dans le projet, cs:809 et suivants) : jeu en ligne par
+    Firebase (Authentication anonyme + Cloud Firestore, base "eur3" en Europe, Google Analytics desactive dans le
+    manifeste), classements, amis, demandes, cadeaux, blocage, signalements, sauvegarde en ligne, suppression du compte
+    dans le jeu. AUCUNE bibliotheque de publicite, d'achats integres, de statistiques ni de rapport de plantage.
+    A METTRE A JOUR AVANT toute version qui ajoute : publicite (AdMob, LevelPlay...), achats, statistiques, Crashlytics,
+    Google Play Jeux, App Check (Play Integrity), version iOS (Game Center). La fiche "Securite des donnees" de la Play
+    Console doit dire la meme chose que cette page.
+    Champs entre crochets : remplis par assets/js/config.js (data-cfg).
+  -->
+  <main class="doc wrap">
+    <div class="paper">
+      <a class="back" href="index.html">← <span lang="fr">Retour au site</span><span lang="en">Back to the site</span></a>
+
+      <!-- ================= FRANCAIS ================= -->
+      <div lang="fr">
+        <h1>Politique de confidentialité</h1>
+        <p class="date">Dernière mise à jour : <span data-cfg="lastUpdate">24/11/2026</span></p>
+
+        <p class="note">En bref : <strong>pas de compte à créer, pas de nom, pas d'adresse e-mail, pas de publicité, pas de statistiques.</strong> Pour les classements, les amis et la sauvegarde en ligne, le jeu crée un compte anonyme. Tu peux le supprimer à tout moment depuis le jeu.</p>
+
+        <h2>Qui sommes-nous ?</h2>
+        <p>Depth Blitz est un jeu mobile édité par <span data-cfg="editorName">l'éditeur indiqué dans les mentions légales</span> (voir les <a href="mentions-legales.html">mentions légales</a>), responsable du traitement des données décrites ici. Pour toute question : <a href="contact.html" data-cfg-mail><span data-cfg="email">page Contact</span></a>.</p>
+
+        <h2>Ce qui reste sur ton téléphone</h2>
+        <p>Le jeu enregistre dans le stockage de l'application, sur ton appareil :</p>
+        <ul>
+          <li>ta progression (records, zones, boss, créatures scannées, missions, défis), tes monnaies du jeu, tes améliorations et ta personnalisation ;</li>
+          <li>tes réglages (son, vibrations, langue, contrôles, fluidité, mode nuit) ;</li>
+          <li>ton <strong>année de naissance</strong>, demandée au premier lancement pour adapter le jeu à ton âge : elle n'est <strong>jamais envoyée</strong> en ligne.</li>
+        </ul>
+
+        <h2>Ce qui est enregistré en ligne</h2>
+        <p>Quand le téléphone a accès à Internet, le jeu se connecte à nos serveurs (service Firebase de Google, voir plus bas) avec un compte <strong>anonyme</strong> créé automatiquement. Sont enregistrés :</p>
+        <ul>
+          <li><strong>un identifiant de compte</strong> tiré au hasard, qui ne révèle pas qui tu es ;</li>
+          <li><strong>ton pseudo</strong> (au hasard au départ, modifiable dans le jeu) et ton <strong>code ami</strong> ;</li>
+          <li><strong>ton profil public</strong> : sous-marin équipé et son apparence, statistiques de ta fiche (parties, distance, boss, ennemis), date d'inscription et date de ton dernier passage (la pastille « en ligne » chez tes amis) ;</li>
+          <li><strong>tes records</strong> (de tous les temps et de chaque semaine) et l'heure de début de tes parties, qui sert à vérifier les records (anti-triche) ;</li>
+          <li><strong>tes amis</strong>, tes demandes d'ami, les cadeaux échangés et les joueurs que tu as bloqués ;</li>
+          <li><strong>les signalements</strong> que tu envoies (le joueur signalé et le motif choisi) ;</li>
+          <li><strong>ta sauvegarde en ligne</strong> : une copie de ta progression (sans tes réglages ni ton année de naissance), un identifiant tiré au hasard pour ton téléphone, ton temps de jeu total et un compteur d'anomalies (parties impossibles, sauvegarde modifiée) qui sert à repérer la triche.</li>
+        </ul>
+        <p>Pour fonctionner, le service reçoit aussi des données techniques de connexion (adresse IP, date et heure), traitées par Google.</p>
+        <p><strong>Sans réseau</strong>, tu peux jouer normalement : ta progression et tes records sont gardés sur le téléphone et envoyés au retour de la connexion.</p>
+
+        <h2>Qui voit quoi ?</h2>
+        <ul>
+          <li><strong>Les autres joueurs</strong> voient ton pseudo, ton profil public, tes records, ta place dans les classements et, s'ils sont tes amis, si tu es en ligne.</li>
+          <li><strong>Toi seul</strong> vois ta liste d'amis, tes demandes, tes cadeaux, tes joueurs bloqués et ta sauvegarde (un ami peut seulement savoir qu'il est dans ta liste).</li>
+          <li><strong>Nous</strong> lisons les signalements et pouvons consulter les données en cas de triche ou d'abus (par exemple pour bannir un tricheur des classements).</li>
+        </ul>
+
+        <h2>Pourquoi ?</h2>
+        <ul>
+          <li>Faire fonctionner les fonctions en ligne que tu utilises : classements, amis, cadeaux, sauvegarde (exécution du service que tu demandes).</li>
+          <li>Garder des classements justes et protéger les joueurs : anti-triche, blocage, signalements, modération (notre intérêt légitime).</li>
+        </ul>
+        <p>Tes données ne servent ni à la publicité, ni au profilage, et ne sont ni vendues ni louées.</p>
+
+        <h2>Ce que le jeu ne fait pas</h2>
+        <ul>
+          <li>pas de nom, pas d'adresse e-mail, pas de numéro de téléphone demandés ;</li>
+          <li>pas de publicité et pas d'identifiant publicitaire ;</li>
+          <li>pas d'achat intégré ;</li>
+          <li>pas de mesure d'audience, pas de statistiques d'utilisation, pas de rapport de plantage (Google Analytics est désactivé) ;</li>
+          <li>pas de discussion entre joueurs ;</li>
+          <li>pas de géolocalisation, pas d'accès à tes contacts, photos, micro ou caméra ;</li>
+          <li>pas de suivi entre applications.</li>
+        </ul>
+
+        <h2>Services tiers et hébergement</h2>
+        <ul>
+          <li><strong>Firebase</strong> (Google Ireland Limited et Google LLC) héberge la base du jeu (Cloud Firestore, serveurs en <strong>Europe</strong> : Belgique et Pays-Bas) et gère les comptes anonymes (Firebase Authentication). Google agit pour notre compte, selon ses <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">engagements de confidentialité</a>. Certaines données de connexion peuvent être traitées hors de l'Union européenne, avec les garanties prévues par le RGPD (clauses contractuelles types de la Commission européenne).</li>
+          <li><strong>Google Play</strong> distribue le jeu : téléchargement, mises à jour et avis passent par Google, selon sa propre <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">politique de confidentialité</a>.</li>
+          <li>Le jeu est réalisé avec le moteur <strong>Unity</strong> ; ses services en ligne (statistiques, rapports de plantage, publicité) ne sont pas activés.</li>
+        </ul>
+
+        <h2>Combien de temps ?</h2>
+        <ul>
+          <li>Tes données en ligne sont gardées tant que ton compte existe, et effacées dès que tu le supprimes.</li>
+          <li>Les signalements que tu as envoyés sont gardés au plus 12 mois pour la modération ; ils ne contiennent que des identifiants techniques et le motif.</li>
+          <li>Les données sur ton téléphone restent jusqu'à ce que tu supprimes ton compte ou le jeu.</li>
+        </ul>
+
+        <h2>Enfants</h2>
+        <p>Le jeu demande l'année de naissance au premier lancement ; elle reste sur le téléphone. Avant 13 ans : pas d'amis, pas de demandes ni de cadeaux, et seulement un pseudo tiré au hasard. Le compte anonyme, les records et la sauvegarde en ligne servent uniquement au fonctionnement du jeu, jamais à la publicité.</p>
+
+        <h2>Supprimer tes données</h2>
+        <ul>
+          <li><strong>Dans le jeu</strong> : Paramètres → MON COMPTE → SUPPRIMER MON COMPTE. Tout est effacé immédiatement, en ligne et sur le téléphone.</li>
+          <li><strong>Sans le jeu</strong> : voir la page <a href="suppression-compte.html">Supprimer mon compte</a> (demande par e-mail, traitée sous 30 jours au plus).</li>
+        </ul>
+        <p>Désinstaller le jeu efface les données du téléphone, mais pas ton compte en ligne : pense à le supprimer d'abord depuis le jeu.</p>
+
+        <h2>Tes droits</h2>
+        <p>Le Règlement général sur la protection des données (RGPD) te donne le droit d'accéder à tes données, de les rectifier (ton pseudo se change dans le jeu), de les effacer, de t'opposer à leur traitement, d'en limiter l'usage et de les récupérer. Écris-nous en indiquant ton pseudo et ton code ami (Paramètres → MON COMPTE) pour que nous retrouvions ton compte anonyme. Tu peux aussi saisir la <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.</p>
+
+        <h2>Ce site web</h2>
+        <p>Ce site n'utilise pas de cookie, pas de statistiques et ne charge aucun service tiers (polices et images sont hébergées avec le site). Seul ton choix de langue (FR/EN) est mémorisé dans ton navigateur, pour l'afficher à ta prochaine visite. L'hébergeur du site peut conserver des journaux techniques (adresse IP, date) pour sa sécurité ; voir les <a href="mentions-legales.html">mentions légales</a>.</p>
+
+        <h2>Modifications</h2>
+        <p>Si une future version ajoute de la publicité, des achats, des statistiques ou la connexion à Google Play Jeux, cette politique sera mise à jour <strong>avant</strong> la sortie de cette version, avec les services utilisés et les données concernées. La date en haut de page indique la dernière modification.</p>
+      </div>
+
+      <!-- ================= ENGLISH ================= -->
+      <div lang="en">
+        <h1>Privacy policy</h1>
+        <p class="date">Last updated: <span data-cfg="lastUpdate">24/11/2026</span></p>
+
+        <p class="note">In short: <strong>no account to create, no name, no email address, no ads, no analytics.</strong> For leaderboards, friends and the online save, the game creates an anonymous account. You can delete it at any time from the game.</p>
+
+        <h2>Who we are</h2>
+        <p>Depth Blitz is a mobile game published by <span data-cfg="editorName">the publisher named in the legal notice</span> (see the <a href="mentions-legales.html">legal notice</a>), the controller of the data described here. For any question: <a href="contact.html" data-cfg-mail><span data-cfg="email">Contact page</span></a>.</p>
+
+        <h2>What stays on your phone</h2>
+        <p>The game saves in the app's storage, on your device:</p>
+        <ul>
+          <li>your progress (records, zones, bosses, scanned creatures, missions, challenges), your in-game currencies, upgrades and customization;</li>
+          <li>your settings (sound, vibration, language, controls, frame rate, night mode);</li>
+          <li>your <strong>birth year</strong>, asked at first launch to adapt the game to your age: it is <strong>never sent</strong> online.</li>
+        </ul>
+
+        <h2>What is saved online</h2>
+        <p>When the phone has Internet access, the game connects to our servers (Google's Firebase service, see below) with an <strong>anonymous</strong> account created automatically. We save:</p>
+        <ul>
+          <li><strong>an account identifier</strong> picked at random, which does not reveal who you are;</li>
+          <li><strong>your player name</strong> (random at first, editable in the game) and your <strong>friend code</strong>;</li>
+          <li><strong>your public profile</strong>: equipped submarine and its look, profile stats (runs, distance, bosses, enemies), sign-up date and the date you were last seen (the "online" dot your friends see);</li>
+          <li><strong>your records</strong> (all-time and weekly) and the start time of your runs, used to check records (anti-cheat);</li>
+          <li><strong>your friends</strong>, friend requests, exchanged gifts and the players you blocked;</li>
+          <li><strong>the reports</strong> you send (the reported player and the chosen reason);</li>
+          <li><strong>your online save</strong>: a copy of your progress (without your settings or birth year), a random identifier for your phone, your total play time and an anomaly counter (impossible runs, edited save) used to spot cheating.</li>
+        </ul>
+        <p>To work, the service also receives technical connection data (IP address, date and time), processed by Google.</p>
+        <p><strong>Offline</strong>, you can play normally: your progress and records stay on the phone and are sent when you are back online.</p>
+
+        <h2>Who sees what?</h2>
+        <ul>
+          <li><strong>Other players</strong> see your player name, public profile, records, leaderboard rank and, if they are your friends, whether you are online.</li>
+          <li><strong>Only you</strong> see your friend list, requests, gifts, blocked players and save (a friend can only know they are in your list).</li>
+          <li><strong>We</strong> read reports and may look at data in case of cheating or abuse (for example to ban a cheater from the leaderboards).</li>
+        </ul>
+
+        <h2>Why?</h2>
+        <ul>
+          <li>To run the online features you use: leaderboards, friends, gifts, save (performance of the service you ask for).</li>
+          <li>To keep leaderboards fair and protect players: anti-cheat, blocking, reports, moderation (our legitimate interest).</li>
+        </ul>
+        <p>Your data is not used for advertising or profiling, and is never sold or rented.</p>
+
+        <h2>What the game does not do</h2>
+        <ul>
+          <li>no name, email address or phone number asked;</li>
+          <li>no advertising and no advertising ID;</li>
+          <li>no in-app purchases;</li>
+          <li>no analytics, no usage statistics, no crash reporting (Google Analytics is disabled);</li>
+          <li>no chat between players;</li>
+          <li>no location, no access to your contacts, photos, microphone or camera;</li>
+          <li>no cross-app tracking.</li>
+        </ul>
+
+        <h2>Third-party services and hosting</h2>
+        <ul>
+          <li><strong>Firebase</strong> (Google Ireland Limited and Google LLC) hosts the game's database (Cloud Firestore, servers in <strong>Europe</strong>: Belgium and the Netherlands) and manages anonymous accounts (Firebase Authentication). Google acts on our behalf, under its <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">privacy commitments</a>. Some connection data may be processed outside the European Union, with the safeguards required by the GDPR (European Commission standard contractual clauses).</li>
+          <li><strong>Google Play</strong> distributes the game: downloads, updates and reviews go through Google, under its own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</li>
+          <li>The game is made with the <strong>Unity</strong> engine; its online services (analytics, crash reporting, ads) are not enabled.</li>
+        </ul>
+
+        <h2>How long?</h2>
+        <ul>
+          <li>Your online data is kept as long as your account exists, and erased as soon as you delete it.</li>
+          <li>Reports you sent are kept for at most 12 months for moderation; they only contain technical identifiers and the reason.</li>
+          <li>Data on your phone stays until you delete your account or the game.</li>
+        </ul>
+
+        <h2>Children</h2>
+        <p>The game asks for the birth year at first launch; it stays on the phone. Under 13: no friends, no requests or gifts, and only a random player name. The anonymous account, records and online save are only used to run the game, never for advertising.</p>
+
+        <h2>Deleting your data</h2>
+        <ul>
+          <li><strong>In the game</strong>: Settings → MY ACCOUNT → DELETE MY ACCOUNT. Everything is erased immediately, online and on the phone.</li>
+          <li><strong>Without the game</strong>: see the <a href="suppression-compte.html">Delete my account</a> page (request by email, handled within 30 days at most).</li>
+        </ul>
+        <p>Uninstalling the game erases the phone's data, but not your online account: delete it from the game first.</p>
+
+        <h2>Your rights</h2>
+        <p>The EU General Data Protection Regulation (GDPR) gives you the right to access your data, correct it (your player name can be changed in the game), erase it, object to its processing, restrict its use and receive a copy. Write to us with your player name and friend code (Settings → MY ACCOUNT) so we can find your anonymous account. You can also contact the French data protection authority, the <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.</p>
+
+        <h2>This website</h2>
+        <p>This site uses no cookies, no analytics and loads no third-party service (fonts and images are hosted with the site). Only your language choice (FR/EN) is remembered in your browser, to show it on your next visit. The site host may keep technical logs (IP address, date) for security; see the <a href="mentions-legales.html">legal notice</a>.</p>
+
+        <h2>Changes</h2>
+        <p>If a future version adds advertising, purchases, analytics or Google Play Games sign-in, this policy will be updated <strong>before</strong> that version is released, listing the services used and the data involved. The date at the top shows the latest change.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>© <span data-year>2026</span> Depth Blitz · Ordness</div>
+      <nav aria-label="Liens">
+        <a href="index.html"><span lang="fr">Accueil</span><span lang="en">Home</span></a>
+        <a href="suppression-compte.html"><span lang="fr">Supprimer mon compte</span><span lang="en">Delete my account</span></a>
+        <a href="mentions-legales.html"><span lang="fr">Mentions légales</span><span lang="en">Legal notice</span></a>
+        <a href="credits.html"><span lang="fr">Crédits</span><span lang="en">Credits</span></a>
+        <a href="contact.html">Contact</a>
+        <a href="https://portfolio.depthblitz.fr">Portfolio</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# app-ads.txt de Depth Blitz
+# Le jeu n'affiche pas encore de publicite : ce fichier est vide expres.
+# Le jour ou une regie est ajoutee (AdMob, Unity LevelPlay...), coller ici la ligne qu'elle fournit, par exemple
+# pour AdMob :  google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Le fichier doit rester a la RACINE du domaine declare dans la fiche Google Play (https://ton-domaine/app-ads.txt).

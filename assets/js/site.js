@@ -1,0 +1,149 @@
+// Depth Blitz - site : langue FR/EN, reglages (config.js), jauge de profondeur, plancton lumineux.
+(function () {
+  var cfg = window.DB_CONFIG || {};
+  var root = document.documentElement;
+
+  // ---------- langue : ?lang=en (le jeu l'ajoute), puis le choix memorise, puis la langue du navigateur ----------
+  function store(get, value) {
+    try { if (get) return localStorage.getItem("db_lang"); localStorage.setItem("db_lang", value); } catch (e) { return null; }
+    return null;
+  }
+  var params = new URLSearchParams(location.search);
+  var lang = params.get("lang");
+  if (lang !== "fr" && lang !== "en") lang = store(true);
+  if (lang !== "fr" && lang !== "en") lang = (navigator.language || "fr").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+
+  function applyLang(l) {
+    root.setAttribute("data-lang", l);
+    root.setAttribute("lang", l);
+    var t = document.querySelector("meta[name='db-title-" + l + "']");
+    if (t) document.title = t.content;
+    var b = document.querySelector(".lang");
+    if (b) b.textContent = l === "fr" ? "EN" : "FR";
+    if (b) b.setAttribute("aria-label", l === "fr" ? "Switch to English" : "Passer en français");
+  }
+  applyLang(lang);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    applyLang(lang);
+    var b = document.querySelector(".lang");
+    if (b) b.addEventListener("click", function () {
+      lang = lang === "fr" ? "en" : "fr";
+      store(false, lang);
+      applyLang(lang);
+    });
+
+    // ---------- reglages : textes et liens ----------
+    document.querySelectorAll("[data-cfg]").forEach(function (el) {
+      var v = cfg[el.getAttribute("data-cfg")];
+      if (v) el.textContent = v;
+    });
+    document.querySelectorAll("[data-cfg-mail]").forEach(function (el) {
+      if (cfg.email) { el.setAttribute("href", "mailto:" + cfg.email); el.hidden = false; }
+      else if (el.hasAttribute("data-hide-empty")) el.hidden = true;
+    });
+    document.querySelectorAll("[data-cfg-href]").forEach(function (el) {
+      var v = cfg[el.getAttribute("data-cfg-href")];
+      if (v) el.setAttribute("href", v);
+    });
+    document.querySelectorAll("[data-siret]").forEach(function (el) {
+      if (cfg.siret) el.textContent = cfg.siret;
+    });
+
+    // Boutons des stores (data-store = cle du lien dans config.js) : actifs seulement quand le lien existe
+    document.querySelectorAll("[data-store]").forEach(function (el) {
+      var url = cfg[el.getAttribute("data-store")];
+      if (url) {
+        el.setAttribute("href", url);
+        el.removeAttribute("aria-disabled");
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener");
+        el.querySelectorAll("[data-soon]").forEach(function (s) { s.hidden = true; });
+      } else {
+        el.addEventListener("click", function (e) { e.preventDefault(); });
+      }
+    });
+
+    // (ancienne page) Bouton Google Play : actif seulement quand le lien existe
+    document.querySelectorAll("[data-play]").forEach(function (el) {
+      if (cfg.playStoreUrl) {
+        el.setAttribute("href", cfg.playStoreUrl);
+        el.removeAttribute("aria-disabled");
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener");
+        el.querySelectorAll("[data-soon]").forEach(function (s) { s.hidden = true; });
+        el.querySelectorAll("[data-live]").forEach(function (s) { s.hidden = false; });
+      } else {
+        el.addEventListener("click", function (e) { e.preventDefault(); });
+      }
+    });
+
+    var y = document.querySelectorAll("[data-year]");
+    y.forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+    // ---------- jauge de profondeur : de 0 m (haut de page) a 3 000 m (bas) ----------
+    var jauge = document.querySelector(".jauge b");
+    if (jauge) {
+      var fmt = function (n) { return n.toLocaleString(lang === "fr" ? "fr-FR" : "en-US"); };
+      var maj = function () {
+        var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        var m = Math.round(Math.min(1, scrollY / max) * 3000 / 10) * 10;
+        jauge.textContent = fmt(m);
+      };
+      addEventListener("scroll", maj, { passive: true });
+      maj();
+    }
+
+    // ---------- bulles autour du sous-marin ----------
+    document.querySelectorAll("[data-bulles]").forEach(function (box) {
+      for (var i = 0; i < 9; i++) {
+        var s = document.createElement("span");
+        s.className = "bulle";
+        var d = 6 + Math.random() * 16;
+        s.style.width = s.style.height = d + "px";
+        s.style.left = 18 + Math.random() * 64 + "%";
+        s.style.bottom = 8 + Math.random() * 30 + "%";
+        s.style.animationDelay = (Math.random() * 7).toFixed(2) + "s";
+        s.style.animationDuration = (5 + Math.random() * 4).toFixed(2) + "s";
+        box.appendChild(s);
+      }
+    });
+
+    plancton();
+  });
+
+  // ---------- plancton bioluminescent (fond) ----------
+  function plancton() {
+    var c = document.getElementById("plancton");
+    if (!c || !c.getContext) return;
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var ctx = c.getContext("2d");
+    var pts = [], W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1);
+    function size() {
+      W = c.clientWidth; H = c.clientHeight;
+      c.width = W * dpr; c.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(90, W * H / 14000));
+      pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, r: 0.6 + Math.random() * 2.2, v: 0.08 + Math.random() * 0.3, p: Math.random() * 6.28, h: Math.random() < 0.18 });
+    }
+    function frame(t) {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < pts.length; i++) {
+        var q = pts[i];
+        if (!reduce) { q.y -= q.v; q.x += Math.sin(t / 1800 + q.p) * 0.15; if (q.y < -6) { q.y = H + 6; q.x = Math.random() * W; } }
+        var a = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t / 900 + q.p * 3));
+        ctx.beginPath();
+        ctx.fillStyle = q.h ? "rgba(255,212,59," + a * 0.8 + ")" : "rgba(127,233,255," + a + ")";
+        ctx.shadowColor = q.h ? "rgba(255,212,59,0.8)" : "rgba(70,240,216,0.9)";
+        ctx.shadowBlur = 8;
+        ctx.arc(q.x, q.y, q.r, 0, 6.283);
+        ctx.fill();
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    size();
+    addEventListener("resize", size);
+    requestAnimationFrame(frame);
+  }
+})();
