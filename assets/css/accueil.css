@@ -24,16 +24,6 @@ body.accueil {
 .accueil main, .accueil footer { position: relative; z-index: 2; }
 html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 
-/* icone d'application (le CLASSIC dans un carre arrondi) */
-.appicon {
-  position: relative; display: inline-grid; place-items: center; flex: none; overflow: hidden;
-  width: 40px; height: 40px; border-radius: 24%;
-  background: radial-gradient(circle at 30% 25%, #9fe0ff, #2f86ec 55%, #164a98);
-  border: 2px solid #fff; box-shadow: 0 3px 0 rgba(0, 20, 60, 0.45);
-}
-.appicon img { width: 96%; height: 96%; object-fit: contain; margin-top: 4%; }
-.appicon.grand { width: 104px; height: 104px; border-width: 4px; box-shadow: 0 7px 0 #123f8f, 0 16px 26px rgba(0, 10, 40, 0.4); }
-
 /* titres facon jeu : blanc, contour bleu nuit, ombre decalee vers le bas */
 .accueil h2, .biome h3, .devise {
   color: #fff;
@@ -62,40 +52,27 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 }
 .mini-dl:active { transform: translateY(2px); box-shadow: 0 2px 0 #c4511a; }
 @media (max-width: 900px) { .menu { display: none; } }
-@media (max-width: 420px) { .marque .mot { display: none; } .barre .wrap { gap: 8px; } }
+@media (max-width: 420px) { .marque .mot { height: 30px; } .barre .wrap { gap: 8px; } }
 
 /* ===================== HERO ===================== */
 .ouverture { padding-top: calc(var(--barre-h) + env(safe-area-inset-top, 0px) + 12px); padding-bottom: clamp(36px, 6vw, 70px); }
+/* OMEGA (03/12, demande de Paul) : plus de rendu du sous-marin ; le hero est centré sur une colonne */
 .hero-grille {
   min-height: min(calc(100svh - var(--barre-h) - 20px), 820px);
-  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: center; gap: clamp(16px, 3vw, 40px);
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; justify-items: center; text-align: center;
 }
-.hero-texte { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+.hero-texte { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
 .hero-logo { margin: 0; line-height: 0; }
 .hero-logo img { width: min(540px, 100%, calc(34svh * 1.625)); height: auto; filter: drop-shadow(0 14px 18px rgba(0, 20, 60, 0.4)); animation: logo-in 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.2) both; }
 @keyframes logo-in { from { transform: translateY(-30px) scale(0.92); opacity: 0; } to { transform: none; opacity: 1; } }
 .devise { margin: -4px 0 0; font: 800 clamp(1.05rem, 2vw, 1.35rem)/1.1 var(--title); letter-spacing: 0.08em; }
 .pitch { margin: 0; max-width: 32em; font-size: clamp(1.02rem, 1.6vw, 1.18rem); line-height: 1.55; color: var(--texte); }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; list-style: none; }
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 2px 0 0; padding: 0; list-style: none; }
 .tags li { font: 800 0.72rem/1 var(--title); letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 11px 6px; border-radius: 999px; background: rgba(4, 24, 60, 0.4); border: 1.5px solid rgba(255, 255, 255, 0.35); }
 
-.hero-visuel { position: relative; aspect-ratio: 1; width: 100%; max-width: 520px; min-width: 0; min-height: 0; justify-self: center; }
-.hero-visuel .halo { position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 236, 140, 0.4), rgba(127, 233, 255, 0.18) 45%, transparent 70%); }
-.hero-visuel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: flotte 5.5s ease-in-out infinite; filter: drop-shadow(0 24px 30px rgba(0, 20, 60, 0.45)); }
-@keyframes flotte { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
-.bulle { position: absolute; bottom: 12%; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.7); background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.05) 45%); animation: monte 6s ease-in infinite; }
-.bulle.b1 { left: 18%; width: 18px; height: 18px; }
-.bulle.b2 { left: 30%; width: 10px; height: 10px; animation-delay: -2s; }
-.bulle.b3 { left: 74%; width: 14px; height: 14px; animation-delay: -4s; }
-.bulle.b4 { left: 84%; width: 8px; height: 8px; animation-delay: -1s; }
-@keyframes monte { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-340px); opacity: 0; } }
-
 @media (max-width: 960px) {
-  .hero-grille { grid-template-columns: 1fr; min-height: 0; text-align: center; gap: 10px; }
-  .hero-texte { align-items: center; }
+  .hero-grille { min-height: 0; }
   .hero-logo img { width: min(400px, 82vw, calc(26svh * 1.625)); }
-  .tags { justify-content: center; }
-  .hero-visuel { max-width: 300px; }
 }
 
 /* ===================== SECTIONS ===================== */
@@ -162,19 +139,19 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 
 /* la flotte : 7 socles */
 .quai { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
+/* OMEGA (03/12) : plus de rendu du sous-marin ; nom sur la plaque, puis l'icône du pouvoir en grand */
 .socle {
-  display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 6px 16px; border-radius: 22px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 18px 6px 18px; border-radius: 22px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--t) 22%, transparent), var(--panneau)); border: 1.5px solid var(--filet);
   transition: transform 0.2s, border-color 0.2s;
 }
 .socle:hover { transform: translateY(-6px); border-color: var(--t); }
-.socle .sm { width: 100%; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(0, 10, 30, 0.4)); }
 .plaque {
   font: 800 clamp(0.72rem, 1.1vw, 0.95rem)/1 var(--title); letter-spacing: 0.08em; padding: 6px 10px 5px; border-radius: 10px; color: #fff;
   background: linear-gradient(180deg, #ffe58a, #ffcf3a 50%, #e8a800); border: 2px solid #fff; box-shadow: 0 4px 0 #a87200; text-shadow: 0 2px 0 #7a4a00;
 }
-.pv { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font: 700 clamp(0.68rem, 1vw, 0.82rem)/1.2 var(--body); color: var(--doux); }
-.pv img { width: 40px; height: 40px; object-fit: contain; }
+.pv { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font: 700 clamp(0.72rem, 1vw, 0.86rem)/1.2 var(--body); color: var(--doux); }
+.pv img { width: clamp(52px, 5vw, 72px); height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 10, 30, 0.35)); }
 @media (max-width: 1100px) {
   .quai { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 2px 16px; scrollbar-width: thin; }
   .socle { flex: 0 0 min(42%, 190px); scroll-snap-align: start; }
@@ -192,12 +169,11 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 /* telecharger : panneau facon popup du jeu */
 .appel {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
-  max-width: 900px; margin: 50px auto 0; padding: 70px clamp(16px, 4vw, 48px) 46px;
+  max-width: 900px; margin: 0 auto; padding: 46px clamp(16px, 4vw, 48px) 46px;
   border-radius: 34px; border: 4px solid #fff;
   background: linear-gradient(180deg, #5cbcff 0%, #2f86ec 42%, #1f5fc8 100%);
   box-shadow: 0 10px 0 #123f8f, 0 26px 44px rgba(0, 10, 40, 0.45), inset 0 3px 0 rgba(255, 255, 255, 0.5);
 }
-.appel .appicon.grand { position: absolute; top: -52px; left: 50%; margin-left: -52px; }
 .appel h2 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); }
 .appel p { margin: 0 0 12px; color: #eaf6ff; font-size: 1.05rem; }
 
@@ -263,7 +239,7 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 .dl-mobile {
   position: fixed; z-index: 20; left: max(10px, env(safe-area-inset-left, 0px)); right: max(10px, env(safe-area-inset-right, 0px));
   bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-  display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border-radius: 20px; text-decoration: none; color: #fff;
+  display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 20px; text-decoration: none; color: #fff;
   background: rgba(6, 30, 70, 0.94); border: 2px solid rgba(255, 255, 255, 0.85); box-shadow: 0 10px 26px rgba(0, 8, 24, 0.5);
   animation: dl-in 0.3s ease both;
 }
@@ -274,5 +250,5 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 @media (min-width: 761px) { .dl-mobile { display: none !important; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-visuel img, .bulle, .mini-sonar i, .hero-logo img, .dl-mobile { animation: none; }
+  .mini-sonar i, .hero-logo img, .dl-mobile { animation: none; }
 }
