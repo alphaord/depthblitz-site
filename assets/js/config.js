@@ -4,7 +4,7 @@
 // ============================================================================================================
 window.DB_CONFIG = {
   // Adresse e-mail de contact / support (affichee sur Contact, Confidentialite, Mentions legales).
-  email: "",
+  email: "contact@depthblitz.fr",
 
   // Liens des stores, une fois le jeu publie : chaque bouton de l'accueil passe de "Bientot" a actif tout seul.
   playStoreUrl: "",          // Google Play (ex. "https://play.google.com/store/apps/details?id=...")
@@ -12,11 +12,11 @@ window.DB_CONFIG = {
   playPcUrl: "",             // Google Play Jeux sur PC (ex. "https://play.google.com/store/apps/details?id=...&hl=fr" ou la page Play Games)
 
   // Mentions legales (obligatoires en France pour un site edite par un entrepreneur) :
-  editorName: "",            // nom et prenom de l'entrepreneur (ou nom commercial)
+  editorName: "Paul Pouyadoux",            // nom et prenom de l'entrepreneur (ou nom commercial)
   editorStatus: "Entrepreneur individuel (micro-entreprise)",
-  editorAddress: "",         // adresse declaree (une domiciliation convient)
-  siret: "",                 // laisser vide tant que le numero n'est pas attribue -> "en cours d'immatriculation"
-  publicationDirector: "",   // en general la meme personne que editorName
+  editorAddress: "8 bis rue Abel, 75012 Paris, France",         // adresse declaree (une domiciliation convient)
+  siret: "132 584 590 00013 (RCS Paris 132 584 590)",                 // laisser vide tant que le numero n'est pas attribue -> "en cours d'immatriculation"
+  publicationDirector: "Paul Pouyadoux",   // en general la meme personne que editorName
 
   // Hebergeur du site (change si tu n'utilises pas GitHub Pages).
   hostName: "GitHub, Inc. (GitHub Pages)",
@@ -24,5 +24,5 @@ window.DB_CONFIG = {
   hostSite: "https://pages.github.com",
 
   // Date de mise a jour des pages legales.
-  lastUpdate: "24/11/2026",
+  lastUpdate: "06/12/2026",
 };

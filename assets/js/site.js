@@ -36,7 +36,7 @@
     // ---------- reglages : textes et liens ----------
     document.querySelectorAll("[data-cfg]").forEach(function (el) {
       var v = cfg[el.getAttribute("data-cfg")];
-      if (v) el.textContent = v;
+      if (v) { el.textContent = v; el.classList.remove("todo"); }
     });
     document.querySelectorAll("[data-cfg-mail]").forEach(function (el) {
       if (cfg.email) { el.setAttribute("href", "mailto:" + cfg.email); el.hidden = false; }
