@@ -1,6 +1,6 @@
 /* Accueil Depth Blitz v5 (07/12) : structure des sites de jeux mobiles (Brawl Stars, Alto's Odyssey, Monument Valley, Subway Surfers).
    Peu de texte : un titre court par section, une ligne au plus. L'œil va d'abord au logo, puis à la fiche de l'appli (icône + badges).
-   En-tete fixe (menu seul, pas de logo : il est déjà en grand dans le hero) -> hero centré (logo, devise, fiche appli) -> 6 captures -> bande-annonce -> mondes -> sous-marins
+   En-tete fixe (menu seul, pas de logo : il est déjà en grand dans le hero) -> hero centré (logo, fiche appli) -> 6 captures -> bande-annonce -> mondes -> sous-marins
    -> FAQ -> telecharger -> pied de page. Les visuels sont des cases vides tant que config.js ne dit pas qu'ils sont prêts.
    Fond : PatternWaves sur l'eau. Charge apres style.css. */
 
@@ -27,7 +27,7 @@ body.accueil {
 html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 
 /* titres facon jeu : blanc, contour bleu nuit, ombre decalee vers le bas */
-.accueil h2, .devise, .monde-nom, .wiki-titre {
+.accueil h2, .monde-nom, .wiki-titre {
   color: #fff;
   text-shadow: -2px 0 var(--encre-titre), 2px 0 var(--encre-titre), 0 -2px var(--encre-titre), 0 2px var(--encre-titre),
     -1.5px -1.5px var(--encre-titre), 1.5px -1.5px var(--encre-titre), -1.5px 1.5px var(--encre-titre), 1.5px 1.5px var(--encre-titre), 0 5px 0 var(--encre-titre);
@@ -54,7 +54,7 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 @media (max-width: 900px) { .menu { display: none; } }
 @media (max-width: 420px) { .barre .wrap { gap: 8px; } }
 
-/* ===================== HERO centré : logo, devise, phrase, puis la fiche de l'appli (icône + badges) ===================== */
+/* ===================== HERO centré : logo puis la fiche de l'appli (icône + badges) ===================== */
 .ouverture { padding-top: calc(var(--barre-h) + env(safe-area-inset-top, 0px) + 12px); padding-bottom: clamp(24px, 4vw, 44px); }
 .hero-grille {
   min-height: min(calc(100svh - var(--barre-h) - 20px), 800px);
@@ -64,14 +64,13 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 .hero-logo { margin: 0; line-height: 0; }
 .hero-logo img { width: min(500px, 100%, calc(32svh * 1.625)); height: auto; margin-inline: auto; filter: drop-shadow(0 14px 18px rgba(0, 20, 60, 0.4)); animation: logo-in 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.2) both; }
 @keyframes logo-in { from { transform: translateY(-30px) scale(0.92); opacity: 0; } to { transform: none; opacity: 1; } }
-.devise { margin: 0; font: 800 clamp(1.5rem, 2.8vw, 2.1rem)/1.1 var(--title); letter-spacing: 0.05em; }
 .pitch { margin: 0; max-width: 30em; font-size: clamp(1.02rem, 1.5vw, 1.15rem); line-height: 1.5; color: var(--texte); text-wrap: balance; }
 .mentions-achat { margin: 0; font-size: 0.8rem; color: var(--doux); opacity: 0.85; }
 
 /* La fiche de l'appli : ce qui doit attirer l'œil après le logo. Icône en grand, nom, faits, badges officiels, QR. */
 .fiche-app {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "icone infos qr" "dispo dispo qr";
-  align-items: center; gap: 14px 18px; width: min(620px, 100%); margin-top: 10px; text-align: left; padding: 18px 20px 18px 18px;
+  align-items: center; gap: 14px 18px; width: min(620px, 100%); margin-top: 18px; text-align: left; padding: 18px 20px 18px 18px;
   border-radius: 28px; background: rgba(4, 24, 60, 0.55); border: 2px solid rgba(255, 255, 255, 0.75); backdrop-filter: blur(8px);
   box-shadow: 0 8px 0 rgba(4, 22, 56, 0.55), 0 22px 40px rgba(0, 10, 40, 0.35);
 }
@@ -354,3 +353,41 @@ html[data-os="ios"] #stores-haut .badge.prereg { display: none; }
 .wiki-ouverture { padding-top: calc(var(--barre-h) + env(safe-area-inset-top, 0px) + clamp(28px, 6vw, 64px)); text-align: center; }
 .wiki-titre { margin: 0; font: 800 clamp(2.6rem, 8vw, 4.6rem)/1 var(--title); letter-spacing: 0.03em; }
 .wiki-ouverture + .bloc { padding-top: clamp(28px, 4vw, 48px); }
+
+/* ===================== ACCUEIL = LE MENU DU JEU EN 3D (index.html seulement : body.menu-3d) =====================
+   Un canvas fixe rend la scène du menu Unity (assets/js/menu-scene.js) : ciel, mer, sous-marin jaune qui flotte.
+   Le contenu défile par-dessus ; en descendant, la caméra passe sous l'eau. --horizon = ligne d'horizon du dégradé de repli.
+   Par défaut (téléphone) : le ciel et le sous-marin en haut, le logo et les badges dessous, sur l'eau. */
+.menu-3d { --horizon: 33%; }
+.menu-3d .scene-menu { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.7s ease; }
+.menu-3d .scene-menu.pret { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .menu-3d .scene-menu { transition: none; } }
+.menu-3d .ciel-repli {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--lumiere, 1);
+  background: linear-gradient(180deg, #45adf3 0%, #92d8ff calc(var(--horizon) - 0.4%), #2a8fe2 var(--horizon), #00a8ff calc(var(--horizon) + 9%), #00b2ff 100%);
+}
+html.sur-sousmarin, html.sur-sousmarin body { cursor: pointer; }
+.menu-3d .menu a { text-shadow: 0 1px 3px rgba(2, 30, 80, 0.55); }
+/* en haut de page, les nuages passent derrière l'en-tête : léger voile pour garder le menu lisible */
+.menu-3d .barre::before {
+  content: ""; position: absolute; inset: 0 0 -36px; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 28, 66, 0.45), rgba(4, 28, 66, 0)); transition: opacity 0.25s;
+}
+.menu-3d .barre.pleine::before { opacity: 0; }
+/* sous l'eau, près de la surface, l'eau est claire : légendes en blanc */
+.menu-3d .capture figcaption > span, .menu-3d .mentions-achat { color: #e8f5ff; }
+.menu-3d .ouverture { padding-top: max(45svh, calc(var(--barre-h) + env(safe-area-inset-top, 0px) + 230px)); }
+.menu-3d .hero-grille { min-height: 0; }
+.menu-3d .hero-logo img { width: min(330px, 74vw, calc(17svh * 1.625)); }
+.menu-3d .fiche-app { margin-top: 6px; }
+
+/* Ordinateur (écran plus large que haut) : logo et fiche à gauche, le sous-marin flotte à droite (cadrage dans index.html) */
+@media (min-width: 761px) and (min-aspect-ratio: 5/4) {
+  .menu-3d { --horizon: 61.5%; }
+  .menu-3d .ouverture { min-height: 100svh; display: flex; align-items: center; padding-top: calc(var(--barre-h) + env(safe-area-inset-top, 0px) + 12px); }
+  .menu-3d .ouverture > .wrap { flex: 1; }
+  .menu-3d .hero-grille { grid-template-columns: minmax(0, min(600px, 56%)) 1fr; justify-items: start; text-align: left; }
+  .menu-3d .hero-texte { align-items: flex-start; width: 100%; }
+  .menu-3d .hero-logo img { margin-inline: 0; width: min(460px, 100%, calc(30svh * 1.625)); }
+  .menu-3d .fiche-app { width: 100%; margin-top: 8px; }
+}
