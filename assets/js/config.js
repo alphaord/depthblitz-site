@@ -10,6 +10,9 @@ window.DB_CONFIG = {
   playStoreUrl: "",          // Google Play (ex. "https://play.google.com/store/apps/details?id=...")
   appStoreUrl: "",           // App Store (ex. "https://apps.apple.com/app/id...")
   playPcUrl: "",             // Google Play Jeux sur PC (ex. "https://play.google.com/store/apps/details?id=...&hl=fr" ou la page Play Games)
+  // Avant la sortie seulement : lien de la page Google Play quand la pre-inscription est ouverte dans la Play Console.
+  // Il faut aussi deposer les 2 badges officiels « Preinscription » dans assets/img/badges/ (voir index.html).
+  preinscriptionUrl: "",
 
   // Mentions legales (obligatoires en France pour un site edite par un entrepreneur) :
   editorName: "Paul Pouyadoux",            // nom et prenom de l'entrepreneur (ou nom commercial)

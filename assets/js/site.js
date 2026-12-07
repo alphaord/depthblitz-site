@@ -24,6 +24,18 @@
   }
   applyLang(lang);
 
+  // ---------- appareil du visiteur : sur iPhone/iPad on met en avant l'App Store, sur Android Google Play ----------
+  // (l'iPad recent se declare "Mac" : on le reconnait a l'ecran tactile)
+  var ua = navigator.userAgent || "";
+  var os = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "ios"
+    : /Android/i.test(ua) ? "android" : "autre";
+  root.setAttribute("data-os", os);
+  // Mode sortie : des qu'un lien de store est rempli dans config.js, les badges sans lien disparaissent
+  // (Apple n'autorise son badge que pour une appli disponible) et « Sortie prochaine » s'efface.
+  if (cfg.appStoreUrl || cfg.playStoreUrl || cfg.playPcUrl) root.classList.add("db-sortie");
+  // Pre-inscription Google Play : seulement avant la sortie, si le lien est rempli (le badge officiel remplace alors Google Play)
+  else if (cfg.preinscriptionUrl) root.classList.add("db-preinscription");
+
   document.addEventListener("DOMContentLoaded", function () {
     applyLang(lang);
     var b = document.querySelector(".lang");
@@ -50,6 +62,11 @@
       if (cfg.siret) el.textContent = cfg.siret;
     });
 
+    // Badge de pre-inscription : l'image n'est chargee que si le mode est actif (pas de requete inutile sinon)
+    if (root.classList.contains("db-preinscription")) {
+      document.querySelectorAll(".badge.prereg img[data-src]").forEach(function (im) { im.src = im.getAttribute("data-src"); });
+    }
+
     // Boutons des stores (data-store = cle du lien dans config.js) : actifs seulement quand le lien existe
     document.querySelectorAll("[data-store]").forEach(function (el) {
       var url = cfg[el.getAttribute("data-store")];
@@ -60,6 +77,7 @@
         el.setAttribute("rel", "noopener");
         el.querySelectorAll("[data-soon]").forEach(function (s) { s.hidden = true; });
       } else {
+        el.setAttribute("tabindex", "-1");
         el.addEventListener("click", function (e) { e.preventDefault(); });
       }
     });

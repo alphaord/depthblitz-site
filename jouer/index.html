@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jouer à Depth Blitz</title>
+  <meta name="db-title-fr" content="Jouer à Depth Blitz">
+  <meta name="db-title-en" content="Play Depth Blitz">
+  <meta name="description" content="Télécharge Depth Blitz, le jeu de tir roguelike sous-marin, sur l'App Store, Google Play ou Google Play Jeux sur PC.">
+  <meta name="theme-color" content="#1264b4">
+  <link rel="canonical" href="https://depthblitz.fr/jouer/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://depthblitz.fr/jouer/">
+  <meta property="og:title" content="Jouer à Depth Blitz">
+  <meta property="og:description" content="Plonge. Tire. Survis. Le jeu de tir roguelike sous-marin.">
+  <meta property="og:image" content="https://depthblitz.fr/assets/img/og-image.jpg">
+  <link rel="icon" type="image/png" href="../assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css?v=4">
+  <link rel="stylesheet" href="../assets/css/accueil.css?v=19">
+  <script src="../assets/js/config.js?v=8"></script>
+  <!-- LIEN UNIQUE depthblitz.fr/jouer (vidéos, Discord, invitations du jeu, QR code du site) :
+       iPhone/iPad -> App Store, Android -> Google Play, dès que le lien correspondant est rempli dans config.js.
+       Sinon (ordinateur, ou avant la sortie) la page s'affiche avec les badges. -->
+  <script>
+    (function () {
+      var c = window.DB_CONFIG || {}, ua = navigator.userAgent || "";
+      var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var cible = ios ? c.appStoreUrl : /Android/i.test(ua) ? c.playStoreUrl : "";
+      if (cible) location.replace(cible);
+    })();
+  </script>
+  <script src="../assets/js/site.js?v=7"></script>
+</head>
+<body class="accueil page-jouer">
+  <div class="lumiere" aria-hidden="true"></div>
+  <main class="jouer-carte">
+    <img class="icone-jeu grande" src="../assets/img/icone-depth-blitz.jpg" width="512" height="512" alt="Icône de Depth Blitz">
+    <h1><img src="../assets/img/logo-depth-blitz.png" width="866" height="533" alt="Depth Blitz"></h1>
+    <p class="pitch"><span lang="fr">Le jeu de tir roguelike sous-marin.</span><span lang="en">The roguelike submarine shooter.</span></p>
+
+    <!-- Code ami transmis dans le lien (ex. /jouer/?c=12345678) : affiché pour l'ajouter après l'installation -->
+    <div class="code-ami" id="code-ami" hidden>
+      <span lang="fr">Ton ami t'invite. Son code :</span><span lang="en">Your friend invited you. Their code:</span>
+      <b id="code-ami-val"></b>
+      <button type="button" id="code-ami-copier"><span lang="fr">Copier</span><span lang="en">Copy</span></button>
+    </div>
+
+    <div class="dispo grand">
+      <p class="lancement si-avant"><i aria-hidden="true"></i><span lang="fr">Sortie prochaine</span><span lang="en">Coming soon</span></p>
+      <nav class="badges" aria-label="Télécharger">
+        <a class="badge as" href="#" data-store="appStoreUrl" aria-disabled="true">
+          <img lang="fr" src="../assets/img/badges/app-store-fr.svg" width="127" height="40" alt="Télécharger dans l'App Store">
+          <img lang="en" src="../assets/img/badges/app-store-en.svg" width="120" height="40" alt="Download on the App Store">
+        </a>
+        <a class="badge gp" href="#" data-store="playStoreUrl" aria-disabled="true">
+          <img lang="fr" src="../assets/img/badges/google-play-fr.png" width="646" height="192" alt="Disponible sur Google Play">
+          <img lang="en" src="../assets/img/badges/google-play-en.png" width="564" height="168" alt="Get it on Google Play">
+        </a>
+      </nav>
+      <a class="pc" href="#" data-store="playPcUrl" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v9h16V6H4Z"/></svg>
+        <span lang="fr">Aussi sur PC avec Google Play Jeux</span><span lang="en">Also on PC with Google Play Games</span>
+      </a>
+    </div>
+
+    <a class="decouvrir" href="../"><span lang="fr">Découvrir le jeu</span><span lang="en">Discover the game</span> →</a>
+    <button class="lang" type="button">EN</button>
+  </main>
+  <script>
+    (function () {
+      var code = (new URLSearchParams(location.search).get("c") || "").replace(/\D/g, "").slice(0, 12);
+      if (!code) return;
+      document.getElementById("code-ami-val").textContent = code;
+      document.getElementById("code-ami").hidden = false;
+      var b = document.getElementById("code-ami-copier");
+      b.addEventListener("click", function () {
+        var ok = function () { b.classList.add("copie"); setTimeout(function () { b.classList.remove("copie"); }, 1500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok, function () {});
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -6,19 +6,37 @@
   <title>Depth Blitz</title>
   <meta name="db-title-fr" content="Depth Blitz – Plonge. Tire. Survis.">
   <meta name="db-title-en" content="Depth Blitz – Dive. Shoot. Survive.">
-  <meta name="description" content="Depth Blitz : pilote un petit sous-marin, plonge dans les abysses et affronte un boss tous les 1 000 m. Bientôt sur Google Play et l'App Store.">
+  <meta name="description" content="Depth Blitz, le jeu de tir roguelike sous-marin : détruis des monstres marins et des boss géants, même hors ligne. Bientôt sur l'App Store, Google Play et Google Play Jeux sur PC.">
   <meta name="theme-color" content="#1264b4">
+  <link rel="canonical" href="https://depthblitz.fr/">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://depthblitz.fr/">
+  <meta property="og:site_name" content="Depth Blitz">
   <meta property="og:title" content="Depth Blitz">
-  <meta property="og:description" content="Plonge. Tire. Survis.">
-  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:description" content="Plonge. Tire. Survis. Le jeu de tir roguelike sous-marin.">
+  <meta property="og:image" content="https://depthblitz.fr/assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=17">
-  <script src="assets/js/config.js?v=7"></script>
-  <script src="assets/js/site.js?v=5"></script>
+  <link rel="stylesheet" href="assets/css/accueil.css?v=19">
+  <script src="assets/js/config.js?v=8"></script>
+  <script src="assets/js/site.js?v=7"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Depth Blitz",
+    "url": "https://depthblitz.fr/",
+    "image": "https://depthblitz.fr/assets/img/og-image.jpg",
+    "description": "Jeu de tir roguelike sous-marin : détruis des monstres marins et des boss géants, même hors ligne.",
+    "genre": ["Shoot 'em up", "Roguelike", "Arcade"],
+    "gamePlatform": ["Android", "iOS", "PC"],
+    "playMode": "SinglePlayer",
+    "inLanguage": ["fr", "en", "nl", "de", "it", "es", "pt", "pl", "tr", "id", "ru", "uk", "ja", "ko", "zh-Hant", "zh-Hans"],
+    "publisher": { "@type": "Organization", "name": "Ordness" }
+  }
+  </script>
 </head>
 <body class="accueil">
   <!-- Fond : PatternWaves (React Bits) sur l'eau, qui s'assombrit en descendant -->
@@ -29,12 +47,14 @@
   <header class="barre">
     <div class="wrap">
       <a class="marque" href="#haut" aria-label="Depth Blitz">
+        <img class="icone-jeu" src="assets/img/icone-depth-blitz.jpg" width="512" height="512" alt="">
         <img class="mot" src="assets/img/logo-depth-blitz.png" width="866" height="533" alt="">
       </a>
       <nav class="menu" aria-label="Sections">
         <a href="#jeu"><span lang="fr">Le jeu</span><span lang="en">The game</span></a>
         <a href="#monde"><span lang="fr">Le monde</span><span lang="en">The world</span></a>
         <a href="#flotte"><span lang="fr">Sous-marins</span><span lang="en">Submarines</span></a>
+        <a href="#faq">FAQ</a>
         <a href="contact.html">Support</a>
       </nav>
       <button class="lang" type="button">EN</button>
@@ -43,102 +63,127 @@
   </header>
 
   <main>
-    <!-- ===================== HERO : logo, principe, 3 boutons (visible dès l'arrivée) ===================== -->
+    <!-- ===================== HERO : logo, principe, badges officiels des stores (visibles dès l'arrivée) ===================== -->
     <section class="ouverture" id="haut">
       <div class="wrap hero-grille">
         <div class="hero-texte">
           <h1 class="hero-logo"><img src="assets/img/logo-depth-blitz.png" width="866" height="533" alt="Depth Blitz"></h1>
           <p class="devise"><span lang="fr">Plonge. Tire. Survis.</span><span lang="en">Dive. Shoot. Survive.</span></p>
           <p class="pitch">
-            <span lang="fr">Pilote un petit sous-marin, plonge toujours plus profond dans les abysses et affronte un boss tous les 1&#8239;000&nbsp;m.</span>
-            <span lang="en">Pilot a tiny submarine, dive ever deeper into the abyss and take on a boss every 1,000&nbsp;m.</span>
+            <span lang="fr">Le jeu de tir roguelike sous-marin : pilote ton petit sous-marin, détruis des monstres marins lumineux et bats des boss géants cachés dans les abysses.</span>
+            <span lang="en">The roguelike submarine shooter: pilot your tiny sub, blast glowing sea monsters and defeat giant bosses hiding in the abyss.</span>
           </p>
-          <nav class="stores compact" id="stores-haut" aria-label="Télécharger">
-            <a class="gbtn" href="#" data-store="playStoreUrl" aria-disabled="true">
-              <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M3.6 1.8 13.5 12l-9.9 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.6 2.5 2.5L5.6 22.6l9.3-9.2Zm3.9-3.3 3.1 1.8c.9.5.9 1.8 0 2.3l-3.1 1.8-2.8-2.8 2.8-3.1ZM5.6 1.4l11.8 6.7-2.5 2.5-9.3-9.2Z"/></svg></span>
-              <span class="txt"><small><span lang="fr">Disponible sur</span><span lang="en">Get it on</span></small><b>Google Play</b></span>
-              <span class="bientot" data-soon><span lang="fr">Bientôt</span><span lang="en">Soon</span></span>
-            </a>
-            <a class="gbtn bleu" href="#" data-store="appStoreUrl" aria-disabled="true">
-              <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 1.4c0 1.1-.5 2.3-1.2 3.1-.7.9-2 1.6-3 1.6h-.3v-.4c0-1.1.6-2.3 1.2-3 .8-.9 2.1-1.6 3.2-1.7.1.1.1.3.1.4Zm4.5 15.7c0 .1-.5 1.6-1.5 3.1-.9 1.3-1.9 2.7-3.4 2.7s-1.9-.9-3.6-.9c-1.7 0-2.3.9-3.7.9-1.4 0-2.3-1.3-3.4-2.8C4 18.3 3 15.5 3 12.9c0-4.3 2.8-6.6 5.6-6.6 1.4 0 2.7 1 3.6 1 .9 0 2.2-1 3.9-1 .6 0 2.9.1 4.4 2.2-.1.1-2.4 1.4-2.4 4.2 0 3.3 2.9 4.4 3 4.4Z"/></svg></span>
-              <span class="txt"><small><span lang="fr">Télécharger dans l'</span><span lang="en">Download on the</span></small><b>App Store</b></span>
-              <span class="bientot" data-soon><span lang="fr">Bientôt</span><span lang="en">Soon</span></span>
-            </a>
-            <a class="gbtn vert" href="#" data-store="playPcUrl" aria-disabled="true">
-              <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v9h16V6H4Zm6 1.5 5 3-5 3v-6Z"/></svg></span>
-              <span class="txt"><small><span lang="fr">Google Play Jeux</span><span lang="en">Google Play Games</span></small><b><span lang="fr">sur PC</span><span lang="en">on PC</span></b></span>
-              <span class="bientot" data-soon><span lang="fr">Bientôt</span><span lang="en">Soon</span></span>
-            </a>
-          </nav>
-          <ul class="tags" aria-label="Genre">
-            <li>Shoot'em up</li>
-            <li>Roguelite</li>
-            <li><span lang="fr">Descente infinie</span><span lang="en">Endless dive</span></li>
+
+          <!-- Badges officiels (Apple, Google), non modifiés. Ordre imposé par Apple : App Store en premier ; même hauteur pour les deux (règle Google).
+               Tant qu'aucun lien n'est rempli dans config.js, ils restent affichés mais inactifs, avec « Sortie prochaine ».
+               Dès qu'un lien existe, site.js passe la page en mode sortie : seuls les badges qui ont un lien restent visibles. -->
+          <div class="dispo-ligne">
+            <div class="dispo" id="stores-haut">
+              <p class="lancement si-avant"><i aria-hidden="true"></i><span lang="fr">Sortie prochaine</span><span lang="en">Coming soon</span></p>
+              <nav class="badges" aria-label="Télécharger">
+                <a class="badge as" href="#" data-store="appStoreUrl" aria-disabled="true">
+                  <img lang="fr" src="assets/img/badges/app-store-fr.svg" width="127" height="40" alt="Télécharger dans l'App Store">
+                  <img lang="en" src="assets/img/badges/app-store-en.svg" width="120" height="40" alt="Download on the App Store">
+                </a>
+                <a class="badge gp" href="#" data-store="playStoreUrl" aria-disabled="true">
+                  <img lang="fr" src="assets/img/badges/google-play-fr.png" width="646" height="192" alt="Disponible sur Google Play">
+                  <img lang="en" src="assets/img/badges/google-play-en.png" width="564" height="168" alt="Get it on Google Play">
+                </a>
+                <!-- Pré-inscription Google Play : visible seulement si preinscriptionUrl est rempli et qu'aucun store n'est encore ouvert.
+                     Les 2 images officielles sont à déposer dans assets/img/badges/ (Partner Marketing Hub de Google). -->
+                <a class="badge prereg" href="#" data-store="preinscriptionUrl" aria-disabled="true">
+                  <img lang="fr" data-src="assets/img/badges/google-play-preinscription-fr.png" width="646" height="192" alt="Préinscription sur Google Play">
+                  <img lang="en" data-src="assets/img/badges/google-play-preregister-en.png" width="646" height="192" alt="Pre-register on Google Play">
+                </a>
+              </nav>
+              <a class="pc" href="#" data-store="playPcUrl" aria-disabled="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v9h16V6H4Z"/></svg>
+                <span lang="fr">Aussi sur PC avec Google Play Jeux</span><span lang="en">Also on PC with Google Play Games</span>
+              </a>
+            </div>
+            <!-- QR code (ordinateur seulement) : mène à depthblitz.fr/jouer, qui envoie chaque téléphone vers son store -->
+            <div class="qr-bloc">
+              <img src="assets/img/qr-jouer.svg" width="33" height="33" alt="QR code vers depthblitz.fr/jouer">
+              <span lang="fr">Scanne avec ton téléphone</span><span lang="en">Scan with your phone</span>
+            </div>
+          </div>
+
+          <ul class="tags" aria-label="En bref">
+            <li><span lang="fr">Gratuit</span><span lang="en">Free to play</span></li>
+            <li><span lang="fr">Jouable hors ligne</span><span lang="en">Play offline</span></li>
+            <li><span lang="fr">Un seul doigt</span><span lang="en">One finger</span></li>
+            <li><span lang="fr">16 langues</span><span lang="en">16 languages</span></li>
           </ul>
+          <p class="mentions-achat"><span lang="fr">Gratuit, avec achats intégrés facultatifs.</span><span lang="en">Free to play, with optional in-app purchases.</span></p>
         </div>
       </div>
     </section>
 
-    <!-- ===================== LE PRINCIPE ===================== -->
+    <!-- ===================== LE JEU : mêmes titres que les captures de la fiche store ===================== -->
     <section class="bloc" id="jeu">
       <div class="wrap">
         <header class="tete">
-          <span class="sur"><span lang="fr">Le principe</span><span lang="en">How it works</span></span>
-          <h2><span lang="fr">Une plongée sans fin</span><span lang="en">An endless dive</span></h2>
+          <span class="sur"><span lang="fr">Le jeu</span><span lang="en">The game</span></span>
+          <h2><span lang="fr">Chaque plongée est différente</span><span lang="en">Every dive is different</span></h2>
         </header>
         <div class="principes">
           <article class="carte">
             <div class="pic"><span class="mini-hud"><small><span lang="fr">PROFONDEUR</span><span lang="en">DEPTH</span></small><b><span lang="fr">1&#8239;250</span><span lang="en">1,250</span> m</b></span></div>
-            <h3><span lang="fr">Plonge</span><span lang="en">Dive</span></h3>
-            <p><span lang="fr">L'écran défile vers le bas. Ta profondeur, c'est ton score.</span><span lang="en">The screen scrolls down. Your depth is your score.</span></p>
-          </article>
-          <article class="carte">
-            <div class="pic"><img src="assets/img/pouvoir-classic.png" width="160" height="160" alt=""></div>
-            <h3><span lang="fr">Tire</span><span lang="en">Shoot</span></h3>
-            <p><span lang="fr">Ton sous-marin tire tout seul vers le haut. Guide-le du doigt et esquive.</span><span lang="en">Your sub fires upward on its own. Steer it with your finger and dodge.</span></p>
+            <h3><span lang="fr">Plonge dans les abysses</span><span lang="en">Dive into the abyss</span></h3>
+            <p><span lang="fr">Glisse ton doigt pour bouger : ton sous-marin tire tout seul. Esquive les vagues de monstres et descends toujours plus bas.</span><span lang="en">Slide your finger to move: your sub fires on its own. Dodge the waves of monsters and dive ever deeper.</span></p>
           </article>
           <article class="carte">
             <div class="pic"><span class="mini-sonar"><i></i><b>LUOSH</b></span></div>
-            <h3><span lang="fr">Affronte</span><span lang="en">Fight</span></h3>
-            <p><span lang="fr">Un boss tous les 1&#8239;000 m, annoncé par le sonar. Quinze en tout.</span><span lang="en">A boss every 1,000 m, announced by the sonar. Fifteen in all.</span></p>
+            <h3><span lang="fr">Affronte des boss géants</span><span lang="en">Fight giant bosses</span></h3>
+            <p><span lang="fr">Un boss géant t'attend au bout de chaque zone, avec ses propres attaques. Lis ses tirs et trouve la faille.</span><span lang="en">A giant boss waits at the end of every zone, with its own attacks. Read its shots and find the opening.</span></p>
           </article>
           <article class="carte">
             <div class="pic"><span class="mini-cartes"><i class="c1"></i><i class="c2"></i><i class="c3"></i></span></div>
-            <h3><span lang="fr">Évolue</span><span lang="en">Evolve</span></h3>
-            <p><span lang="fr">Ramasse un orbe, choisis 1 carte sur 3 et construis ta partie.</span><span lang="en">Grab an orb, pick 1 card out of 3 and build your run.</span></p>
+            <h3><span lang="fr">Deviens surpuissant</span><span lang="en">Become unstoppable</span></h3>
+            <p><span lang="fr">Ramasse des cœurs de méduse et choisis 1 carte sur 3 : plus de 50 cartes, pour un combo différent à chaque partie.</span><span lang="en">Collect jellyfish hearts and pick 1 card out of 3: over 50 cards, for a different combo every run.</span></p>
+          </article>
+          <article class="carte">
+            <div class="pic"><span class="mini-classement" aria-hidden="true">
+              <i class="moi"><b>1</b><span lang="fr">TOI</span><span lang="en">YOU</span><s style="--w:100%"></s></i>
+              <i><b>2</b><span lang="fr">AMI</span><span lang="en">FRIEND</span><s style="--w:76%"></s></i>
+              <i><b>3</b><span lang="fr">AMI</span><span lang="en">FRIEND</span><s style="--w:54%"></s></i>
+            </span></div>
+            <h3><span lang="fr">Défie tes amis</span><span lang="en">Challenge your friends</span></h3>
+            <p><span lang="fr">Envoie un cadeau chaque jour à tes amis et comparez vos records, entre amis ou dans le classement mondial.</span><span lang="en">Send your friends a gift every day and compare records, among friends or on the world leaderboard.</span></p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================== LE MONDE : 3 biomes, 15 boss ===================== -->
+    <!-- ===================== LE MONDE : 3 mondes (jamais de nombre de boss : il y a aussi les variantes et la boucle des abysses) ===================== -->
     <section class="bloc" id="monde">
       <div class="wrap">
         <header class="tete">
           <span class="sur"><span lang="fr">Le monde</span><span lang="en">The world</span></span>
-          <h2><span lang="fr">3 biomes, 15 boss</span><span lang="en">3 biomes, 15 bosses</span></h2>
-          <p><span lang="fr">Chaque biome descend de 0 à 5&#8239;000 m, de l'eau claire jusqu'au noir total.</span><span lang="en">Each biome goes from 0 to 5,000 m, from clear water down to pitch black.</span></p>
+          <h2><span lang="fr">Explore 3 mondes</span><span lang="en">Explore 3 worlds</span></h2>
+          <p><span lang="fr">Cinq zones par monde, chacune avec ses créatures, son ambiance et sa musique, de 0 à 5&#8239;000 m, de l'eau claire jusqu'au noir total.</span><span lang="en">Five zones per world, each with its own creatures, mood and music, from 0 to 5,000 m, from clear water down to pitch black.</span></p>
         </header>
         <div class="biomes">
           <article class="biome b-a">
-            <span class="num">BIOME 1</span>
+            <span class="num"><span lang="fr">MONDE 1</span><span lang="en">WORLD 1</span></span>
             <h3>APHOTIA</h3>
             <p><span lang="fr">Méduses lumineuses, tulipes abyssales et dragons spectraux.</span><span lang="en">Glowing jellyfish, abyssal tulips and spectral dragons.</span></p>
             <ol class="boss"><li>LUOSH</li><li>YELL</li><li>LONAR</li><li>ARICAL</li><li>THALOR</li></ol>
           </article>
           <article class="biome b-b">
-            <span class="num">BIOME 2</span>
+            <span class="num"><span lang="fr">MONDE 2</span><span lang="en">WORLD 2</span></span>
             <h3>BATHYSIS</h3>
             <p><span lang="fr">Jade et émeraude : reptiles des profondeurs, oursins et magnolias.</span><span lang="en">Jade and emerald: deep-sea reptiles, urchins and magnolias.</span></p>
             <ol class="boss"><li>NOKTAR</li><li>GORGA</li><li>ECHIRA</li><li>MAGNA</li><li>TIANLONG</li></ol>
           </article>
           <article class="biome b-c">
-            <span class="num">BIOME 3</span>
+            <span class="num"><span lang="fr">MONDE 3</span><span lang="en">WORLD 3</span></span>
             <h3>CATABYSSIA</h3>
             <p><span lang="fr">Du bronze au givre, en passant par le rouge érable et le rose.</span><span lang="en">From bronze to frost, through maple red and pink.</span></p>
             <ol class="boss"><li>PALEOR</li><li>AXODRAK</li><li>HYDRALUX</li><li>VAMPYRA</li><li>ABYSSOR</li></ol>
           </article>
         </div>
+        <p class="apres"><span lang="fr">Des zones rares mélangent deux mondes. Et après le dernier boss, la boucle des abysses commence : des boss renforcés t'attendent encore plus bas.</span><span lang="en">Rare zones blend two worlds. And after the last boss, the abyss loop begins: stronger bosses await even deeper.</span></p>
       </div>
     </section>
 
@@ -148,7 +193,7 @@
         <header class="tete">
           <span class="sur"><span lang="fr">Le hangar</span><span lang="en">The hangar</span></span>
           <h2><span lang="fr">7 sous-marins, 7 pouvoirs</span><span lang="en">7 submarines, 7 powers</span></h2>
-          <p><span lang="fr">Couleurs, motifs, yeux LED, traînées, chapeaux : personnalise ton sous-marin.</span><span lang="en">Colours, patterns, LED eyes, trails, hats: make your sub your own.</span></p>
+          <p><span lang="fr">Chacun a son pouvoir, son avantage et son défaut. Plus de 300 objets pour le personnaliser : couleurs, motifs, chapeaux, yeux, traînées et explosions.</span><span lang="en">Each one has its own power, strength and weakness. Over 300 items to make it yours: colours, patterns, hats, eyes, trails and explosions.</span></p>
         </header>
         <div class="quai">
           <article class="socle" style="--t:#ffd43b"><b class="plaque">CLASSIC</b><span class="pv"><img src="assets/img/pouvoir-classic.png" width="160" height="160" alt="" loading="lazy">Rafale Max</span></article>
@@ -162,19 +207,66 @@
       </div>
     </section>
 
-    <!-- ===================== EN JEU : bande-annonce et captures (emplacements) ===================== -->
-    <section class="bloc" id="en-jeu">
+    <!-- ===================== EN JEU : les 6 captures de la fiche store — MASQUÉ tant qu'elles n'existent pas =====================
+         Pour l'afficher : déposer assets/img/captures/capture-1.jpg … capture-6.jpg (format portrait, comme sur le store),
+         puis retirer l'attribut hidden de la section. Les légendes reprennent les titres des captures, dans le même ordre. -->
+    <section class="bloc" id="en-jeu" hidden>
       <div class="wrap">
         <header class="tete">
           <span class="sur"><span lang="fr">En jeu</span><span lang="en">In game</span></span>
-          <h2><span lang="fr">Bande-annonce et captures</span><span lang="en">Trailer and screenshots</span></h2>
+          <h2><span lang="fr">Aperçu du jeu</span><span lang="en">Game preview</span></h2>
         </header>
-        <!-- Pour mettre une capture : remplacer le contenu d'un .emplacement par <img src="assets/img/capture-1.jpg" alt="..."> -->
-        <div class="medias">
-          <div class="emplacement video"><span lang="fr">Bande-annonce bientôt</span><span lang="en">Trailer coming soon</span></div>
-          <div class="emplacement"><span lang="fr">Bientôt</span><span lang="en">Soon</span></div>
-          <div class="emplacement"><span lang="fr">Bientôt</span><span lang="en">Soon</span></div>
-          <div class="emplacement"><span lang="fr">Bientôt</span><span lang="en">Soon</span></div>
+        <div class="galerie" tabindex="0" aria-label="Captures">
+          <figure class="capture"><img src="assets/img/captures/capture-1.jpg" width="1080" height="1920" alt="" loading="lazy"><figcaption><span lang="fr">Plonge dans les abysses</span><span lang="en">Dive into the abyss</span></figcaption></figure>
+          <figure class="capture"><img src="assets/img/captures/capture-2.jpg" width="1080" height="1920" alt="" loading="lazy"><figcaption><span lang="fr">Affronte des boss géants</span><span lang="en">Fight giant bosses</span></figcaption></figure>
+          <figure class="capture"><img src="assets/img/captures/capture-3.jpg" width="1080" height="1920" alt="" loading="lazy"><figcaption><span lang="fr">Deviens surpuissant</span><span lang="en">Become unstoppable</span></figcaption></figure>
+          <figure class="capture"><img src="assets/img/captures/capture-4.jpg" width="1080" height="1920" alt="" loading="lazy"><figcaption><span lang="fr">Personnalise ton sous-marin</span><span lang="en">Customize your submarine</span></figcaption></figure>
+          <figure class="capture"><img src="assets/img/captures/capture-5.jpg" width="1080" height="1920" alt="" loading="lazy"><figcaption><span lang="fr">Explore 3 mondes</span><span lang="en">Explore 3 worlds</span></figcaption></figure>
+          <figure class="capture"><img src="assets/img/captures/capture-6.jpg" width="1080" height="1920" alt="" loading="lazy"><figcaption><span lang="fr">Défie tes amis</span><span lang="en">Challenge your friends</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="bloc" id="faq">
+      <div class="wrap">
+        <header class="tete">
+          <span class="sur">FAQ</span>
+          <h2><span lang="fr">Questions fréquentes</span><span lang="en">Frequently asked questions</span></h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary><span lang="fr">Depth Blitz est-il gratuit ?</span><span lang="en">Is Depth Blitz free?</span></summary>
+            <p><span lang="fr">Oui. Le jeu est gratuit, avec des achats intégrés facultatifs. Les publicités sont facultatives elles aussi : c'est toi qui choisis d'en regarder une pour gagner un bonus.</span><span lang="en">Yes. The game is free to play, with optional in-app purchases. Ads are optional too: you choose to watch one to earn a bonus.</span></p>
+          </details>
+          <details>
+            <summary><span lang="fr">Peut-on jouer sans connexion ?</span><span lang="en">Can I play offline?</span></summary>
+            <p><span lang="fr">Oui, les parties se jouent hors ligne. Tes records et ta progression restent sur le téléphone et sont envoyés dès que la connexion revient. Les amis et les classements, eux, demandent une connexion.</span><span lang="en">Yes, runs work offline. Your records and progress stay on the phone and are sent as soon as you are back online. Friends and leaderboards need a connection.</span></p>
+          </details>
+          <details>
+            <summary><span lang="fr">Sur quels appareils ?</span><span lang="en">Which devices?</span></summary>
+            <p><span lang="fr">Les téléphones et tablettes Android, l'iPhone et l'iPad, et le PC avec Google Play Jeux.</span><span lang="en">Android phones and tablets, iPhone and iPad, and PC with Google Play Games.</span></p>
+          </details>
+          <details>
+            <summary><span lang="fr">Quand sort le jeu ?</span><span lang="en">When does the game come out?</span></summary>
+            <p><span lang="fr">Bientôt. Les boutons de téléchargement de cette page s'activeront le jour de la sortie.</span><span lang="en">Soon. The download buttons on this page will switch on on release day.</span></p>
+          </details>
+          <details>
+            <summary><span lang="fr">Comment on joue ?</span><span lang="en">How do you play?</span></summary>
+            <p><span lang="fr">Glisse ton doigt pour déplacer ton sous-marin : il tire tout seul. Tape deux fois pour le retourner et tirer vers le bas. Sur tablette et sur PC, il suit ton doigt ou ta souris, et le clavier marche aussi. Tu peux changer de mode de contrôle dans la pause.</span><span lang="en">Slide your finger to move your sub: it fires on its own. Double-tap to flip it and shoot downward. On tablet and PC it follows your finger or mouse, and the keyboard works too. You can switch control modes in the pause menu.</span></p>
+          </details>
+          <details>
+            <summary><span lang="fr">Dans quelles langues ?</span><span lang="en">Which languages?</span></summary>
+            <p><span lang="fr">16 langues : français, anglais, allemand, espagnol, italien, néerlandais, polonais, portugais (Brésil), russe, turc, ukrainien, indonésien, japonais, coréen, chinois simplifié et chinois traditionnel.</span><span lang="en">16 languages: French, English, German, Spanish, Italian, Dutch, Polish, Portuguese (Brazil), Russian, Turkish, Ukrainian, Indonesian, Japanese, Korean, Simplified Chinese and Traditional Chinese.</span></p>
+          </details>
+          <details>
+            <summary><span lang="fr">Que faites-vous de mes données ?</span><span lang="en">What do you do with my data?</span></summary>
+            <p><span lang="fr">Tout est expliqué dans la</span><span lang="en">Everything is explained in the</span> <a href="confidentialite.html"><span lang="fr">politique de confidentialité</span><span lang="en">privacy policy</span></a>. <span lang="fr">Tu peux supprimer ton compte et tes données à tout moment, depuis le jeu ou depuis la page</span><span lang="en">You can delete your account and your data at any time, in the game or on the page</span> <a href="suppression-compte.html"><span lang="fr">Supprimer mon compte</span><span lang="en">Delete my account</span></a>.</p>
+          </details>
+          <details>
+            <summary><span lang="fr">Un bug, une idée, une demande presse ?</span><span lang="en">A bug, an idea, a press request?</span></summary>
+            <p><span lang="fr">Écris-nous depuis la page</span><span lang="en">Write to us from the</span> <a href="contact.html">Contact</a><span lang="fr">. Médias et créateurs de contenu : le</span><span lang="en"> page. Media and content creators: the</span> <a href="presse.html"><span lang="fr">kit presse</span><span lang="en">press kit</span></a> <span lang="fr">rassemble le logo, l'icône et la fiche du jeu.</span><span lang="en">has the logo, the icon and the game fact sheet.</span></p>
+          </details>
         </div>
       </div>
     </section>
@@ -183,25 +275,36 @@
     <section class="bloc" id="telecharger">
       <div class="wrap">
         <div class="appel">
+          <img class="icone-jeu grande" src="assets/img/icone-depth-blitz.jpg" width="512" height="512" alt="Icône de Depth Blitz" loading="lazy">
           <h2><span lang="fr">Prêt à plonger ?</span><span lang="en">Ready to dive?</span></h2>
-          <p><span lang="fr">Bientôt sur Google Play, l'App Store et Google Play Jeux sur PC.</span><span lang="en">Coming soon to Google Play, the App Store and Google Play Games on PC.</span></p>
-          <nav class="stores" aria-label="Télécharger">
-            <a class="gbtn" href="#" data-store="playStoreUrl" aria-disabled="true">
-              <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M3.6 1.8 13.5 12l-9.9 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.6 2.5 2.5L5.6 22.6l9.3-9.2Zm3.9-3.3 3.1 1.8c.9.5.9 1.8 0 2.3l-3.1 1.8-2.8-2.8 2.8-3.1ZM5.6 1.4l11.8 6.7-2.5 2.5-9.3-9.2Z"/></svg></span>
-              <span class="txt"><small><span lang="fr">Disponible sur</span><span lang="en">Get it on</span></small><b>Google Play</b></span>
-              <span class="bientot" data-soon><span lang="fr">Bientôt</span><span lang="en">Soon</span></span>
-            </a>
-            <a class="gbtn bleu" href="#" data-store="appStoreUrl" aria-disabled="true">
-              <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 1.4c0 1.1-.5 2.3-1.2 3.1-.7.9-2 1.6-3 1.6h-.3v-.4c0-1.1.6-2.3 1.2-3 .8-.9 2.1-1.6 3.2-1.7.1.1.1.3.1.4Zm4.5 15.7c0 .1-.5 1.6-1.5 3.1-.9 1.3-1.9 2.7-3.4 2.7s-1.9-.9-3.6-.9c-1.7 0-2.3.9-3.7.9-1.4 0-2.3-1.3-3.4-2.8C4 18.3 3 15.5 3 12.9c0-4.3 2.8-6.6 5.6-6.6 1.4 0 2.7 1 3.6 1 .9 0 2.2-1 3.9-1 .6 0 2.9.1 4.4 2.2-.1.1-2.4 1.4-2.4 4.2 0 3.3 2.9 4.4 3 4.4Z"/></svg></span>
-              <span class="txt"><small><span lang="fr">Télécharger dans l'</span><span lang="en">Download on the</span></small><b>App Store</b></span>
-              <span class="bientot" data-soon><span lang="fr">Bientôt</span><span lang="en">Soon</span></span>
-            </a>
-            <a class="gbtn vert" href="#" data-store="playPcUrl" aria-disabled="true">
-              <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v9h16V6H4Zm6 1.5 5 3-5 3v-6Z"/></svg></span>
-              <span class="txt"><small><span lang="fr">Google Play Jeux</span><span lang="en">Google Play Games</span></small><b><span lang="fr">sur PC</span><span lang="en">on PC</span></b></span>
-              <span class="bientot" data-soon><span lang="fr">Bientôt</span><span lang="en">Soon</span></span>
-            </a>
-          </nav>
+          <p><span lang="fr">Jusqu'où oseras-tu descendre ?</span><span lang="en">How deep will you dare to go?</span></p>
+          <div class="dispo-ligne">
+            <div class="dispo grand">
+              <p class="lancement si-avant"><i aria-hidden="true"></i><span lang="fr">Sortie prochaine</span><span lang="en">Coming soon</span></p>
+              <nav class="badges" aria-label="Télécharger">
+                <a class="badge as" href="#" data-store="appStoreUrl" aria-disabled="true">
+                  <img lang="fr" src="assets/img/badges/app-store-fr.svg" width="127" height="40" alt="Télécharger dans l'App Store" loading="lazy">
+                  <img lang="en" src="assets/img/badges/app-store-en.svg" width="120" height="40" alt="Download on the App Store" loading="lazy">
+                </a>
+                <a class="badge gp" href="#" data-store="playStoreUrl" aria-disabled="true">
+                  <img lang="fr" src="assets/img/badges/google-play-fr.png" width="646" height="192" alt="Disponible sur Google Play" loading="lazy">
+                  <img lang="en" src="assets/img/badges/google-play-en.png" width="564" height="168" alt="Get it on Google Play" loading="lazy">
+                </a>
+                <a class="badge prereg" href="#" data-store="preinscriptionUrl" aria-disabled="true">
+                  <img lang="fr" data-src="assets/img/badges/google-play-preinscription-fr.png" width="646" height="192" alt="Préinscription sur Google Play">
+                  <img lang="en" data-src="assets/img/badges/google-play-preregister-en.png" width="646" height="192" alt="Pre-register on Google Play">
+                </a>
+              </nav>
+              <a class="pc" href="#" data-store="playPcUrl" aria-disabled="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v9h16V6H4Z"/></svg>
+                <span lang="fr">Aussi sur PC avec Google Play Jeux</span><span lang="en">Also on PC with Google Play Games</span>
+              </a>
+            </div>
+            <div class="qr-bloc">
+              <img src="assets/img/qr-jouer.svg" width="33" height="33" alt="QR code vers depthblitz.fr/jouer" loading="lazy">
+              <span lang="fr">Scanne avec ton téléphone</span><span lang="en">Scan with your phone</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -218,15 +321,22 @@
         <a href="mentions-legales.html"><span lang="fr">Mentions légales</span><span lang="en">Legal notice</span></a>
         <a href="credits.html"><span lang="fr">Crédits</span><span lang="en">Credits</span></a>
         <a href="contact.html">Contact</a>
+        <a href="presse.html"><span lang="fr">Presse</span><span lang="en">Press</span></a>
         <a href="https://portfolio.depthblitz.fr">Portfolio</a>
       </nav>
       <div class="copy">© <span data-year>2026</span> Ordness</div>
+      <!-- Mentions demandées par Apple quand le badge App Store est utilisé (et l'équivalent pour Google Play) -->
+      <p class="marques">
+        <span lang="fr">Apple et le logo Apple sont des marques d'Apple Inc., déposées aux États-Unis et dans d'autres pays. App Store est une marque de service d'Apple Inc. Google Play et le logo Google Play sont des marques de Google LLC.</span>
+        <span lang="en">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</span>
+      </p>
     </div>
   </footer>
 
-  <!-- Mobile : barre de téléchargement collée en bas une fois les boutons du haut dépassés -->
+  <!-- Mobile : barre de téléchargement collée en bas une fois les badges du haut dépassés -->
   <a class="dl-mobile" id="dl-mobile" href="#telecharger" hidden>
-    <span class="nom">Depth Blitz<small><span lang="fr">Bientôt sur mobile</span><span lang="en">Coming to mobile</span></small></span>
+    <img class="icone-jeu" src="assets/img/icone-depth-blitz.jpg" width="512" height="512" alt="">
+    <span class="nom">Depth Blitz<small class="si-avant"><span lang="fr">Bientôt sur mobile</span><span lang="en">Coming to mobile</span></small><small class="si-sortie"><span lang="fr">Gratuit sur mobile</span><span lang="en">Free on mobile</span></small></span>
     <span class="go"><span lang="fr">Télécharger</span><span lang="en">Download</span></span>
   </a>
 
@@ -259,8 +369,8 @@
     addEventListener('scroll', majBarre, { passive: true });
     majBarre();
 
-    // Mobile : la barre « Télécharger » apparaît quand les boutons du hero ne sont plus visibles
-    // (elle se cache aussi quand les boutons du bas ou le pied de page sont à l'écran)
+    // Mobile : la barre « Télécharger » apparaît quand les badges du hero ne sont plus visibles
+    // (elle se cache aussi quand les badges du bas ou le pied de page sont à l'écran)
     const dl = document.getElementById('dl-mobile');
     const zones = ['stores-haut', 'telecharger', 'pied'].map(id => document.getElementById(id));
     const majDl = () => {
