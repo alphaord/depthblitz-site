@@ -741,6 +741,9 @@ export async function mountMenuScene(canvas, opts = {}) {
   const faceRef = [nearestUv(0.5, 0.5), nearestUv(0.75, 0.5), nearestUv(0.5, 0.75)];
   const hullPts = [];
   for (let i = 0; i < meshes.Model.pos.length / 3; i += 53) hullPts.push([meshes.Model.pos[i * 3], meshes.Model.pos[i * 3 + 1], meshes.Model.pos[i * 3 + 2]]);
+  // cadrage : coque + hélice
+  const boxPts = hullPts.slice();
+  for (let i = 0; i < meshes.Pales.pos.length / 3; i += 17) boxPts.push([meshes.Pales.pos[i * 3], meshes.Pales.pos[i * 3 + 1], meshes.Pales.pos[i * 3 + 2]]);
 
   // nuages : les 15 du menu à l'instant relevé, puis le même émetteur (boîte x 2,5..7,5, y 2,5..3,5, z 2,5..5,5)
   const DUMP = [[-3.1169, 3.2009, 3.5988, 4.2578], [-7.9531, 3.0475, 5.1166, 5.9152], [-7.3875, 2.7069, 3.6127, 5.9866], [-7.5583, 2.7264, 2.5143, 5.5020],
@@ -753,7 +756,7 @@ export async function mountMenuScene(canvas, opts = {}) {
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   // ---- état
-  let vw = 1, vh = 1, aspect = 1, shift = [0, 0], scale = 1;
+  let vw = 1, vh = 1, aspect = 1, shift = [0, 0], scale = 1, zoom = 1;
   let scrollY0 = 0, pointer = null, pointerTouch = false, pointerAt = -99;
   let mood = 'idle', moodStart = 0, nextBlink = 1.2, blinkStart = -9, nextGaze = 1.5;
   const gaze = { x: 0, y: 0 }, gazeT = { x: 0, y: 0 };
@@ -780,7 +783,8 @@ export async function mountMenuScene(canvas, opts = {}) {
     const view = inv(trs(cam.pos, cam.q, 1));
     // FOV vertical d'Unity (60°) ; sur un écran plus étroit que 9:16, on garde la largeur du 9:16
     // (sinon le sous-marin déborde sur les téléphones allongés)
-    const fov = aspect < 9 / 16 ? 2 * Math.atan(Math.tan(FOV * DEG / 2) * (9 / 16) / aspect) / DEG : FOV;
+    // puis le zoom du cadrage (le sous-marin remplit sa zone de l'écran)
+    const fov = 2 * Math.atan(Math.tan(FOV * DEG / 2) * (aspect < 9 / 16 ? (9 / 16) / aspect : 1) / zoom) / DEG;
     const proj = persp(fov, aspect, NEAR, FAR, sx, sy);
     return { view, proj, vp: mul(proj, view) };
   }
@@ -791,11 +795,32 @@ export async function mountMenuScene(canvas, opts = {}) {
     const w = Math.round(vw * scale), h = Math.round(vh * scale);
     canvas.width = w; canvas.height = h;
     if (w !== W || h !== H) targets(w, h);
-    // cadrage : le sous-marin au point voulu de l'écran (décentrage, la caméra ne tourne pas)
+    // cadrage (décentrage + zoom, la caméra ne tourne pas) : soit le sous-marin au point voulu de l'écran,
+    // soit sa partie hors de l'eau remplit une zone de l'écran (box : x0, y0, x1, y1 en fractions, y vers le bas ;
+    // fill : part de la largeur et de la hauteur de la zone), sur toute la boucle du menu (il tangue)
     const f = opts.framing ? opts.framing(vw, vh) : { x: 0.5, y: 0.5 };
+    zoom = 1;
     const base = viewProj(cameraAt(0), 0, 0);
-    const c = xf(base.vp, [-0.08, 0.72, 1.0]);
-    shift = [(f.x * 2 - 1) - c[0], (1 - f.y * 2) - c[1]];
+    if (f.box) {
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (let k = 0; k < 16; k++) {
+        const ps = pose(k * LOOP / 16), M = trs(ps.p, ps.q, 100);
+        for (const p of boxPts) {
+          const w = xf(M, p);
+          if (qRot(qInv(waterQ), w.slice(0, 3).map((v, i) => v - waterP[i]))[1] < -0.04) continue;   // sous l'eau : caché
+          const c = xf(base.vp, w);
+          if (c[3] <= 0) continue;
+          x0 = Math.min(x0, c[0]); x1 = Math.max(x1, c[0]); y0 = Math.min(y0, c[1]); y1 = Math.max(y1, c[1]);
+        }
+      }
+      const [bx0, by0, bx1, by1] = f.box, [fx, fy] = f.fill || [1, 1];
+      const zx0 = bx0 * 2 - 1, zx1 = bx1 * 2 - 1, zy0 = 1 - by1 * 2, zy1 = 1 - by0 * 2;
+      zoom = clamp(Math.min((zx1 - zx0) * fx / (x1 - x0), (zy1 - zy0) * fy / (y1 - y0)), 0.7, 2.5);
+      shift = [(zx0 + zx1) / 2 - (x0 + x1) / 2 * zoom, (zy0 + zy1) / 2 - (y0 + y1) / 2 * zoom];
+    } else {
+      const c = xf(base.vp, [-0.08, 0.72, 1.0]);
+      shift = [(f.x * 2 - 1) - c[0], (1 - f.y * 2) - c[1]];
+    }
   }
 
   function setMood(m) { mood = m; moodStart = now; }
