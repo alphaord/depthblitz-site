@@ -429,9 +429,10 @@ void main(){ vPos = aPos.yz; vUv = aUv; vec4 w = uModel * vec4(aPos, 1.0); vW = 
 const BAND_FS = HEAD + `
 uniform sampler2D uEdges, uGlass; uniform float uT, uLevel; uniform vec3 uColor, uCam; uniform vec4 uUnder;
 in vec2 vPos; in vec2 vUv; in vec3 vW; out vec4 o;
-const float CELL = 0.0002, YR = 141.59;
+// _YRange du matériau BandeHolo_classic : (début de la plage en Y, 1 / largeur)
+const float CELL = 0.0002, YMIN = -0.0035116551, YR = 141.59181;
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-vec2 edges(float y){ return textureLod(uEdges, vec2(clamp(y * YR, 0.0, 1.0), 0.5), 0.0).rg; }
+vec2 edges(float y){ return textureLod(uEdges, vec2(clamp((y - YMIN) * YR, 0.0, 1.0), 0.5), 0.0).rg; }
 float glass(vec2 uv){ vec3 t = texture(uGlass, uv).rgb; return 1.0 - smoothstep(0.12, 0.35, max(t.r, max(t.g, t.b))); }
 void main(){
   float y = vPos.x, z = vPos.y;
@@ -766,11 +767,12 @@ export async function mountMenuScene(canvas, opts = {}) {
     const d = smooth(0.22, 1.15, s);
     const deeper = Math.max(0, s - 1.15) / Math.max(0.5, maxS - 1.15) * 2.8;
     // repère de l'eau : caméra du menu = (0, 0,34, -3,16), 3° vers le haut par rapport à la surface penchée.
-    // En plongeant, la caméra glisse sur le côté : le sous-marin (resté en surface) sort du cadre au lieu de passer derrière le contenu.
+    // En plongeant, la caméra descend tout droit (pas de glissement de côté) et finit un peu tournée vers le bas :
+    // le sous-marin, resté en surface, sort par le haut de l'écran avant que le contenu n'arrive sous lui.
     const p0 = qRot(qInv(waterQ), CAM0.p.map((v, i) => v - waterP[i]));
-    const p1 = [-0.08 - 3.2, -1.45 - deeper * 3.2, -2.55];
+    const p1 = [p0[0], -3.0 - deeper * 2.6, p0[2]];
     const pw = [lerp(p0[0], p1[0], d), lerp(p0[1], p1[1], d), lerp(p0[2], p1[2], d)];
-    const pitchW = lerp(CAM0.pitch - 18, -15 + Math.min(deeper, 1.5) * 4, d);
+    const pitchW = lerp(CAM0.pitch - 18, 8, d);
     const pos = qRot(waterQ, pw).map((v, i) => v + waterP[i]);
     return { pos, q: qX(18 + pitchW), depth: -pw[1], dive: d, deeper };
   }

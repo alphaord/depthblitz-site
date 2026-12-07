@@ -203,7 +203,7 @@
       const droite = fiche.getBoundingClientRect().right;
       return { x: Math.min(0.8, Math.max(0.6, (droite + vw) / 2 / vw)), y: 0.55 };
     };
-    import('./assets/js/menu-scene.js?v=1')
+    import('./assets/js/menu-scene.js?v=2')
       .then(m => m.mountMenuScene(document.getElementById('scene-menu'), { framing: cadrage }))
       .catch(() => null);
 
