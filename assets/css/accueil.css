@@ -1,6 +1,8 @@
-/* Accueil Depth Blitz v4 : structure classique d'un site de jeu mobile.
-   En-tete fixe -> hero (logo, principe, badges officiels des stores, visible des l'arrivee) -> principe -> monde -> sous-marins
-   -> bande-annonce et captures -> telecharger -> pied de page. Fond : PatternWaves sur l'eau. Charge apres style.css. */
+/* Accueil Depth Blitz v5 (07/12) : structure des sites de jeux mobiles (Brawl Stars, Alto's Odyssey, Monument Valley, Subway Surfers).
+   Peu de texte : un titre court par section, une ligne au plus. L'œil va d'abord au logo, puis à la fiche de l'appli (icône + badges).
+   En-tete fixe -> hero (logo, devise, fiche appli, téléphone) -> chiffres -> 6 captures -> bande-annonce -> mondes -> sous-marins
+   -> FAQ -> telecharger -> pied de page. Les visuels sont des cases vides tant que config.js ne dit pas qu'ils sont prêts.
+   Fond : PatternWaves sur l'eau. Charge apres style.css. */
 
 body.accueil {
   --fond: #1264b4;
@@ -25,7 +27,7 @@ body.accueil {
 html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 
 /* titres facon jeu : blanc, contour bleu nuit, ombre decalee vers le bas */
-.accueil h2, .biome h3, .devise {
+.accueil h2, .devise, .monde-nom, .chiffres b {
   color: #fff;
   text-shadow: -2px 0 var(--encre-titre), 2px 0 var(--encre-titre), 0 -2px var(--encre-titre), 0 2px var(--encre-titre),
     -1.5px -1.5px var(--encre-titre), 1.5px -1.5px var(--encre-titre), -1.5px 1.5px var(--encre-titre), 1.5px 1.5px var(--encre-titre), 0 5px 0 var(--encre-titre);
@@ -54,90 +56,144 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 @media (max-width: 900px) { .menu { display: none; } }
 @media (max-width: 420px) { .marque .mot { height: 30px; } .barre .wrap { gap: 8px; } }
 
-/* ===================== HERO ===================== */
-.ouverture { padding-top: calc(var(--barre-h) + env(safe-area-inset-top, 0px) + 12px); padding-bottom: clamp(36px, 6vw, 70px); }
-/* OMEGA (03/12, demande de Paul) : plus de rendu du sous-marin ; le hero est centré sur une colonne */
+/* ===================== HERO : logo + devise + fiche de l'appli à gauche, téléphone à droite ===================== */
+.ouverture { padding-top: calc(var(--barre-h) + env(safe-area-inset-top, 0px) + 12px); padding-bottom: clamp(24px, 4vw, 44px); }
 .hero-grille {
-  min-height: min(calc(100svh - var(--barre-h) - 20px), 820px);
-  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; justify-items: center; text-align: center;
+  min-height: min(calc(100svh - var(--barre-h) - 20px), 800px);
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; gap: clamp(24px, 4vw, 56px);
 }
-.hero-texte { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
-.hero-logo { margin: 0; line-height: 0; }
-.hero-logo img { width: min(540px, 100%, calc(34svh * 1.625)); height: auto; margin-inline: auto; filter: drop-shadow(0 14px 18px rgba(0, 20, 60, 0.4)); animation: logo-in 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.2) both; }
+.hero-texte { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+.hero-logo { margin: 0 0 0 -8px; line-height: 0; }
+.hero-logo img { width: min(460px, 100%, calc(30svh * 1.625)); height: auto; filter: drop-shadow(0 14px 18px rgba(0, 20, 60, 0.4)); animation: logo-in 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.2) both; }
 @keyframes logo-in { from { transform: translateY(-30px) scale(0.92); opacity: 0; } to { transform: none; opacity: 1; } }
-.devise { margin: -4px 0 0; font: 800 clamp(1.05rem, 2vw, 1.35rem)/1.1 var(--title); letter-spacing: 0.08em; }
-.pitch { margin: 0; max-width: 32em; font-size: clamp(1.02rem, 1.6vw, 1.18rem); line-height: 1.55; color: var(--texte); }
-.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 2px 0 0; padding: 0; list-style: none; }
-.tags li { font: 800 0.72rem/1 var(--title); letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 11px 6px; border-radius: 999px; background: rgba(4, 24, 60, 0.4); border: 1.5px solid rgba(255, 255, 255, 0.35); }
+.devise { margin: 0; font: 800 clamp(1.5rem, 2.8vw, 2.1rem)/1.1 var(--title); letter-spacing: 0.05em; }
+.pitch { margin: 0; max-width: 30em; font-size: clamp(1.02rem, 1.5vw, 1.15rem); line-height: 1.5; color: var(--texte); text-wrap: balance; }
+.mentions-achat { margin: 0; font-size: 0.8rem; color: var(--doux); opacity: 0.85; }
+
+/* La fiche de l'appli : ce qui doit attirer l'œil après le logo. Icône en grand, nom, faits, badges officiels, QR. */
+.fiche-app {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "icone infos qr" "dispo dispo qr";
+  align-items: center; gap: 14px 18px; width: min(620px, 100%); margin-top: 10px; padding: 18px 20px 18px 18px;
+  border-radius: 28px; background: rgba(4, 24, 60, 0.55); border: 2px solid rgba(255, 255, 255, 0.75); backdrop-filter: blur(8px);
+  box-shadow: 0 8px 0 rgba(4, 22, 56, 0.55), 0 22px 40px rgba(0, 10, 40, 0.35);
+}
+.fiche-app .fiche-icone {
+  grid-area: icone; width: 108px; height: 108px; border-radius: 23%; border: 3px solid #fff;
+  box-shadow: 0 6px 0 rgba(10, 40, 100, 0.55), 0 0 0 7px rgba(143, 243, 255, 0.14), 0 14px 26px rgba(0, 10, 40, 0.45);
+}
+.fiche-infos { grid-area: infos; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 0; }
+.fiche-nom { margin: 0; font: 800 1.65rem/1 var(--title); color: #fff; letter-spacing: 0.01em; }
+.fiche-faits { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.fiche-faits b { padding: 5px 10px 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); font: 700 0.82rem/1.2 var(--body); color: #eaf6ff; white-space: nowrap; }
+.fiche-infos .lancement { padding: 6px 11px 5px; font-size: 0.66rem; }
+.fiche-app .dispo { grid-area: dispo; align-items: flex-start; margin: 0; --bh: 48px; }
+.fiche-app .badges { justify-content: flex-start; }
+
+/* Téléphone du hero (ordinateur seulement) */
+.hero-tel { position: relative; display: flex; justify-content: center; }
+.hero-tel::before { content: ""; position: absolute; inset: 8% -6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(143, 243, 255, 0.32), transparent); filter: blur(8px); }
 
 @media (max-width: 960px) {
-  .hero-grille { min-height: 0; }
-  .hero-logo img { width: min(400px, 82vw, calc(26svh * 1.625)); }
+  .hero-grille { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hero-texte { align-items: center; text-align: center; }
+  .hero-logo { margin: 0; }
+  .hero-logo img { width: min(360px, 78vw, calc(24svh * 1.625)); margin-inline: auto; }
+  .hero-tel { display: none; }
+  .fiche-app { text-align: left; }
 }
+@media (max-width: 560px) {
+  .fiche-app { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icone infos" "dispo dispo"; gap: 14px; padding: 14px; border-radius: 24px; }
+  .fiche-app .fiche-icone { width: 84px; height: 84px; }
+  .fiche-nom { font-size: 1.4rem; }
+  .fiche-faits b { font-size: 0.76rem; padding: 4px 8px 3px; }
+  .fiche-app .dispo { align-items: center; --bh: 46px; }
+  .fiche-app .badges { justify-content: center; }
+}
+
+/* ===================== TELEPHONE ET CASES (emplacements des visuels) =====================
+   .case = case vide (dégradé + petite icône image) ; site.js y ajoute l'image quand le groupe est prêt dans config.js. */
+.tel {
+  --e: 8px; position: relative; padding: calc(var(--e) * 2.4) var(--e); border-radius: calc(var(--e) * 4.6);
+  background: linear-gradient(160deg, #24487c, #0b1d3d 60%, #081428); border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 18px 36px rgba(0, 10, 40, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.tel::before { content: ""; position: absolute; top: calc(var(--e) * 0.95); left: 50%; width: 24%; height: max(3px, calc(var(--e) * 0.45)); transform: translateX(-50%); border-radius: 99px; background: rgba(255, 255, 255, 0.2); }
+.tel .case { aspect-ratio: 9 / 16; border-radius: calc(var(--e) * 2.6); }
+.tel.grand { --e: 12px; width: clamp(220px, calc((100svh - 220px) * 0.5), 300px); }
+
+.case {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='3'/%3E%3Cpath d='m3 16 5-5 4 4 3-3 6 6'/%3E%3Ccircle cx='16' cy='9' r='1.6'/%3E%3C/svg%3E");
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, rgba(170, 225, 255, 0.16), rgba(120, 190, 255, 0.05)), rgba(3, 18, 44, 0.45);
+}
+.case::after {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 28%; max-width: 44px; aspect-ratio: 1; background: rgba(255, 255, 255, 0.24);
+  -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat;
+}
+.case.pleine::after { display: none; }
+.case img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ===================== EN CHIFFRES ===================== */
+.chiffres { padding-block: 4px clamp(8px, 2vw, 18px); }
+.chiffres ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 18px); margin: 0 auto; list-style: none; }
+.chiffres li { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 8px 16px; border-radius: 22px; text-align: center; background: var(--panneau); border: 1.5px solid var(--filet); backdrop-filter: blur(6px); }
+.chiffres b { font: 800 clamp(2.2rem, 4.4vw, 3.3rem)/1 var(--title); color: #ffd43b; letter-spacing: 0.02em; }
+.chiffres li > span { font: 800 0.76rem/1.2 var(--title); letter-spacing: 0.14em; text-transform: uppercase; color: #fff; }
+@media (max-width: 700px) { .chiffres ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ===================== SECTIONS ===================== */
-.bloc { padding-block: clamp(60px, 9vw, 116px); }
-.tete { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin-bottom: clamp(28px, 4vw, 46px); }
-.tete .sur { font: 800 0.78rem/1 var(--title); letter-spacing: 0.24em; text-transform: uppercase; color: #8ff3ff; }
+.bloc { padding-block: clamp(48px, 7vw, 96px); }
+.bloc.serre { padding-top: clamp(8px, 2vw, 24px); }
+.tete { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin-bottom: clamp(24px, 3.4vw, 40px); }
 .tete h2 { margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: 0.02em; text-wrap: balance; }
-.tete p { margin: 0; max-width: 38em; color: var(--doux); font-size: 1.05rem; }
+.tete p { margin: 0; max-width: 34em; color: var(--doux); font-size: 1.05rem; text-wrap: balance; }
 
-/* le principe : 4 cartes */
-.principes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); }
-.carte { display: flex; flex-direction: column; gap: 10px; padding: 14px 14px 20px; border-radius: 26px; background: var(--panneau); border: 1.5px solid var(--filet); backdrop-filter: blur(6px); min-width: 0; }
-.carte .pic {
-  height: 150px; border-radius: 18px; display: grid; place-items: center; overflow: hidden;
-  background: linear-gradient(180deg, #5cbcff 0%, #2f86ec 45%, #1f5fc8 100%); border: 3px solid #fff; box-shadow: 0 5px 0 #123f8f;
+/* ===================== LE JEU : 6 captures dans des téléphones, comme la fiche store ===================== */
+.galerie { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
+.capture { margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.capture .tel { --e: 6px; }
+.capture figcaption { display: flex; flex-direction: column; gap: 4px; text-align: center; }
+.capture figcaption b { font: 800 0.95rem/1.15 var(--title); letter-spacing: 0.02em; color: #fff; text-wrap: balance; }
+.capture figcaption > span { font-size: 0.85rem; line-height: 1.35; color: var(--doux); }
+@media (max-width: 1100px) {
+  .galerie { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 18px; scrollbar-width: thin; }
+  .capture { flex: 0 0 min(40%, 220px); scroll-snap-align: start; }
 }
-.carte .pic img { width: 110px; height: 110px; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.3)); }
-.carte h3 { margin: 6px 4px 0; font-size: 1.45rem; letter-spacing: 0.02em; color: #fff; }
-.carte p { margin: 0 4px; color: var(--doux); font-size: 0.98rem; line-height: 1.5; }
-.mini-hud { display: grid; justify-items: start; padding: 10px 18px 12px; border-radius: 18px; background: rgba(4, 16, 40, 0.6); border: 2px solid rgba(255, 255, 255, 0.8); box-shadow: 0 5px 0 rgba(0, 8, 24, 0.45); }
-.mini-hud small { font: 800 0.62rem/1 var(--title); letter-spacing: 0.18em; color: #8ff3ff; }
-.mini-hud b { font: 800 2rem/1.1 var(--title); color: #fff; text-shadow: 0 3px 0 #06204a; font-variant-numeric: tabular-nums; }
-.mini-sonar { position: relative; width: 120px; height: 120px; border-radius: 50%; border: 2px solid rgba(143, 243, 255, 0.85); background: radial-gradient(circle, rgba(0, 30, 60, 0.35), rgba(0, 20, 50, 0.65)); overflow: hidden; display: grid; place-items: center; }
-.mini-sonar::before { content: ""; position: absolute; inset: 22%; border-radius: 50%; border: 1.5px solid rgba(143, 243, 255, 0.45); }
-.mini-sonar i { position: absolute; inset: 0; background: conic-gradient(from 0deg, transparent 75%, rgba(143, 243, 255, 0.6)); animation: tourne 3s linear infinite; }
-.mini-sonar b { position: relative; font: 800 1.05rem/1 var(--title); letter-spacing: 0.08em; color: #fff; text-shadow: 0 0 10px #8ff3ff, 0 2px 0 #06204a; }
-@keyframes tourne { to { transform: rotate(360deg); } }
-.mini-cartes { position: relative; width: 150px; height: 110px; }
-.mini-cartes i { position: absolute; left: 50%; bottom: 0; width: 62px; height: 90px; margin-left: -31px; border-radius: 12px; border: 3px solid #fff; box-shadow: 0 4px 0 rgba(0, 20, 60, 0.4); transform-origin: 50% 120%; }
-.mini-cartes i::after { content: "★"; position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255, 255, 255, 0.9); font-size: 1.6rem; }
-.mini-cartes .c1 { background: linear-gradient(180deg, #ff8a8a, #e53935); transform: rotate(-18deg); }
-.mini-cartes .c2 { background: linear-gradient(180deg, #7ff0e2, #14b8a6); transform: rotate(0deg) translateY(-8px); }
-.mini-cartes .c3 { background: linear-gradient(180deg, #ffe27a, #f0a400); transform: rotate(18deg); }
-@media (max-width: 980px) { .principes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) {
-  .principes { gap: 10px; }
-  .carte { padding: 8px 8px 14px; border-radius: 20px; gap: 6px; }
-  .carte .pic { height: 104px; border-radius: 14px; }
-  .carte .pic img { width: 76px; height: 76px; }
-  .carte h3 { font-size: 1.15rem; }
-  .carte p { font-size: 0.86rem; line-height: 1.4; }
-  .mini-hud { padding: 7px 11px 8px; } .mini-hud b { font-size: 1.35rem; }
-  .mini-sonar { width: 84px; height: 84px; } .mini-sonar b { font-size: 0.8rem; }
-  .mini-cartes { transform: scale(0.72); }
-}
+@media (max-width: 560px) { .capture { flex-basis: 56%; } }
 
-/* le monde : 3 biomes */
-.biomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); margin: 0; }
-.biome {
-  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-height: 340px; padding: 24px 22px 22px;
-  border-radius: 28px; border: 3px solid rgba(255, 255, 255, 0.9); background: var(--bg); box-shadow: 0 8px 0 var(--ep), 0 20px 34px rgba(0, 10, 40, 0.35);
+/* ===================== BANDE-ANNONCE (16:9, chargée au clic seulement) ===================== */
+.case.video {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='black' stroke-width='1.4'/%3E%3Cpath d='M10 8.3v7.4l6-3.7z'/%3E%3C/svg%3E");
+  aspect-ratio: 16 / 9; max-width: 920px; margin: 0 auto; border-radius: clamp(18px, 2.4vw, 28px); border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 0 rgba(4, 22, 56, 0.5), 0 22px 40px rgba(0, 10, 40, 0.35);
 }
-.biome::before { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.28), transparent 70%); }
-.biome .num { position: relative; font: 800 0.75rem/1 var(--title); letter-spacing: 0.26em; color: rgba(255, 255, 255, 0.85); }
-.biome h3 { --encre-titre: var(--ep); position: relative; margin: 0; font-size: clamp(2rem, 3.4vw, 2.6rem); letter-spacing: 0.04em; }
-.biome p { position: relative; margin: 0; color: rgba(255, 255, 255, 0.88); font-size: 0.98rem; }
-.biome .boss { position: relative; counter-reset: z; list-style: none; margin: auto 0 0; padding: 0; display: grid; gap: 6px; }
-.biome .boss li { counter-increment: z; display: flex; justify-content: space-between; align-items: center; padding: 8px 12px 7px; border-radius: 12px; background: rgba(0, 0, 0, 0.22); font: 800 0.95rem/1 var(--title); letter-spacing: 0.08em; }
-.biome .boss li::after { content: counter(z) "\202F000 m"; font-size: 0.72rem; letter-spacing: 0.06em; opacity: 0.75; font-variant-numeric: tabular-nums; }
+.case.video::after { width: 13%; max-width: 84px; }
+.case.video .bientot { position: absolute; left: 0; right: 0; top: 50%; margin-top: min(8.5%, 58px); text-align: center; font: 800 0.78rem/1 var(--title); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+.case.video .lecture { position: absolute; inset: 0; z-index: 1; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; color: transparent; font-size: 0; }
+.case.video .lecture:focus-visible { outline: 3px solid #fff; outline-offset: -6px; border-radius: inherit; }
+.case.video.prete::after { background: #fff; filter: drop-shadow(0 4px 10px rgba(0, 10, 40, 0.5)); }
+.case.video.prete .bientot { display: none; }
+.case.video.lancee::after { display: none; }
+.case.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ===================== LES MONDES : une case paysage + le nom ===================== */
+.mondes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+.monde {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 26px; border: 3px solid rgba(255, 255, 255, 0.9);
+  background: var(--bg); box-shadow: 0 8px 0 var(--ep), 0 20px 34px rgba(0, 10, 40, 0.35);
+}
+.monde .case.paysage { aspect-ratio: 16 / 10; background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)), rgba(0, 10, 30, 0.28); border-bottom: 3px solid rgba(255, 255, 255, 0.9); }
+.monde-nom { --encre-titre: var(--ep); margin: 0; padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 6px; font: 800 clamp(1.6rem, 2.6vw, 2.1rem)/1 var(--title); letter-spacing: 0.04em; }
+.monde-nom small { font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85); text-shadow: none; }
 .b-a { --bg: linear-gradient(170deg, #48c2ff 0%, #1268c4 50%, #062456 100%); --ep: #08306a; }
 .b-b { --bg: linear-gradient(170deg, #36dcb6 0%, #0e8a72 50%, #03302a 100%); --ep: #04443a; }
 .b-c { --bg: linear-gradient(170deg, #f3b066 0%, #b44a2e 42%, #6a2350 72%, #1c2c48 100%); --ep: #4a2208; }
-@media (max-width: 900px) { .biomes { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } .biome { min-height: 0; } }
+@media (max-width: 900px) {
+  .mondes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 20px; scrollbar-width: thin; }
+  .monde { flex: 0 0 min(78%, 360px); scroll-snap-align: start; }
+}
 
-/* la flotte : 7 socles */
+/* ===================== LA FLOTTE : 7 socles ===================== */
 .quai { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
 /* OMEGA (03/12) : plus de rendu du sous-marin ; nom sur la plaque, puis l'icône du pouvoir en grand */
 .socle {
@@ -158,24 +214,15 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
   .plaque { font-size: 0.9rem; } .pv { font-size: 0.82rem; }
 }
 
-/* en jeu : emplacements */
-.medias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 20px); max-width: 860px; margin: 0 auto; }
-.emplacement {
-  display: grid; place-items: center; aspect-ratio: 9 / 16; border-radius: clamp(16px, 2.6vw, 28px); border: 2px dashed rgba(255, 255, 255, 0.4);
-  background: rgba(3, 18, 44, 0.4); font: 800 clamp(0.72rem, 1.4vw, 0.9rem)/1.2 var(--title); letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); text-align: center; padding: 10px;
-}
-.emplacement.video { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
-
-/* telecharger : panneau facon popup du jeu */
+/* ===================== TELECHARGER : panneau facon popup du jeu ===================== */
 .appel {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
   max-width: 900px; margin: 0 auto; padding: 46px clamp(16px, 4vw, 48px) 46px;
   border-radius: 34px; border: 4px solid #fff;
   background: linear-gradient(180deg, #5cbcff 0%, #2f86ec 42%, #1f5fc8 100%);
   box-shadow: 0 10px 0 #123f8f, 0 26px 44px rgba(0, 10, 40, 0.45), inset 0 3px 0 rgba(255, 255, 255, 0.5);
 }
-.appel h2 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); }
-.appel p { margin: 0 0 12px; color: #eaf6ff; font-size: 1.05rem; }
+.appel h2 { margin: 0 0 6px; font-size: clamp(2rem, 5vw, 3rem); }
 
 /* ===================== BADGES OFFICIELS DES STORES =====================
    OMEGA (07/12) : les vrais badges Apple et Google remplacent les boutons maison. Règles suivies :
@@ -191,23 +238,21 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 .badge:focus-visible, .pc:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .badge[aria-disabled="true"], .pc[aria-disabled="true"] { cursor: default; }
 
-/* « Sortie prochaine » : pastille au-dessus des badges, tant qu'aucun lien n'est rempli */
+/* « Sortie prochaine » : pastille, tant qu'aucun lien n'est rempli */
 .lancement {
   display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 7px 14px 6px; border-radius: 999px;
   font: 800 0.74rem/1 var(--title); letter-spacing: 0.16em; text-transform: uppercase; color: #fff;
   background: rgba(4, 24, 60, 0.5); border: 1.5px solid rgba(143, 243, 255, 0.55);
 }
-.lancement i { width: 8px; height: 8px; border-radius: 50%; background: #8ff3ff; box-shadow: 0 0 0 0 rgba(143, 243, 255, 0.7); animation: veille 2s ease-out infinite; }
+.lancement i { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #8ff3ff; box-shadow: 0 0 0 0 rgba(143, 243, 255, 0.7); animation: veille 2s ease-out infinite; }
 @keyframes veille { 70% { box-shadow: 0 0 0 9px rgba(143, 243, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(143, 243, 255, 0); } }
 
 /* Google Play Jeux sur PC : ligne discrète sous les badges */
-.pc { display: inline-flex; align-items: center; gap: 8px; color: var(--doux); text-decoration: none; font: 600 0.92rem/1.2 var(--body); }
+.pc { display: inline-flex; align-items: center; gap: 8px; color: var(--doux); text-decoration: none; font: 600 0.9rem/1.2 var(--body); }
 .pc svg { width: 18px; height: 18px; flex: none; color: #8ff3ff; }
 .pc:not([aria-disabled="true"]):hover { color: #fff; text-decoration: underline; }
 .appel .pc { color: #eaf6ff; }
 .appel .pc svg { color: #fff; }
-
-.mentions-achat { margin: -6px 0 0; font-size: 0.8rem; color: var(--doux); opacity: 0.85; }
 
 /* Mode sortie (site.js ajoute .db-sortie dès qu'un lien est rempli) : seuls les badges qui ont un lien restent */
 .si-sortie { display: none; }
@@ -223,45 +268,23 @@ html[data-os="ios"] #stores-haut .pc, html[data-os="android"] #stores-haut .pc {
   .dispo { --bh: 46px; }
   .dispo.grand { --bh: 48px; }
 }
-@media (max-width: 340px) { .dispo, .dispo.grand { --bh: 42px; } }
-
-/* Défie tes amis : mini classement */
-.mini-classement { display: grid; gap: 7px; width: min(170px, 88%); }
-.mini-classement i {
-  display: flex; align-items: center; gap: 8px; padding: 5px 8px 5px 5px; border-radius: 12px; font-style: normal;
-  background: rgba(4, 16, 40, 0.6); border: 2px solid rgba(255, 255, 255, 0.55); font: 800 0.66rem/1 var(--title); letter-spacing: 0.08em; color: #fff;
-}
-.mini-classement i.moi { border-color: #ffd43b; background: rgba(40, 30, 0, 0.45); }
-.mini-classement b { width: 20px; height: 20px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 0.7rem; background: #ffd43b; color: #5a3a00; }
-.mini-classement i:nth-child(2) b { background: #e3ecf5; color: #34465a; }
-.mini-classement i:nth-child(3) b { background: #f2a66a; color: #5a2a00; }
-.mini-classement s { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.14); position: relative; text-decoration: none; overflow: hidden; }
-.mini-classement s::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 4px; background: linear-gradient(90deg, #46f0d8, #8ff3ff); }
-.mini-classement i.moi s::after { background: linear-gradient(90deg, #ffb703, #ffe27a); }
-@media (max-width: 560px) {
-  .mini-classement { gap: 5px; }
-  .mini-classement i { gap: 5px; padding: 3px 6px 3px 3px; border-radius: 10px; font-size: 0.56rem; }
-  .mini-classement b { width: 16px; height: 16px; font-size: 0.6rem; }
-  .mini-classement s { height: 6px; }
-}
-
-/* Le monde : phrase de fin sous les 3 cartes */
-.apres { max-width: 40em; margin: clamp(22px, 3vw, 34px) auto 0; text-align: center; color: var(--doux); font-size: 1.02rem; text-wrap: balance; }
+@media (max-width: 340px) { .dispo, .dispo.grand, .fiche-app .dispo { --bh: 42px; } }
 
 /* ===================== ICÔNE DU JEU (retouche de Paul, 07/12) ===================== */
 .icone-jeu { display: block; width: 38px; height: 38px; flex: none; border-radius: 22%; object-fit: cover; box-shadow: 0 3px 8px rgba(0, 20, 60, 0.35); }
-.icone-jeu.grande { width: 104px; height: 104px; border: 3px solid #fff; box-shadow: 0 8px 0 rgba(10, 40, 100, 0.55), 0 16px 28px rgba(0, 10, 40, 0.4); }
+.icone-jeu.grande { width: 112px; height: 112px; border: 3px solid #fff; box-shadow: 0 8px 0 rgba(10, 40, 100, 0.55), 0 16px 28px rgba(0, 10, 40, 0.4); }
 @media (max-width: 420px) { .marque .icone-jeu { width: 32px; height: 32px; } }
 @media (max-width: 340px) { .marque .icone-jeu { display: none; } }
 
 /* ===================== QR CODE (ordinateur seulement) ===================== */
 .dispo-ligne { display: flex; align-items: center; justify-content: center; gap: 22px 28px; flex-wrap: wrap; }
-.qr-bloc { display: none; flex-direction: column; align-items: center; gap: 7px; width: 116px; text-align: center; font: 700 0.74rem/1.25 var(--body); color: var(--doux); }
+.qr-bloc { grid-area: qr; display: none; flex-direction: column; align-items: center; gap: 7px; width: 116px; text-align: center; font: 700 0.74rem/1.25 var(--body); color: var(--doux); }
 .qr-bloc img { width: 104px; height: 104px; padding: 5px; border-radius: 14px; background: #fff; box-shadow: 0 6px 16px rgba(0, 10, 40, 0.35); }
 .appel .qr-bloc { color: #eaf6ff; }
 @media (min-width: 900px) {
   html[data-os="autre"] .qr-bloc { display: flex; }
-  html[data-os="autre"] .dispo-ligne .qr-bloc { padding-left: 26px; border-left: 1.5px solid rgba(255, 255, 255, 0.25); }
+  html[data-os="autre"] .dispo-ligne .qr-bloc, html[data-os="autre"] .fiche-app .qr-bloc { padding-left: 22px; border-left: 1.5px solid rgba(255, 255, 255, 0.25); }
+  html[data-os="autre"] .fiche-app .qr-bloc { width: 138px; align-self: stretch; justify-content: center; }
 }
 
 /* ===================== PRÉ-INSCRIPTION GOOGLE PLAY (si preinscriptionUrl est rempli avant la sortie) ===================== */
@@ -270,18 +293,8 @@ html[data-os="ios"] #stores-haut .pc, html[data-os="android"] #stores-haut .pc {
 .db-preinscription .badge.gp { display: none; }
 html[data-os="ios"] #stores-haut .badge.prereg { display: none; }
 
-/* ===================== EN JEU : les 6 captures de la fiche store ===================== */
-.galerie { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
-.capture { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.capture img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; border: 3px solid #fff; background: rgba(3, 18, 44, 0.5); box-shadow: 0 6px 0 rgba(10, 40, 100, 0.5), 0 14px 26px rgba(0, 10, 40, 0.35); }
-.capture figcaption { text-align: center; font: 800 0.8rem/1.2 var(--title); letter-spacing: 0.06em; text-transform: uppercase; color: #fff; }
-@media (max-width: 1000px) {
-  .galerie { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 18px; scrollbar-width: thin; }
-  .capture { flex: 0 0 min(46%, 230px); scroll-snap-align: start; }
-}
-
 /* ===================== FAQ ===================== */
-.faq { display: grid; gap: 10px; max-width: 820px; margin: 0 auto; }
+.faq { display: grid; gap: 10px; max-width: 760px; margin: 0 auto; }
 .faq details { border-radius: 18px; background: var(--panneau); border: 1.5px solid var(--filet); backdrop-filter: blur(6px); }
 .faq summary {
   display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; cursor: pointer; list-style: none;
@@ -335,5 +348,8 @@ html[data-os="ios"] #stores-haut .badge.prereg { display: none; }
 @media (min-width: 761px) { .dl-mobile { display: none !important; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .mini-sonar i, .hero-logo img, .dl-mobile, .lancement i { animation: none; }
+  .hero-logo img, .dl-mobile, .lancement i { animation: none; }
 }
+
+/* Lisibilité : petite ombre sous les textes fins, quand une vague claire du fond passe derrière */
+.pitch, .mentions-achat, .tete p, .capture figcaption > span, .pc, .qr-bloc { text-shadow: 0 1px 2px rgba(2, 16, 44, 0.75), 0 0 10px rgba(2, 16, 44, 0.45); }

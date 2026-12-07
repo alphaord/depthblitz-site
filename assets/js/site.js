@@ -96,6 +96,39 @@
       }
     });
 
+    // ---------- visuels de l'accueil : cases vides tant que config.js ne dit pas qu'ils sont prets ----------
+    var prets = { captures: !!cfg.capturesPretes, mondes: !!cfg.mondesPrets };
+    document.querySelectorAll(".case[data-visuel]").forEach(function (c) {
+      if (!prets[c.getAttribute("data-groupe")]) return;
+      var im = new Image();
+      im.alt = ""; im.decoding = "async"; im.loading = "lazy";
+      im.onload = function () { c.classList.add("pleine"); };
+      im.onerror = function () { im.remove(); };
+      im.src = "assets/img/" + c.getAttribute("data-visuel");
+      c.appendChild(im);
+    });
+
+    // ---------- bande-annonce YouTube : rien n'est charge chez YouTube avant le clic ----------
+    var ba = document.getElementById("bande-annonce");
+    var id = (cfg.bandeAnnonce || "").match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);
+    if (ba && id) {
+      var lire = ba.querySelector(".lecture");
+      ba.classList.add("prete");
+      if (lire) {
+        lire.hidden = false;
+        lire.addEventListener("click", function () {
+          var f = document.createElement("iframe");
+          f.src = "https://www.youtube-nocookie.com/embed/" + id[1] + "?autoplay=1&rel=0";
+          f.title = "Depth Blitz";
+          f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+          f.allowFullscreen = true;
+          ba.classList.add("lancee");
+          lire.remove();
+          ba.appendChild(f);
+        });
+      }
+    }
+
     var y = document.querySelectorAll("[data-year]");
     y.forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
