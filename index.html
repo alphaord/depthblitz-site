@@ -19,7 +19,7 @@
   <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=22">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=23">
   <script src="assets/js/config.js?v=9"></script>
   <script src="assets/js/site.js?v=8"></script>
   <script type="application/ld+json">
@@ -48,12 +48,11 @@
     <div class="wrap">
       <nav class="menu" aria-label="Sections">
         <a href="#jeu"><span lang="fr">Le jeu</span><span lang="en">The game</span></a>
-        <a href="#monde"><span lang="fr">Mondes</span><span lang="en">Worlds</span></a>
-        <a href="#flotte"><span lang="fr">Sous-marins</span><span lang="en">Submarines</span></a>
-        <a href="#faq">FAQ</a>
+        <a href="#video"><span lang="fr">Bande-annonce</span><span lang="en">Trailer</span></a>
       </nav>
+      <a class="wiki-btn" href="wiki.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h11a3 3 0 0 1 3 3v14a1 1 0 0 1-1 1H6a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2Zm0 2v13a1 1 0 0 0 1 1h11v-2H7V5H5Zm4 0v10h8V6a1 1 0 0 0-1-1H9Zm2 2h4v2h-4V7Z"/></svg>Wiki Blitz</a>
       <button class="lang" type="button">EN</button>
-      <a class="mini-dl" href="#telecharger"><span lang="fr">Télécharger</span><span lang="en">Download</span></a>
+      <a class="mini-dl" href="#haut"><span lang="fr">Télécharger</span><span lang="en">Download</span></a>
     </div>
   </header>
 
@@ -161,122 +160,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ===================== LES MONDES (jamais de nombre de boss : il y a aussi les variantes et la boucle des abysses) =====================
-         Cases vides pour l'instant. Pour les remplir : déposer assets/img/mondes/monde-1.jpg … monde-3.jpg
-         (paysage, 1600x1000 par exemple), puis mettre mondesPrets: true dans config.js. -->
-    <section class="bloc" id="monde">
-      <div class="wrap">
-        <header class="tete">
-          <h2><span lang="fr">3 mondes à explorer</span><span lang="en">3 worlds to explore</span></h2>
-        </header>
-        <div class="mondes">
-          <article class="monde b-a">
-            <div class="case paysage" data-groupe="mondes" data-visuel="mondes/monde-1.jpg"></div>
-            <p class="monde-nom"><small><span lang="fr">Monde 1</span><span lang="en">World 1</span></small>APHOTIA</p>
-          </article>
-          <article class="monde b-b">
-            <div class="case paysage" data-groupe="mondes" data-visuel="mondes/monde-2.jpg"></div>
-            <p class="monde-nom"><small><span lang="fr">Monde 2</span><span lang="en">World 2</span></small>BATHYSIS</p>
-          </article>
-          <article class="monde b-c">
-            <div class="case paysage" data-groupe="mondes" data-visuel="mondes/monde-3.jpg"></div>
-            <p class="monde-nom"><small><span lang="fr">Monde 3</span><span lang="en">World 3</span></small>CATABYSSIA</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== LA FLOTTE : 7 sous-marins, 7 pouvoirs ===================== -->
-    <section class="bloc" id="flotte">
-      <div class="wrap">
-        <header class="tete">
-          <h2><span lang="fr">7 sous-marins, 7 pouvoirs</span><span lang="en">7 submarines, 7 powers</span></h2>
-          <p><span lang="fr">Et plus de 300 objets pour personnaliser le tien.</span><span lang="en">And over 300 items to make yours unique.</span></p>
-        </header>
-        <div class="quai">
-          <article class="socle" style="--t:#ffd43b"><b class="plaque">CLASSIC</b><span class="pv"><img src="assets/img/pouvoir-classic.png" width="160" height="160" alt="" loading="lazy">Rafale Max</span></article>
-          <article class="socle" style="--t:#4fb0ff"><b class="plaque">ECTO</b><span class="pv"><img src="assets/img/pouvoir-ecto.png" width="160" height="160" alt="" loading="lazy"><span lang="fr">Électrique</span><span lang="en">Electric</span></span></article>
-          <article class="socle" style="--t:#ff8a3d"><b class="plaque">BURBO</b><span class="pv"><img src="assets/img/pouvoir-burbo.png" width="160" height="160" alt="" loading="lazy"><span lang="fr">Scies</span><span lang="en">Saws</span></span></article>
-          <article class="socle" style="--t:#b46cff"><b class="plaque">OMEGA</b><span class="pv"><img src="assets/img/pouvoir-omega.png" width="160" height="160" alt="" loading="lazy"><span lang="fr">Tête chercheuse</span><span lang="en">Homing</span></span></article>
-          <article class="socle" style="--t:#46f0d8"><b class="plaque">ULTRA</b><span class="pv"><img src="assets/img/pouvoir-ultra.png" width="160" height="160" alt="" loading="lazy"><span lang="fr">Bouclier</span><span lang="en">Shield</span></span></article>
-          <article class="socle" style="--t:#ff6fa5"><b class="plaque">FUTURE</b><span class="pv"><img src="assets/img/pouvoir-future.png" width="160" height="160" alt="" loading="lazy"><span lang="fr">Ralenti</span><span lang="en">Slow-mo</span></span></article>
-          <article class="socle" style="--t:#7dff7a"><b class="plaque">SPEDO</b><span class="pv"><img src="assets/img/pouvoir-spedo.png" width="160" height="160" alt="" loading="lazy">Clone</span></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== FAQ (réponses courtes) ===================== -->
-    <section class="bloc" id="faq">
-      <div class="wrap">
-        <header class="tete">
-          <h2><span lang="fr">Questions fréquentes</span><span lang="en">FAQ</span></h2>
-        </header>
-        <div class="faq">
-          <details>
-            <summary><span lang="fr">C'est gratuit ?</span><span lang="en">Is it free?</span></summary>
-            <p><span lang="fr">Oui. Les achats intégrés et les publicités sont facultatifs : c'est toi qui choisis.</span><span lang="en">Yes. In-app purchases and ads are optional: it's your choice.</span></p>
-          </details>
-          <details>
-            <summary><span lang="fr">On peut jouer sans connexion ?</span><span lang="en">Can I play offline?</span></summary>
-            <p><span lang="fr">Oui. Ta progression est envoyée dès que la connexion revient. Seuls les amis et les classements demandent une connexion.</span><span lang="en">Yes. Your progress syncs as soon as you are back online. Only friends and leaderboards need a connection.</span></p>
-          </details>
-          <details>
-            <summary><span lang="fr">Sur quels appareils ?</span><span lang="en">Which devices?</span></summary>
-            <p><span lang="fr">Android, iPhone, iPad, et PC avec Google Play Jeux.</span><span lang="en">Android, iPhone, iPad, and PC with Google Play Games.</span></p>
-          </details>
-          <details>
-            <summary><span lang="fr">Quand sort le jeu ?</span><span lang="en">When does it come out?</span></summary>
-            <p><span lang="fr">Bientôt. Les boutons de téléchargement s'activeront le jour de la sortie.</span><span lang="en">Soon. The download buttons will switch on on release day.</span></p>
-          </details>
-          <details>
-            <summary><span lang="fr">Comment on joue ?</span><span lang="en">How do you play?</span></summary>
-            <p><span lang="fr">Glisse ton doigt pour bouger : ton sous-marin tire tout seul. Tape deux fois pour tirer vers le bas.</span><span lang="en">Slide your finger to move: your sub fires on its own. Double-tap to shoot downward.</span></p>
-          </details>
-          <details>
-            <summary><span lang="fr">Et mes données ?</span><span lang="en">What about my data?</span></summary>
-            <p><span lang="fr">Tout est dans la</span><span lang="en">It's all in the</span> <a href="confidentialite.html"><span lang="fr">politique de confidentialité</span><span lang="en">privacy policy</span></a>. <span lang="fr">Tu peux</span><span lang="en">You can</span> <a href="suppression-compte.html"><span lang="fr">supprimer ton compte</span><span lang="en">delete your account</span></a> <span lang="fr">à tout moment.</span><span lang="en">at any time.</span></p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== TELECHARGER ===================== -->
-    <section class="bloc" id="telecharger">
-      <div class="wrap">
-        <div class="appel">
-          <img class="icone-jeu grande" src="assets/img/icone-depth-blitz.jpg" width="512" height="512" alt="Icône de Depth Blitz" loading="lazy">
-          <h2><span lang="fr">Prêt à plonger ?</span><span lang="en">Ready to dive?</span></h2>
-          <div class="dispo-ligne">
-            <div class="dispo grand">
-              <p class="lancement si-avant"><i aria-hidden="true"></i><span lang="fr">Sortie prochaine</span><span lang="en">Coming soon</span></p>
-              <nav class="badges" aria-label="Télécharger">
-                <a class="badge as" href="#" data-store="appStoreUrl" aria-disabled="true">
-                  <img lang="fr" src="assets/img/badges/app-store-fr.svg" width="127" height="40" alt="Télécharger dans l'App Store" loading="lazy">
-                  <img lang="en" src="assets/img/badges/app-store-en.svg" width="120" height="40" alt="Download on the App Store" loading="lazy">
-                </a>
-                <a class="badge gp" href="#" data-store="playStoreUrl" aria-disabled="true">
-                  <img lang="fr" src="assets/img/badges/google-play-fr.png" width="646" height="192" alt="Disponible sur Google Play" loading="lazy">
-                  <img lang="en" src="assets/img/badges/google-play-en.png" width="564" height="168" alt="Get it on Google Play" loading="lazy">
-                </a>
-                <a class="badge prereg" href="#" data-store="preinscriptionUrl" aria-disabled="true">
-                  <img lang="fr" data-src="assets/img/badges/google-play-preinscription-fr.png" width="646" height="192" alt="Préinscription sur Google Play">
-                  <img lang="en" data-src="assets/img/badges/google-play-preregister-en.png" width="646" height="192" alt="Pre-register on Google Play">
-                </a>
-              </nav>
-              <a class="pc" href="#" data-store="playPcUrl" aria-disabled="true">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v9h16V6H4Z"/></svg>
-                <span lang="fr">Aussi sur PC avec Google Play Jeux</span><span lang="en">Also on PC with Google Play Games</span>
-              </a>
-            </div>
-            <div class="qr-bloc">
-              <img src="assets/img/qr-jouer.svg" width="33" height="33" alt="QR code vers depthblitz.fr/jouer" loading="lazy">
-              <span lang="fr">Scanne avec ton téléphone</span><span lang="en">Scan with your phone</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer id="pied">
@@ -285,6 +168,7 @@
         <div><b>Depth Blitz</b><span><span lang="fr">Un jeu Ordness</span><span lang="en">A game by Ordness</span></span></div>
       </div>
       <nav aria-label="Liens">
+        <a href="wiki.html">Wiki Blitz</a>
         <a href="cgu.html"><span lang="fr">Conditions d'utilisation</span><span lang="en">Terms of Use</span></a>
         <a href="confidentialite.html"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></a>
         <a href="mentions-legales.html"><span lang="fr">Mentions légales</span><span lang="en">Legal notice</span></a>
@@ -303,7 +187,7 @@
   </footer>
 
   <!-- Mobile : barre de téléchargement collée en bas une fois les badges du haut dépassés -->
-  <a class="dl-mobile" id="dl-mobile" href="#telecharger" hidden>
+  <a class="dl-mobile" id="dl-mobile" href="#haut" hidden>
     <img class="icone-jeu" src="assets/img/icone-depth-blitz.jpg" width="512" height="512" alt="">
     <span class="nom">Depth Blitz<small class="si-avant"><span lang="fr">Bientôt sur mobile</span><span lang="en">Coming to mobile</span></small><small class="si-sortie"><span lang="fr">Gratuit sur mobile</span><span lang="en">Free on mobile</span></small></span>
     <span class="go"><span lang="fr">Télécharger</span><span lang="en">Download</span></span>
@@ -339,9 +223,9 @@
     majBarre();
 
     // Mobile : la barre « Télécharger » apparaît quand les badges du hero ne sont plus visibles
-    // (elle se cache aussi quand les badges du bas ou le pied de page sont à l'écran)
+    // (elle se cache aussi quand le pied de page est à l'écran)
     const dl = document.getElementById('dl-mobile');
-    const zones = ['stores-haut', 'telecharger', 'pied'].map(id => document.getElementById(id));
+    const zones = ['stores-haut', 'pied'].map(id => document.getElementById(id));
     const majDl = () => {
       dl.hidden = zones.some(el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
     };

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wiki Blitz – Depth Blitz</title>
+  <meta name="db-title-fr" content="Wiki Blitz – Depth Blitz">
+  <meta name="db-title-en" content="Wiki Blitz – Depth Blitz">
+  <meta name="description" content="Wiki Blitz : les mondes, les sous-marins et les questions fréquentes de Depth Blitz, le jeu de tir roguelike sous-marin.">
+  <meta name="theme-color" content="#1264b4">
+  <link rel="canonical" href="https://depthblitz.fr/wiki">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://depthblitz.fr/wiki">
+  <meta property="og:site_name" content="Depth Blitz">
+  <meta property="og:title" content="Wiki Blitz – Depth Blitz">
+  <meta property="og:description" content="Les mondes, les sous-marins et les questions fréquentes de Depth Blitz.">
+  <meta property="og:image" content="https://depthblitz.fr/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=23">
+  <script src="assets/js/config.js?v=9"></script>
+  <script src="assets/js/site.js?v=8"></script>
+</head>
+<body class="accueil page-wiki">
+  <!-- Wiki Blitz : page à part qui réunit ce qui était sur l'accueil (mondes, sous-marins, FAQ).
+       Pour l'instant, rien d'autre : on la remplira plus tard. -->
+  <div class="vagues" id="vagues" aria-hidden="true"></div>
+  <div class="lumiere" aria-hidden="true"></div>
+
+  <!-- ===================== EN-TETE : ici pas de grand logo dans la page, donc la marque ramène à l'accueil ===================== -->
+  <header class="barre">
+    <div class="wrap">
+      <a class="marque" href="index.html" aria-label="Depth Blitz – accueil">
+        <img class="icone-jeu" src="assets/img/icone-depth-blitz.jpg" width="512" height="512" alt="">
+        <img class="mot" src="assets/img/logo-depth-blitz.png" width="866" height="533" alt="">
+      </a>
+      <nav class="menu" aria-label="Sections">
+        <a href="#monde"><span lang="fr">Mondes</span><span lang="en">Worlds</span></a>
+        <a href="#flotte"><span lang="fr">Sous-marins</span><span lang="en">Submarines</span></a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="lang" type="button">EN</button>
+      <a class="mini-dl" href="index.html#haut"><span lang="fr">Télécharger</span><span lang="en">Download</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="wiki-ouverture">
+      <div class="wrap">
+        <h1 class="wiki-titre">Wiki Blitz</h1>
+      </div>
+    </section>
+
+    <!-- ===================== LES MONDES (jamais de nombre de boss : il y a aussi les variantes et la boucle des abysses) =====================
+         Cases vides pour l'instant. Pour les remplir : déposer assets/img/mondes/monde-1.jpg … monde-3.jpg
+         (paysage, 1600x1000 par exemple), puis mettre mondesPrets: true dans config.js. -->
+    <section class="bloc" id="monde">
+      <div class="wrap">
+        <header class="tete">
+          <h2><span lang="fr">3 mondes à explorer</span><span lang="en">3 worlds to explore</span></h2>
+        </header>
+        <div class="mondes">
+          <article class="monde b-a">
+            <div class="case paysage" data-groupe="mondes" data-visuel="mondes/monde-1.jpg"></div>
+            <p class="monde-nom"><small><span lang="fr">Monde 1</span><span lang="en">World 1</span></small>APHOTIA</p>
+          </article>
+          <article class="monde b-b">
+            <div class="case paysage" data-groupe="mondes" data-visuel="mondes/monde-2.jpg"></div>
+            <p class="monde-nom"><small><span lang="fr">Monde 2</span><span lang="en">World 2</span></small>BATHYSIS</p>
+          </article>
+          <article class="monde b-c">
+            <div class="case paysage" data-groupe="mondes" data-visuel="mondes/monde-3.jpg"></div>
+            <p class="monde-nom"><small><span lang="fr">Monde 3</span><span lang="en">World 3</span></small>CATABYSSIA</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LA FLOTTE : 7 sous-marins, 7 pouvoirs ===================== -->
+    <section class="bloc" id="flotte">
+      <div class="wrap">
+        <header class="tete">
+          <h2><span lang="fr">7 sous-marins, 7 pouvoirs</span><span lang="en">7 submarines, 7 powers</span></h2>
+          <p><span lang="fr">Et plus de 300 objets pour personnaliser le tien.</span><span lang="en">And over 300 items to make yours unique.</span></p>
+        </header>
+        <div class="quai">
+          <article class="socle" style="--t:#ffd43b"><b class="plaque">CLASSIC</b><span class="pv"><img src="assets/img/pouvoir-classic.png" width="160" height="160" alt="" loading="lazy">Rafale Max</span></article>
+          <article class="socle" style="--t:#4fb0ff"><b class="plaque">ECTO</b><span class="pv"><img src="assets/img/pouvoir-ecto.png" width="160" height="160" alt="" loading="lazy"><span lang="fr">Électrique</span><span lang="en">Electric</span></span></article>
+          <article class="socle" style="--t:#ff8a3d"><b class="plaque">BURBO</b><span class="pv"><img src="assets/img/pouvoir-burbo.png" width="160" height="160" alt="" loading="lazy"><span lang="fr">Scies</span><span lang="en">Saws</span></span></article>
+          <article class="socle" style="--t:#b46cff"><b class="plaque">OMEGA</b><span class="pv"><img src="assets/img/pouvoir-omega.png" width="160" height="160" alt="" loading="lazy"><span lang="fr">Tête chercheuse</span><span lang="en">Homing</span></span></article>
+          <article class="socle" style="--t:#46f0d8"><b class="plaque">ULTRA</b><span class="pv"><img src="assets/img/pouvoir-ultra.png" width="160" height="160" alt="" loading="lazy"><span lang="fr">Bouclier</span><span lang="en">Shield</span></span></article>
+          <article class="socle" style="--t:#ff6fa5"><b class="plaque">FUTURE</b><span class="pv"><img src="assets/img/pouvoir-future.png" width="160" height="160" alt="" loading="lazy"><span lang="fr">Ralenti</span><span lang="en">Slow-mo</span></span></article>
+          <article class="socle" style="--t:#7dff7a"><b class="plaque">SPEDO</b><span class="pv"><img src="assets/img/pouvoir-spedo.png" width="160" height="160" alt="" loading="lazy">Clone</span></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ (réponses courtes) ===================== -->
+    <section class="bloc" id="faq">
+      <div class="wrap">
+        <header class="tete">
+          <h2><span lang="fr">Questions fréquentes</span><span lang="en">FAQ</span></h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary><span lang="fr">C'est gratuit ?</span><span lang="en">Is it free?</span></summary>
+            <p><span lang="fr">Oui. Les achats intégrés et les publicités sont facultatifs : c'est toi qui choisis.</span><span lang="en">Yes. In-app purchases and ads are optional: it's your choice.</span></p>
+          </details>
+          <details>
+            <summary><span lang="fr">On peut jouer sans connexion ?</span><span lang="en">Can I play offline?</span></summary>
+            <p><span lang="fr">Oui. Ta progression est envoyée dès que la connexion revient. Seuls les amis et les classements demandent une connexion.</span><span lang="en">Yes. Your progress syncs as soon as you are back online. Only friends and leaderboards need a connection.</span></p>
+          </details>
+          <details>
+            <summary><span lang="fr">Sur quels appareils ?</span><span lang="en">Which devices?</span></summary>
+            <p><span lang="fr">Android, iPhone, iPad, et PC avec Google Play Jeux.</span><span lang="en">Android, iPhone, iPad, and PC with Google Play Games.</span></p>
+          </details>
+          <details>
+            <summary><span lang="fr">Quand sort le jeu ?</span><span lang="en">When does it come out?</span></summary>
+            <p><span lang="fr">Bientôt. Les boutons de téléchargement de l'accueil s'activeront le jour de la sortie.</span><span lang="en">Soon. The download buttons on the home page will switch on on release day.</span></p>
+          </details>
+          <details>
+            <summary><span lang="fr">Comment on joue ?</span><span lang="en">How do you play?</span></summary>
+            <p><span lang="fr">Glisse ton doigt pour bouger : ton sous-marin tire tout seul. Tape deux fois pour tirer vers le bas.</span><span lang="en">Slide your finger to move: your sub fires on its own. Double-tap to shoot downward.</span></p>
+          </details>
+          <details>
+            <summary><span lang="fr">Et mes données ?</span><span lang="en">What about my data?</span></summary>
+            <p><span lang="fr">Tout est dans la</span><span lang="en">It's all in the</span> <a href="confidentialite.html"><span lang="fr">politique de confidentialité</span><span lang="en">privacy policy</span></a>. <span lang="fr">Tu peux</span><span lang="en">You can</span> <a href="suppression-compte.html"><span lang="fr">supprimer ton compte</span><span lang="en">delete your account</span></a> <span lang="fr">à tout moment.</span><span lang="en">at any time.</span></p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pied">
+    <div class="wrap">
+      <div class="studio">
+        <div><b>Depth Blitz</b><span><span lang="fr">Un jeu Ordness</span><span lang="en">A game by Ordness</span></span></div>
+      </div>
+      <nav aria-label="Liens">
+        <a href="index.html"><span lang="fr">Accueil</span><span lang="en">Home</span></a>
+        <a href="cgu.html"><span lang="fr">Conditions d'utilisation</span><span lang="en">Terms of Use</span></a>
+        <a href="confidentialite.html"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></a>
+        <a href="mentions-legales.html"><span lang="fr">Mentions légales</span><span lang="en">Legal notice</span></a>
+        <a href="credits.html"><span lang="fr">Crédits</span><span lang="en">Credits</span></a>
+        <a href="contact.html"><span lang="fr">Contact et support</span><span lang="en">Contact and support</span></a>
+        <a href="presse.html"><span lang="fr">Presse</span><span lang="en">Press</span></a>
+        <a href="https://portfolio.depthblitz.fr">Portfolio</a>
+      </nav>
+      <div class="copy">© <span data-year>2026</span> Ordness</div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { mountPatternWaves } from './assets/js/patternwaves.js?v=4';
+
+    // Fond : le même que l'accueil (PatternWaves sur l'eau, qui s'assombrit en descendant).
+    const waves = mountPatternWaves(document.getElementById('vagues'), {
+      preset: 'ocean', color: '#c9f6ff', backgroundColor: 'transparent', fade: 'none', depth: 0.75, contrast: 1.45, shine: 1.25,
+      spacing: 10, opacity: 0.85, interactive: true, cursorSize: 60, cursorStrength: 0.5
+    });
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    const hex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+    const fondHaut = [18, 100, 180], fondBas = [4, 18, 46], vagueHaut = [201, 246, 255], vagueBas = [70, 200, 210];
+    let prochain = 0;
+    function profondeur() {
+      prochain = 0;
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      const p = Math.min(1, Math.max(0, scrollY / max));
+      document.body.style.setProperty('--fond', hex(mix(fondHaut, fondBas, p)));
+      document.body.style.setProperty('--lumiere', (1 - p).toFixed(3));
+      waves.set({ color: hex(mix(vagueHaut, vagueBas, p)), opacity: 0.85 - 0.35 * p });
+    }
+    addEventListener('scroll', () => { if (!prochain) prochain = requestAnimationFrame(profondeur); }, { passive: true });
+    profondeur();
+
+    // En-tête : fond plein dès qu'on a quitté le haut de page
+    const barre = document.querySelector('.barre');
+    const majBarre = () => barre.classList.toggle('pleine', scrollY > 12);
+    addEventListener('scroll', majBarre, { passive: true });
+    majBarre();
+  </script>
+</body>
+</html>

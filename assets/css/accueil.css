@@ -27,7 +27,7 @@ body.accueil {
 html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 
 /* titres facon jeu : blanc, contour bleu nuit, ombre decalee vers le bas */
-.accueil h2, .devise, .monde-nom {
+.accueil h2, .devise, .monde-nom, .wiki-titre {
   color: #fff;
   text-shadow: -2px 0 var(--encre-titre), 2px 0 var(--encre-titre), 0 -2px var(--encre-titre), 0 2px var(--encre-titre),
     -1.5px -1.5px var(--encre-titre), 1.5px -1.5px var(--encre-titre), -1.5px 1.5px var(--encre-titre), 1.5px 1.5px var(--encre-titre), 0 5px 0 var(--encre-titre);
@@ -332,3 +332,25 @@ html[data-os="ios"] #stores-haut .badge.prereg { display: none; }
 
 /* Lisibilité : petite ombre sous les textes fins, quand une vague claire du fond passe derrière */
 .pitch, .mentions-achat, .tete p, .capture figcaption > span, .pc, .qr-bloc { text-shadow: 0 1px 2px rgba(2, 16, 44, 0.75), 0 0 10px rgba(2, 16, 44, 0.45); }
+
+/* ===================== BOUTON WIKI BLITZ (en-tête de l'accueil, visible aussi sur téléphone) ===================== */
+.wiki-btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px 8px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+  font: 800 0.85rem/1 var(--title); letter-spacing: 0.04em; color: #fff;
+  background: linear-gradient(180deg, #4fd8ee, #1a9fc4); border: 2px solid #fff; box-shadow: 0 4px 0 #0f6a8c; text-shadow: 0 1px 0 #0b5470;
+}
+.wiki-btn svg { width: 16px; height: 16px; flex: none; }
+.wiki-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #0f6a8c; }
+.wiki-btn:focus-visible, .mini-dl:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 380px) { .wiki-btn svg { display: none; } .wiki-btn, .mini-dl { padding-inline: 11px; } }
+
+/* ===================== PAGE WIKI BLITZ (wiki.html) ===================== */
+/* Ici la page n'a pas de grand logo : la marque de l'en-tête ramène à l'accueil */
+.marque { display: flex; align-items: center; gap: 10px; margin-right: 10px; text-decoration: none; }
+.marque .mot { height: 34px; width: auto; filter: drop-shadow(0 3px 4px rgba(0, 20, 60, 0.4)); }
+@media (max-width: 420px) { .marque .mot { height: 28px; } .marque .icone-jeu { width: 32px; height: 32px; } }
+@media (max-width: 340px) { .marque .mot { display: none; } }
+@media (max-width: 900px) { .marque, .wiki-btn { margin-right: auto; } }
+.wiki-ouverture { padding-top: calc(var(--barre-h) + env(safe-area-inset-top, 0px) + clamp(28px, 6vw, 64px)); text-align: center; }
+.wiki-titre { margin: 0; font: 800 clamp(2.6rem, 8vw, 4.6rem)/1 var(--title); letter-spacing: 0.03em; }
+.wiki-ouverture + .bloc { padding-top: clamp(28px, 4vw, 48px); }
