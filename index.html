@@ -19,7 +19,7 @@
   <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=20">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=22">
   <script src="assets/js/config.js?v=9"></script>
   <script src="assets/js/site.js?v=8"></script>
   <script type="application/ld+json">
@@ -46,10 +46,6 @@
   <!-- ===================== EN-TETE ===================== -->
   <header class="barre">
     <div class="wrap">
-      <a class="marque" href="#haut" aria-label="Depth Blitz">
-        <img class="icone-jeu" src="assets/img/icone-depth-blitz.jpg" width="512" height="512" alt="">
-        <img class="mot" src="assets/img/logo-depth-blitz.png" width="866" height="533" alt="">
-      </a>
       <nav class="menu" aria-label="Sections">
         <a href="#jeu"><span lang="fr">Le jeu</span><span lang="en">The game</span></a>
         <a href="#monde"><span lang="fr">Mondes</span><span lang="en">Worlds</span></a>
@@ -62,7 +58,7 @@
   </header>
 
   <main>
-    <!-- ===================== HERO : logo, une phrase, la fiche de l'appli (icône + badges), et un téléphone avec le jeu ===================== -->
+    <!-- ===================== HERO centré : logo, une phrase, puis la fiche de l'appli (icône + badges). Pas de logo ni d'icône dans la barre du haut : pas de répétition ===================== -->
     <section class="ouverture" id="haut">
       <div class="wrap hero-grille">
         <div class="hero-texte">
@@ -111,22 +107,7 @@
           </div>
           <p class="mentions-achat"><span lang="fr">Gratuit, avec achats intégrés facultatifs.</span><span lang="en">Free to play, with optional in-app purchases.</span></p>
         </div>
-
-        <!-- Téléphone (ordinateur) : affiche la capture 1 dès que capturesPretes = true dans config.js -->
-        <div class="hero-tel" aria-hidden="true">
-          <div class="tel grand"><div class="case" data-groupe="captures" data-visuel="captures/capture-1.jpg"></div></div>
-        </div>
       </div>
-    </section>
-
-    <!-- ===================== EN CHIFFRES (jamais de nombre de boss) ===================== -->
-    <section class="chiffres" aria-label="En chiffres">
-      <ul class="wrap">
-        <li><b>3</b><span lang="fr">mondes</span><span lang="en">worlds</span></li>
-        <li><b>7</b><span lang="fr">sous-marins</span><span lang="en">submarines</span></li>
-        <li><b>50+</b><span lang="fr">cartes de pouvoir</span><span lang="en">power cards</span></li>
-        <li><b>300+</b><span lang="fr">objets à collectionner</span><span lang="en">items to collect</span></li>
-      </ul>
     </section>
 
     <!-- ===================== LE JEU : les 6 captures de la fiche store, mêmes titres, même ordre =====================
