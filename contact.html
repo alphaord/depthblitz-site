@@ -6,18 +6,32 @@
   <title>Contact – Depth Blitz</title>
   <meta name="db-title-fr" content="Contact – Depth Blitz">
   <meta name="db-title-en" content="Contact – Depth Blitz">
-  <meta name="theme-color" content="#0f4a86">
-  <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <script src="assets/js/config.js?v=7"></script>
-  <script src="assets/js/site.js?v=5"></script>
+  <meta name="theme-color" content="#1264b4">
+  <link rel="icon" type="image/png" href="assets/img/favicon-64.png?v=2">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=27">
+  <script src="assets/js/config.js?v=10"></script>
+  <script src="assets/js/site.js?v=9"></script>
 </head>
-<body>
-  <canvas id="plancton" aria-hidden="true"></canvas>
-  <header class="top">
+<body class="accueil page-doc">
+  <div class="vagues" id="vagues" aria-hidden="true"></div>
+  <div class="lumiere" aria-hidden="true"></div>
+
+  <!-- En-tete commun a toutes les pages (13/12/2026) : l'icone et le vrai logo ramenent a l'accueil, memes boutons que le site -->
+  <header class="barre">
     <div class="wrap">
-      <a class="logo" href="index.html">DEPTH <b>BLITZ</b></a>
+      <a class="marque" href="index.html" aria-label="Depth Blitz – accueil">
+        <img class="icone-jeu" src="assets/img/icone-depth-blitz.jpg?v=2" width="512" height="512" alt="">
+        <img class="mot" src="assets/img/logo-depth-blitz.png" width="866" height="533" alt="">
+      </a>
+      <nav class="menu" aria-label="Sections">
+        <a href="index.html#jeu"><span lang="fr">Le jeu</span><span lang="en">The game</span></a>
+        <a href="wiki.html">Wiki Blitz</a>
+        <a href="contact.html">Contact</a>
+      </nav>
       <button class="lang" type="button">EN</button>
+      <a class="mini-dl" href="index.html#haut"><span lang="fr">Télécharger</span><span lang="en">Download</span></a>
     </div>
   </header>
 
@@ -46,14 +60,14 @@
 
       <h2><span lang="fr">Pour signaler un bug</span><span lang="en">To report a bug</span></h2>
       <ul>
-        <li><span lang="fr">ton modèle de téléphone et sa version d'Android ;</span><span lang="en">your phone model and Android version;</span></li>
+        <li><span lang="fr">ton modèle de téléphone et sa version (Android ou iOS) ;</span><span lang="en">your phone model and its version (Android or iOS);</span></li>
         <li><span lang="fr">la version du jeu (en bas des Paramètres du jeu) ;</span><span lang="en">the game version (at the bottom of the game Settings);</span></li>
         <li><span lang="fr">ce qui s'est passé, et si possible une capture d'écran.</span><span lang="en">what happened, and a screenshot if possible.</span></li>
       </ul>
 
       <h2><span lang="fr">Questions fréquentes</span><span lang="en">Frequently asked questions</span></h2>
       <p><strong><span lang="fr">J'ai changé de téléphone, ma progression a disparu.</span><span lang="en">I changed phones and my progress is gone.</span></strong><br>
-      <span lang="fr">Ta progression est sauvegardée en ligne avec ton compte (Paramètres → MON COMPTE → SAUVEGARDER pour l'envoyer tout de suite). La récupération sur un nouveau téléphone arrive avec la connexion Google Play Jeux : en attendant, garde ton ancien téléphone si tu peux, ou écris-nous avec ton pseudo et ton code ami.</span><span lang="en">Your progress is saved online with your account (Settings → MY ACCOUNT → SAVE NOW to send it right away). Restoring it on a new phone is coming with Google Play Games sign-in: until then, keep your old phone if you can, or write to us with your player name and friend code.</span></p>
+      <span lang="fr">Ta progression est sauvegardée en ligne avec ton compte (Paramètres → MON COMPTE → SAUVEGARDER pour l'envoyer tout de suite). Si ton ancien téléphone était connecté à Google Play Jeux (ou à Game Center sur iPhone), connecte le nouveau au même compte et ouvre le jeu : il te propose de retrouver ta partie. Sinon, écris-nous avec ton pseudo et ton code ami.</span><span lang="en">Your progress is saved online with your account (Settings → MY ACCOUNT → SAVE NOW to send it right away). If your old phone was signed in to Google Play Games (or Game Center on iPhone), sign in to the same account on the new one and open the game: it offers to restore your progress. Otherwise, write to us with your player name and friend code.</span></p>
       <p><strong><span lang="fr">Je peux jouer sans Internet ?</span><span lang="en">Can I play without Internet?</span></strong><br>
       <span lang="fr">Oui. Tes records et ta progression sont gardés sur le téléphone et envoyés au retour de la connexion. Un record fait hors ligne compte au classement jusqu'à 1 500 m (ou 30 %) au-dessus de ton meilleur record fait en ligne ; joue une partie connecté pour le confirmer.</span><span lang="en">Yes. Your records and progress stay on the phone and are sent when you are back online. A record made offline counts on the leaderboard up to 1,500 m (or 30%) above your best record made online; play one run online to confirm it.</span></p>
       <p><strong><span lang="fr">Un joueur m'embête.</span><span lang="en">A player is bothering me.</span></strong><br>
@@ -65,19 +79,27 @@
     </div>
   </main>
 
-  <footer>
+  <footer id="pied">
     <div class="wrap">
-      <div>© <span data-year>2026</span> Depth Blitz · Ordness</div>
+      <div class="studio">
+        <div><b>Depth Blitz</b><span><span lang="fr">Un jeu Ordness</span><span lang="en">A game by Ordness</span></span></div>
+      </div>
       <nav aria-label="Liens">
         <a href="index.html"><span lang="fr">Accueil</span><span lang="en">Home</span></a>
+        <a href="wiki.html">Wiki Blitz</a>
         <a href="cgu.html"><span lang="fr">Conditions d'utilisation</span><span lang="en">Terms of Use</span></a>
         <a href="confidentialite.html"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></a>
+        <a href="suppression-compte.html"><span lang="fr">Supprimer mon compte</span><span lang="en">Delete my account</span></a>
         <a href="mentions-legales.html"><span lang="fr">Mentions légales</span><span lang="en">Legal notice</span></a>
         <a href="credits.html"><span lang="fr">Crédits</span><span lang="en">Credits</span></a>
+        <a href="contact.html"><span lang="fr">Contact et support</span><span lang="en">Contact and support</span></a>
         <a href="presse.html"><span lang="fr">Presse</span><span lang="en">Press</span></a>
         <a href="https://portfolio.depthblitz.fr">Portfolio</a>
       </nav>
+      <div class="copy">© <span data-year>2026</span> Ordness</div>
     </div>
   </footer>
+
+  <script type="module" src="assets/js/page.js?v=1"></script>
 </body>
 </html>

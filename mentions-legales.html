@@ -6,18 +6,32 @@
   <title>Mentions légales – Depth Blitz</title>
   <meta name="db-title-fr" content="Mentions légales – Depth Blitz">
   <meta name="db-title-en" content="Legal notice – Depth Blitz">
-  <meta name="theme-color" content="#0f4a86">
-  <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <script src="assets/js/config.js?v=7"></script>
-  <script src="assets/js/site.js?v=5"></script>
+  <meta name="theme-color" content="#1264b4">
+  <link rel="icon" type="image/png" href="assets/img/favicon-64.png?v=2">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=27">
+  <script src="assets/js/config.js?v=10"></script>
+  <script src="assets/js/site.js?v=9"></script>
 </head>
-<body>
-  <canvas id="plancton" aria-hidden="true"></canvas>
-  <header class="top">
+<body class="accueil page-doc">
+  <div class="vagues" id="vagues" aria-hidden="true"></div>
+  <div class="lumiere" aria-hidden="true"></div>
+
+  <!-- En-tete commun a toutes les pages (13/12/2026) : l'icone et le vrai logo ramenent a l'accueil, memes boutons que le site -->
+  <header class="barre">
     <div class="wrap">
-      <a class="logo" href="index.html">DEPTH <b>BLITZ</b></a>
+      <a class="marque" href="index.html" aria-label="Depth Blitz – accueil">
+        <img class="icone-jeu" src="assets/img/icone-depth-blitz.jpg?v=2" width="512" height="512" alt="">
+        <img class="mot" src="assets/img/logo-depth-blitz.png" width="866" height="533" alt="">
+      </a>
+      <nav class="menu" aria-label="Sections">
+        <a href="index.html#jeu"><span lang="fr">Le jeu</span><span lang="en">The game</span></a>
+        <a href="wiki.html">Wiki Blitz</a>
+        <a href="contact.html">Contact</a>
+      </nav>
       <button class="lang" type="button">EN</button>
+      <a class="mini-dl" href="index.html#haut"><span lang="fr">Télécharger</span><span lang="en">Download</span></a>
     </div>
   </header>
 
@@ -49,10 +63,10 @@
 
         <h2>Propriété intellectuelle</h2>
         <p>Le jeu Depth Blitz, son nom, ses personnages, ses images, ses textes et ce site sont la propriété de leur éditeur, sauf mention contraire (voir les <a href="credits.html">crédits</a>). Toute reproduction sans autorisation est interdite.</p>
-        <p>Google Play et le logo Google Play sont des marques de Google LLC. Unity est une marque de Unity Technologies.</p>
+        <p>Google Play et le logo Google Play sont des marques de Google LLC. Apple, le logo Apple, iPhone et iPad sont des marques d'Apple Inc., déposées aux États-Unis et dans d'autres pays et régions. App Store est une marque de service d'Apple Inc. Unity est une marque de Unity Technologies.</p>
 
         <h2>Données personnelles et cookies</h2>
-        <p>Ce site ne dépose aucun cookie et n'utilise aucun outil de statistiques. Seul ton choix de langue est mémorisé dans ton navigateur (stockage local), ce qui ne nécessite pas de consentement. Le jeu, lui, ne collecte aucune donnée personnelle : voir la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+        <p>Ce site ne dépose aucun cookie et n'utilise aucun outil de statistiques. Seul ton choix de langue est mémorisé dans ton navigateur (stockage local), ce qui ne nécessite pas de consentement. Le jeu, lui, utilise quelques données pour fonctionner (compte anonyme, classements, sauvegarde en ligne, publicités choisies, rapports de plantage) : elles sont toutes expliquées dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
       </div>
 
       <div lang="en">
@@ -78,27 +92,35 @@
 
         <h2>Intellectual property</h2>
         <p>The game Depth Blitz, its name, characters, images, texts and this website belong to their publisher, unless stated otherwise (see the <a href="credits.html">credits</a>). Any reproduction without permission is prohibited.</p>
-        <p>Google Play and the Google Play logo are trademarks of Google LLC. Unity is a trademark of Unity Technologies.</p>
+        <p>Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Unity is a trademark of Unity Technologies.</p>
 
         <h2>Personal data and cookies</h2>
-        <p>This site sets no cookies and uses no analytics. Only your language choice is remembered in your browser (local storage), which requires no consent. The game itself collects no personal data: see the <a href="confidentialite.html">privacy policy</a>.</p>
+        <p>This site sets no cookies and uses no analytics. Only your language choice is remembered in your browser (local storage), which requires no consent. The game itself uses some data to work (anonymous account, leaderboards, online save, ads you choose to watch, crash reports): it is all explained in the <a href="confidentialite.html">privacy policy</a>.</p>
       </div>
     </div>
   </main>
 
-  <footer>
+  <footer id="pied">
     <div class="wrap">
-      <div>© <span data-year>2026</span> Depth Blitz · Ordness</div>
+      <div class="studio">
+        <div><b>Depth Blitz</b><span><span lang="fr">Un jeu Ordness</span><span lang="en">A game by Ordness</span></span></div>
+      </div>
       <nav aria-label="Liens">
         <a href="index.html"><span lang="fr">Accueil</span><span lang="en">Home</span></a>
+        <a href="wiki.html">Wiki Blitz</a>
         <a href="cgu.html"><span lang="fr">Conditions d'utilisation</span><span lang="en">Terms of Use</span></a>
         <a href="confidentialite.html"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></a>
+        <a href="suppression-compte.html"><span lang="fr">Supprimer mon compte</span><span lang="en">Delete my account</span></a>
+        <a href="mentions-legales.html"><span lang="fr">Mentions légales</span><span lang="en">Legal notice</span></a>
         <a href="credits.html"><span lang="fr">Crédits</span><span lang="en">Credits</span></a>
-        <a href="contact.html">Contact</a>
+        <a href="contact.html"><span lang="fr">Contact et support</span><span lang="en">Contact and support</span></a>
         <a href="presse.html"><span lang="fr">Presse</span><span lang="en">Press</span></a>
         <a href="https://portfolio.depthblitz.fr">Portfolio</a>
       </nav>
+      <div class="copy">© <span data-year>2026</span> Ordness</div>
     </div>
   </footer>
+
+  <script type="module" src="assets/js/page.js?v=1"></script>
 </body>
 </html>

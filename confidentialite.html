@@ -7,31 +7,46 @@
   <meta name="db-title-fr" content="Politique de confidentialité – Depth Blitz">
   <meta name="db-title-en" content="Privacy policy – Depth Blitz">
   <meta name="description" content="Politique de confidentialité du jeu mobile Depth Blitz.">
-  <meta name="theme-color" content="#0f4a86">
-  <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <script src="assets/js/config.js?v=7"></script>
-  <script src="assets/js/site.js?v=5"></script>
+  <meta name="theme-color" content="#1264b4">
+  <link rel="icon" type="image/png" href="assets/img/favicon-64.png?v=2">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=27">
+  <script src="assets/js/config.js?v=10"></script>
+  <script src="assets/js/site.js?v=9"></script>
 </head>
-<body>
-  <canvas id="plancton" aria-hidden="true"></canvas>
-  <header class="top">
+<body class="accueil page-doc">
+  <div class="vagues" id="vagues" aria-hidden="true"></div>
+  <div class="lumiere" aria-hidden="true"></div>
+
+  <!-- En-tete commun a toutes les pages (13/12/2026) : l'icone et le vrai logo ramenent a l'accueil, memes boutons que le site -->
+  <header class="barre">
     <div class="wrap">
-      <a class="logo" href="index.html">DEPTH <b>BLITZ</b></a>
+      <a class="marque" href="index.html" aria-label="Depth Blitz – accueil">
+        <img class="icone-jeu" src="assets/img/icone-depth-blitz.jpg?v=2" width="512" height="512" alt="">
+        <img class="mot" src="assets/img/logo-depth-blitz.png" width="866" height="533" alt="">
+      </a>
+      <nav class="menu" aria-label="Sections">
+        <a href="index.html#jeu"><span lang="fr">Le jeu</span><span lang="en">The game</span></a>
+        <a href="wiki.html">Wiki Blitz</a>
+        <a href="contact.html">Contact</a>
+      </nav>
       <button class="lang" type="button">EN</button>
+      <a class="mini-dl" href="index.html#haut"><span lang="fr">Télécharger</span><span lang="en">Download</span></a>
     </div>
   </header>
 
   <!--
-    Texte fidele au jeu tel qu'il est le 07/12/2026 (verifie dans le projet) : Firebase (Authentication anonyme +
+    Texte fidele au jeu tel qu'il est le 13/12/2026 (verifie dans le projet) : Firebase (Authentication anonyme +
     liaison Google Play Jeux facultative, Cloud Firestore "eur3" en Europe), classements, amis, cadeaux, blocage,
     signalements, pseudos uniques, sauvegarde en ligne, appareil actif (AppareilUnique), rapport des parties record
     (RapportPartie), publicites recompensees AdMob avec consentement UMP (RegiePub), Crashlytics, Google Analytics for
     Firebase seulement avec consentement a la mesure d'audience et 13 ans ou plus (SuiviJoueurs), notifications locales
     (NotificationsJeu). Unity : Engine Diagnostics actif (UnityConnectSettings m_EngineDiagnosticsEnabled 1), le reste coupe.
-    Achats integres : PAS ENCORE branches (texte au futur).
-    A METTRE A JOUR AVANT : achats integres reels, version iOS (Game Center, App Tracking Transparency), notifications
-    a distance (Cloud Messaging), App Check. La fiche "Securite des donnees" de la Play Console doit dire la meme chose.
+    Achats integres (AchatsIntegres, recu verifie sur le telephone, commandes deja versees dans la sauvegarde en ligne),
+    Firebase App Check (AppCheckJeu : Play Integrity / App Attest), version iPhone (Game Center, autorisation de suivi
+    d'Apple) : decrits depuis le 13/12/2026.
+    A METTRE A JOUR AVANT : notifications a distance (Cloud Messaging). La fiche "Securite des donnees" de la Play Console doit dire la meme chose.
     Date ecrite en dur (pas data-cfg) : les autres pages legales gardent la leur.
   -->
   <main class="doc wrap">
@@ -41,7 +56,7 @@
       <!-- ================= FRANCAIS ================= -->
       <div lang="fr">
         <h1>Politique de confidentialité</h1>
-        <p class="date">Dernière mise à jour : 07/12/2026</p>
+        <p class="date">Dernière mise à jour : 13/12/2026</p>
 
         <p class="note">En bref : <strong>pas de compte à créer, pas de nom, pas d'adresse e-mail, pas de numéro de téléphone.</strong> Pour les classements, les amis et la sauvegarde en ligne, le jeu crée un compte anonyme, que tu peux supprimer à tout moment depuis le jeu. Les seules publicités sont des vidéos que <strong>tu choisis</strong> de regarder contre une récompense. Les statistiques de jeu ne partent que <strong>si tu les acceptes</strong>, et jamais avant 13 ans. Les rapports de plantage servent seulement à corriger le jeu.</p>
 
@@ -68,10 +83,11 @@
           <li>pour la partie qui bat ton record seulement, un <strong>rapport de partie</strong> qui sert à vérifier les meilleurs scores : distance, durée, vitesse, coups reçus, réanimations, ennemis, boss et zones traversés, gemmes et diamants gagnés, cartes et améliorations choisies, images par seconde, version du jeu, <strong>modèle de ton téléphone</strong> et signaux d'anomalie (application modifiée, partie impossible) ;</li>
           <li><strong>tes amis</strong>, tes demandes d'ami, les cadeaux échangés et les joueurs que tu as bloqués ;</li>
           <li><strong>les signalements</strong> que tu envoies (le joueur signalé et le motif choisi) ;</li>
-          <li><strong>ta sauvegarde en ligne</strong> : une copie de ta progression (sans tes réglages ni ton année de naissance), l'identifiant tiré au hasard de ton téléphone, ton temps de jeu total et un compteur d'anomalies (parties impossibles, sauvegarde modifiée) qui sert à repérer la triche ;</li>
+          <li><strong>ta sauvegarde en ligne</strong> : une copie de ta progression (sans tes réglages ni ton année de naissance), l'identifiant tiré au hasard de ton téléphone, ton temps de jeu total, un compteur d'anomalies (parties impossibles, sauvegarde modifiée) qui sert à repérer la triche, et les identifiants de tes dernières commandes si tu as fait un achat ;</li>
           <li><strong>l'appareil actif</strong> : l'identifiant tiré au hasard du dernier téléphone connecté à ton compte et l'heure de connexion. Si ton compte s'ouvre sur un autre téléphone, le premier passe hors ligne (pour éviter que deux appareils écrasent la même sauvegarde).</li>
         </ul>
-        <p><strong>Google Play Jeux (facultatif)</strong> : si ton téléphone est connecté à Google Play Jeux, le jeu vérifie ce compte sans rien afficher et le relie à ton compte anonyme, pour retrouver ta progression après une réinstallation ou sur un nouveau téléphone. Firebase reçoit alors l'identifiant de ton profil Play Jeux, ainsi que le nom et l'image de ce profil transmis par Google ; le jeu ne les affiche pas (ton pseudo reste celui du jeu).</p>
+        <p><strong>Google Play Jeux (facultatif)</strong> : si ton téléphone est connecté à Google Play Jeux, le jeu vérifie ce compte sans rien afficher et le relie à ton compte anonyme, pour retrouver ta progression après une réinstallation ou sur un nouveau téléphone. Firebase reçoit alors l'identifiant de ton profil Play Jeux, ainsi que le nom et l'image de ce profil transmis par Google ; le jeu ne les affiche pas (ton pseudo reste celui du jeu). Sur iPhone et iPad, c'est <strong>Game Center</strong> (Apple) qui joue ce rôle, de la même façon.</p>
+        <p><strong>Protection contre la triche</strong> : le service Firebase App Check vérifie que les demandes viennent bien du vrai jeu, avec Play Integrity (Google) sur Android et App Attest (Apple) sur iPhone. Ces services contrôlent l'application et l'appareil, pas qui tu es.</p>
         <p>Pour fonctionner, le service reçoit aussi des données techniques de connexion (adresse IP, date et heure), traitées par Google.</p>
         <p><strong>Sans réseau</strong>, tu peux jouer normalement : ta progression et tes records sont gardés sur le téléphone et envoyés au retour de la connexion (le magasin et les cadeaux du jour, eux, attendent le retour du réseau).</p>
 
@@ -79,21 +95,23 @@
         <p>Le jeu ne montre <strong>aucune bannière ni publicité imposée</strong>. Il propose des <strong>vidéos récompensées</strong> : tu choisis de regarder une vidéo pour gagner un bonus (diamants, départ boosté, deuxième chance...). Elles sont fournies par <strong>Google AdMob</strong> (Google Ireland Limited et Google LLC).</p>
         <ul>
           <li>Dans l'Union européenne, au Royaume-Uni et en Suisse, une <strong>fenêtre de consentement</strong> de Google te demande, au menu, si tu acceptes les publicités personnalisées et la mesure. Tu peux <strong>refuser</strong> : tu verras alors des publicités limitées, non personnalisées. Tu peux changer d'avis à tout moment : Paramètres → <strong>Choix des pubs</strong>.</li>
-          <li>Pour afficher et mesurer les publicités, Google AdMob utilise l'<strong>identifiant publicitaire</strong> de ton téléphone (que tu peux réinitialiser ou supprimer dans les réglages Android), ton adresse IP, des informations sur l'appareil et tes interactions avec les publicités. Google et ses partenaires publicitaires sont responsables de ce qu'ils font de ces données : voir <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">comment Google utilise les données des applications partenaires</a>.</li>
+          <li>Pour afficher et mesurer les publicités, Google AdMob utilise l'<strong>identifiant publicitaire</strong> de ton téléphone (que tu peux réinitialiser ou supprimer dans les réglages de ton téléphone), ton adresse IP, des informations sur l'appareil et tes interactions avec les publicités. Google et ses partenaires publicitaires sont responsables de ce qu'ils font de ces données : voir <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">comment Google utilise les données des applications partenaires</a>.</li>
           <li><strong>Moins de 13 ans</strong> : publicités pour enfants uniquement (contenu tout public, jamais personnalisées). <strong>Moins de 16 ans</strong> : jamais de publicité personnalisée, et la fenêtre de consentement n'est pas proposée.</li>
+          <li><strong>Sur iPhone et iPad</strong>, Apple te demande en plus si tu autorises le suivi (à partir de 16 ans). Si tu refuses, l'identifiant publicitaire n'est pas transmis et le jeu marche exactement pareil.</li>
+          <li><strong>Pass Sans Pub</strong> : avec ce pass, tu reçois les récompenses sans regarder de vidéo.</li>
         </ul>
 
         <h2>Statistiques de jeu et rapports de plantage</h2>
         <ul>
-          <li><strong>Rapports de plantage (Firebase Crashlytics)</strong> : si le jeu plante ou rencontre une erreur grave, un rapport technique est envoyé : version du jeu, modèle du téléphone, version d'Android, mémoire, détail technique de l'erreur, un identifiant d'installation tiré au hasard, et où tu en étais dans la partie (biome, zone, distance). Il sert uniquement à <strong>corriger les bugs</strong>, jamais à la publicité, et n'est relié ni à ton pseudo ni à ton compte.</li>
-          <li><strong>Statistiques de jeu (Google Analytics for Firebase)</strong> : pour améliorer le jeu (par exemple, savoir à quelle étape du tutoriel les joueurs s'arrêtent, ou dans quelle zone ils perdent le plus), le jeu peut envoyer des événements de jeu : début de partie, fin de partie (biome, zone, distance, durée, présence d'un boss), partie quittée, étapes du tutoriel, sous-marin utilisé. Ces statistiques ne partent <strong>que si tu as accepté la mesure d'audience</strong> dans la fenêtre de consentement (Union européenne, Royaume-Uni, Suisse ; ailleurs, elles sont actives par défaut) et <strong>jamais avant 13 ans</strong>. Pas d'identifiant publicitaire, pas de publicité, pas de signaux Google : elles sont liées à un identifiant d'installation tiré au hasard, pas à ton compte.</li>
+          <li><strong>Rapports de plantage (Firebase Crashlytics)</strong> : si le jeu plante ou rencontre une erreur grave, un rapport technique est envoyé : version du jeu, modèle du téléphone, version du système, mémoire, détail technique de l'erreur, un identifiant d'installation tiré au hasard, et où tu en étais dans le jeu (écran, biome, zone, distance, boss, sous-marin, mode léger). Il sert uniquement à <strong>corriger les bugs</strong>, jamais à la publicité, et n'est relié ni à ton pseudo ni à ton compte.</li>
+          <li><strong>Statistiques de jeu (Google Analytics for Firebase)</strong> : pour améliorer le jeu (par exemple, savoir à quelle étape du tutoriel les joueurs s'arrêtent, ou dans quelle zone ils perdent le plus), le jeu peut envoyer des événements de jeu : début de partie, fin de partie (biome, zone, distance, durée, présence d'un boss), partie quittée, étapes du tutoriel, sous-marin utilisé. Google Analytics y ajoute des informations techniques : modèle et langue du téléphone, version du jeu et du système, pays ou région approximatifs (d'après la connexion), ouvertures et durée des sessions, achats confirmés. Ces statistiques ne partent <strong>que si tu as accepté la mesure d'audience</strong> dans la fenêtre de consentement (Union européenne, Royaume-Uni, Suisse ; ailleurs, elles sont actives par défaut) et <strong>jamais avant 13 ans</strong>. Pas d'identifiant publicitaire, pas de publicité, pas de signaux Google : elles sont liées à un identifiant d'installation tiré au hasard, pas à ton compte.</li>
         </ul>
 
         <h2>Notifications</h2>
         <p>Le jeu peut programmer des <strong>rappels sur ton téléphone</strong> (cadeau du jour, roue de la chance ou scans à nouveau disponibles, « ton sous-marin t'attend »), au plus un par jour, jamais la nuit. Ils sont programmés par le jeu lui-même, <strong>sans serveur</strong> et sans donnée envoyée. Le jeu demande l'autorisation une seule fois ; tu peux la retirer à tout moment dans les réglages de ton téléphone.</p>
 
         <h2>Achats intégrés</h2>
-        <p>Le jeu ne propose pas encore d'achat avec de l'argent réel. Quand il en proposera, le paiement sera entièrement géré par <strong>Google Play</strong> : nous ne verrons jamais tes coordonnées bancaires, seulement la confirmation de l'achat (produit acheté, identifiant de commande), pour te donner ce que tu as acheté.</p>
+        <p>Le jeu est gratuit. Certains contenus facultatifs (packs de diamants, pack de départ, Pass Sans Pub) peuvent s'acheter avec de l'argent réel. Le paiement est entièrement géré par <strong>Google Play</strong> ou l'<strong>App Store</strong> : nous ne voyons jamais tes coordonnées bancaires, seulement la confirmation de l'achat (produit acheté, identifiant de commande), pour te donner ce que tu as acheté et ne jamais le donner deux fois.</p>
 
         <h2>Qui voit quoi ?</h2>
         <ul>
@@ -104,8 +122,8 @@
 
         <h2>Pourquoi ? (bases légales)</h2>
         <ul>
-          <li>Faire fonctionner les fonctions que tu utilises : compte, classements, amis, cadeaux, sauvegarde, appareil actif, récompenses des vidéos (exécution du service que tu demandes).</li>
-          <li>Garder des classements justes et protéger les joueurs : anti-triche, rapports de partie, blocage, signalements, modération (notre intérêt légitime).</li>
+          <li>Faire fonctionner les fonctions que tu utilises : compte, classements, amis, cadeaux, sauvegarde, appareil actif, récompenses des vidéos, achats (exécution du service que tu demandes).</li>
+          <li>Garder des classements justes et protéger les joueurs : anti-triche, vérification du jeu (App Check), rapports de partie, blocage, signalements, modération (notre intérêt légitime).</li>
           <li>Corriger les plantages (notre intérêt légitime à fournir un jeu qui fonctionne).</li>
           <li>Publicités personnalisées et statistiques de jeu : ton <strong>consentement</strong>, que tu peux retirer à tout moment (Paramètres → Choix des pubs).</li>
         </ul>
@@ -122,9 +140,10 @@
 
         <h2>Services tiers et hébergement</h2>
         <ul>
-          <li><strong>Firebase</strong> (Google Ireland Limited et Google LLC) : base du jeu (Cloud Firestore, serveurs en <strong>Europe</strong> : Belgique et Pays-Bas), comptes (Firebase Authentication), rapports de plantage (Crashlytics) et statistiques (Google Analytics for Firebase). Google agit pour notre compte, selon ses <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">engagements de confidentialité</a>.</li>
+          <li><strong>Firebase</strong> (Google Ireland Limited et Google LLC) : base du jeu (Cloud Firestore, serveurs en <strong>Europe</strong> : Belgique et Pays-Bas), comptes (Firebase Authentication), rapports de plantage (Crashlytics), statistiques (Google Analytics for Firebase) et vérification du jeu (App Check). Google agit pour notre compte, selon ses <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">engagements de confidentialité</a>.</li>
           <li><strong>Google AdMob</strong> (Google Ireland Limited et Google LLC) : vidéos récompensées, avec sa fenêtre de consentement (voir « Publicités ») et selon les <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">règles de confidentialité de Google</a>.</li>
-          <li><strong>Google Play</strong> et <strong>Google Play Jeux</strong> : distribution du jeu, mises à jour, avis et connexion facultative, selon la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">politique de confidentialité de Google</a>.</li>
+          <li><strong>Google Play</strong> et <strong>Google Play Jeux</strong> : distribution du jeu, mises à jour, achats, avis et connexion facultative, selon la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">politique de confidentialité de Google</a>.</li>
+          <li><strong>App Store</strong> et <strong>Game Center</strong> (Apple) : les mêmes services sur iPhone et iPad, selon la <a href="https://www.apple.com/fr/legal/privacy/" target="_blank" rel="noopener">politique de confidentialité d'Apple</a>.</li>
           <li>Le jeu est réalisé avec le moteur <strong>Unity</strong> (Unity Technologies). En cas de plantage du moteur, Unity peut recevoir des données de diagnostic techniques (modèle d'appareil, versions, détail de l'erreur) pour améliorer son moteur, selon sa <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">politique de confidentialité</a>. Ses autres services en ligne (statistiques, publicité Unity) ne sont pas activés.</li>
         </ul>
         <p>Certaines données peuvent être traitées hors de l'Union européenne (notamment aux États-Unis), avec les garanties prévues par le RGPD (cadre de protection des données UE–États-Unis et clauses contractuelles types de la Commission européenne).</p>
@@ -154,13 +173,13 @@
         <p>Ce site n'utilise pas de cookie, pas de statistiques et ne charge aucun service tiers (polices et images sont hébergées avec le site). Seul ton choix de langue (FR/EN) est mémorisé dans ton navigateur, pour l'afficher à ta prochaine visite. L'hébergeur du site peut conserver des journaux techniques (adresse IP, date) pour sa sécurité ; voir les <a href="mentions-legales.html">mentions légales</a>.</p>
 
         <h2>Modifications</h2>
-        <p>Si une future version ajoute de nouvelles données ou de nouveaux services (par exemple les achats intégrés, une version iPhone ou des notifications envoyées par un serveur), cette politique sera mise à jour <strong>avant</strong> la sortie de cette version. La date en haut de page indique la dernière modification.</p>
+        <p>Si une future version ajoute de nouvelles données ou de nouveaux services (par exemple des notifications envoyées par un serveur), cette politique sera mise à jour <strong>avant</strong> la sortie de cette version. La date en haut de page indique la dernière modification.</p>
       </div>
 
       <!-- ================= ENGLISH ================= -->
       <div lang="en">
         <h1>Privacy policy</h1>
-        <p class="date">Last updated: 07/12/2026</p>
+        <p class="date">Last updated: 13/12/2026</p>
 
         <p class="note">In short: <strong>no account to create, no name, no email address, no phone number.</strong> For leaderboards, friends and the online save, the game creates an anonymous account, which you can delete at any time from the game. The only ads are videos that <strong>you choose</strong> to watch for a reward. Gameplay statistics are only sent <strong>if you accept them</strong>, and never under 13. Crash reports are only used to fix the game.</p>
 
@@ -187,10 +206,11 @@
           <li>for the run that beats your record only, a <strong>run report</strong> used to check top scores: distance, duration, speed, hits taken, revives, enemies, bosses and zones crossed, gems and diamonds earned, cards and upgrades chosen, frames per second, game version, <strong>your phone model</strong> and anomaly signals (modified app, impossible run);</li>
           <li><strong>your friends</strong>, friend requests, exchanged gifts and the players you blocked;</li>
           <li><strong>the reports</strong> you send (the reported player and the chosen reason);</li>
-          <li><strong>your online save</strong>: a copy of your progress (without your settings or birth year), your phone's random identifier, your total play time and an anomaly counter (impossible runs, edited save) used to spot cheating;</li>
+          <li><strong>your online save</strong>: a copy of your progress (without your settings or birth year), your phone's random identifier, your total play time, an anomaly counter (impossible runs, edited save) used to spot cheating, and the identifiers of your latest orders if you made a purchase;</li>
           <li><strong>the active device</strong>: the random identifier of the last phone that signed in to your account and the sign-in time. If your account opens on another phone, the first one goes offline (so two devices never overwrite the same save).</li>
         </ul>
-        <p><strong>Google Play Games (optional)</strong>: if your phone is signed in to Google Play Games, the game checks that account silently and links it to your anonymous account, so you can get your progress back after reinstalling or on a new phone. Firebase then receives your Play Games profile identifier, plus the name and picture of that profile sent by Google; the game does not display them (your player name stays the in-game one).</p>
+        <p><strong>Google Play Games (optional)</strong>: if your phone is signed in to Google Play Games, the game checks that account silently and links it to your anonymous account, so you can get your progress back after reinstalling or on a new phone. Firebase then receives your Play Games profile identifier, plus the name and picture of that profile sent by Google; the game does not display them (your player name stays the in-game one). On iPhone and iPad, <strong>Game Center</strong> (Apple) plays the same role, in the same way.</p>
+        <p><strong>Anti-cheat protection</strong>: the Firebase App Check service checks that requests come from the real game, using Play Integrity (Google) on Android and App Attest (Apple) on iPhone. These services check the app and the device, not who you are.</p>
         <p>To work, the service also receives technical connection data (IP address, date and time), processed by Google.</p>
         <p><strong>Offline</strong>, you can play normally: your progress and records stay on the phone and are sent when you are back online (the shop and daily gifts wait for the connection).</p>
 
@@ -198,21 +218,23 @@
         <p>The game shows <strong>no banners and no forced ads</strong>. It offers <strong>rewarded videos</strong>: you choose to watch a video to get a bonus (diamonds, boosted start, second chance...). They are provided by <strong>Google AdMob</strong> (Google Ireland Limited and Google LLC).</p>
         <ul>
           <li>In the European Union, the United Kingdom and Switzerland, a Google <strong>consent window</strong> asks you, in the menu, whether you accept personalised ads and measurement. You can <strong>refuse</strong>: you will then see limited, non-personalised ads. You can change your mind at any time: Settings → <strong>Ad choices</strong>.</li>
-          <li>To show and measure ads, Google AdMob uses your phone's <strong>advertising ID</strong> (which you can reset or delete in Android settings), your IP address, device information and your interactions with ads. Google and its advertising partners are responsible for what they do with this data: see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from partner apps</a>.</li>
+          <li>To show and measure ads, Google AdMob uses your phone's <strong>advertising ID</strong> (which you can reset or delete in your phone's settings), your IP address, device information and your interactions with ads. Google and its advertising partners are responsible for what they do with this data: see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from partner apps</a>.</li>
           <li><strong>Under 13</strong>: child-directed ads only (content for all ages, never personalised). <strong>Under 16</strong>: never personalised ads, and the consent window is not offered.</li>
+          <li><strong>On iPhone and iPad</strong>, Apple also asks whether you allow tracking (from age 16). If you refuse, the advertising ID is not shared and the game works exactly the same.</li>
+          <li><strong>No Ads Pass</strong>: with this pass, you get the rewards without watching videos.</li>
         </ul>
 
         <h2>Gameplay statistics and crash reports</h2>
         <ul>
-          <li><strong>Crash reports (Firebase Crashlytics)</strong>: if the game crashes or hits a serious error, a technical report is sent: game version, phone model, Android version, memory, technical details of the error, a random installation identifier, and where you were in the run (biome, zone, distance). It is only used to <strong>fix bugs</strong>, never for advertising, and is linked neither to your player name nor to your account.</li>
-          <li><strong>Gameplay statistics (Google Analytics for Firebase)</strong>: to improve the game (for example, to know at which tutorial step players stop, or in which zone they lose most), the game may send gameplay events: run start, run end (biome, zone, distance, duration, whether a boss was there), run quit, tutorial steps, submarine used. These statistics are sent <strong>only if you accepted measurement</strong> in the consent window (European Union, United Kingdom, Switzerland; elsewhere they are on by default) and <strong>never under 13</strong>. No advertising ID, no advertising, no Google signals: they are tied to a random installation identifier, not to your account.</li>
+          <li><strong>Crash reports (Firebase Crashlytics)</strong>: if the game crashes or hits a serious error, a technical report is sent: game version, phone model, system version, memory, technical details of the error, a random installation identifier, and where you were in the game (screen, biome, zone, distance, boss, submarine, light mode). It is only used to <strong>fix bugs</strong>, never for advertising, and is linked neither to your player name nor to your account.</li>
+          <li><strong>Gameplay statistics (Google Analytics for Firebase)</strong>: to improve the game (for example, to know at which tutorial step players stop, or in which zone they lose most), the game may send gameplay events: run start, run end (biome, zone, distance, duration, whether a boss was there), run quit, tutorial steps, submarine used. Google Analytics adds technical information: phone model and language, game and system version, approximate country or region (from the connection), session starts and length, confirmed purchases. These statistics are sent <strong>only if you accepted measurement</strong> in the consent window (European Union, United Kingdom, Switzerland; elsewhere they are on by default) and <strong>never under 13</strong>. No advertising ID, no advertising, no Google signals: they are tied to a random installation identifier, not to your account.</li>
         </ul>
 
         <h2>Notifications</h2>
         <p>The game may schedule <strong>reminders on your phone</strong> (daily gift, wheel of fortune or scans available again, "your submarine is waiting"), at most one a day, never at night. They are scheduled by the game itself, <strong>with no server</strong> and no data sent. The game asks for permission only once; you can withdraw it at any time in your phone settings.</p>
 
         <h2>In-app purchases</h2>
-        <p>The game does not offer real-money purchases yet. When it does, payment will be handled entirely by <strong>Google Play</strong>: we will never see your payment details, only the purchase confirmation (product bought, order identifier), to give you what you bought.</p>
+        <p>The game is free. Some optional content (diamond packs, starter pack, No Ads Pass) can be bought with real money. Payment is handled entirely by <strong>Google Play</strong> or the <strong>App Store</strong>: we never see your payment details, only the purchase confirmation (product bought, order identifier), to give you what you bought and never give it twice.</p>
 
         <h2>Who sees what?</h2>
         <ul>
@@ -223,8 +245,8 @@
 
         <h2>Why? (legal bases)</h2>
         <ul>
-          <li>To run the features you use: account, leaderboards, friends, gifts, save, active device, video rewards (performance of the service you ask for).</li>
-          <li>To keep leaderboards fair and protect players: anti-cheat, run reports, blocking, reports, moderation (our legitimate interest).</li>
+          <li>To run the features you use: account, leaderboards, friends, gifts, save, active device, video rewards, purchases (performance of the service you ask for).</li>
+          <li>To keep leaderboards fair and protect players: anti-cheat, game checks (App Check), run reports, blocking, reports, moderation (our legitimate interest).</li>
           <li>To fix crashes (our legitimate interest in providing a game that works).</li>
           <li>Personalised ads and gameplay statistics: your <strong>consent</strong>, which you can withdraw at any time (Settings → Ad choices).</li>
         </ul>
@@ -241,9 +263,10 @@
 
         <h2>Third-party services and hosting</h2>
         <ul>
-          <li><strong>Firebase</strong> (Google Ireland Limited and Google LLC): the game's database (Cloud Firestore, servers in <strong>Europe</strong>: Belgium and the Netherlands), accounts (Firebase Authentication), crash reports (Crashlytics) and statistics (Google Analytics for Firebase). Google acts on our behalf, under its <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">privacy commitments</a>.</li>
+          <li><strong>Firebase</strong> (Google Ireland Limited and Google LLC): the game's database (Cloud Firestore, servers in <strong>Europe</strong>: Belgium and the Netherlands), accounts (Firebase Authentication), crash reports (Crashlytics), statistics (Google Analytics for Firebase) and game checks (App Check). Google acts on our behalf, under its <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">privacy commitments</a>.</li>
           <li><strong>Google AdMob</strong> (Google Ireland Limited and Google LLC): rewarded videos, with its consent window (see "Ads") and under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</li>
-          <li><strong>Google Play</strong> and <strong>Google Play Games</strong>: distribution, updates, reviews and optional sign-in, under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</li>
+          <li><strong>Google Play</strong> and <strong>Google Play Games</strong>: distribution, updates, purchases, reviews and optional sign-in, under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</li>
+          <li><strong>App Store</strong> and <strong>Game Center</strong> (Apple): the same services on iPhone and iPad, under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's privacy policy</a>.</li>
           <li>The game is made with the <strong>Unity</strong> engine (Unity Technologies). If the engine crashes, Unity may receive technical diagnostic data (device model, versions, error details) to improve its engine, under its <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">privacy policy</a>. Its other online services (analytics, Unity ads) are not enabled.</li>
         </ul>
         <p>Some data may be processed outside the European Union (notably in the United States), with the safeguards required by the GDPR (EU–US Data Privacy Framework and European Commission standard contractual clauses).</p>
@@ -273,25 +296,32 @@
         <p>This site uses no cookies, no analytics and loads no third-party service (fonts and images are hosted with the site). Only your language choice (FR/EN) is remembered in your browser, to show it on your next visit. The site host may keep technical logs (IP address, date) for security; see the <a href="mentions-legales.html">legal notice</a>.</p>
 
         <h2>Changes</h2>
-        <p>If a future version adds new data or new services (for example in-app purchases, an iPhone version or notifications sent by a server), this policy will be updated <strong>before</strong> that version is released. The date at the top shows the latest change.</p>
+        <p>If a future version adds new data or new services (for example notifications sent by a server), this policy will be updated <strong>before</strong> that version is released. The date at the top shows the latest change.</p>
       </div>
     </div>
   </main>
 
-  <footer>
+  <footer id="pied">
     <div class="wrap">
-      <div>© <span data-year>2026</span> Depth Blitz · Ordness</div>
+      <div class="studio">
+        <div><b>Depth Blitz</b><span><span lang="fr">Un jeu Ordness</span><span lang="en">A game by Ordness</span></span></div>
+      </div>
       <nav aria-label="Liens">
         <a href="index.html"><span lang="fr">Accueil</span><span lang="en">Home</span></a>
+        <a href="wiki.html">Wiki Blitz</a>
         <a href="cgu.html"><span lang="fr">Conditions d'utilisation</span><span lang="en">Terms of Use</span></a>
+        <a href="confidentialite.html"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></a>
         <a href="suppression-compte.html"><span lang="fr">Supprimer mon compte</span><span lang="en">Delete my account</span></a>
         <a href="mentions-legales.html"><span lang="fr">Mentions légales</span><span lang="en">Legal notice</span></a>
         <a href="credits.html"><span lang="fr">Crédits</span><span lang="en">Credits</span></a>
-        <a href="contact.html">Contact</a>
+        <a href="contact.html"><span lang="fr">Contact et support</span><span lang="en">Contact and support</span></a>
         <a href="presse.html"><span lang="fr">Presse</span><span lang="en">Press</span></a>
         <a href="https://portfolio.depthblitz.fr">Portfolio</a>
       </nav>
+      <div class="copy">© <span data-year>2026</span> Ordness</div>
     </div>
   </footer>
+
+  <script type="module" src="assets/js/page.js?v=1"></script>
 </body>
 </html>

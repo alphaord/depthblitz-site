@@ -35,5 +35,5 @@ window.DB_CONFIG = {
   hostSite: "https://pages.github.com",
 
   // Date de mise a jour des pages legales.
-  lastUpdate: "06/12/2026",
+  lastUpdate: "13/12/2026",
 };
