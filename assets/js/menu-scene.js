@@ -122,14 +122,40 @@ class FaceBuffer {
 // ---------------------------------------------------------------- shaders
 const HEAD = '#version 300 es\nprecision highp float;\nprecision highp int;\n';
 const GLSL_LIN = 'vec3 toLin(vec3 c){ return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }\n';
+// --- vue en coupe (accueil, opts.coupe) : la mer est coupée par un plan vertical face à la caméra, juste devant le sous-marin.
+// Sous la ligne d'eau, on voit l'eau de côté, comme à travers la vitre d'un aquarium (rendu « 2D », mais en 3D).
+// uCut : z du plan de coupe (repère de l'eau), 1 si vue en coupe, temps des vagues, densité de l'eau ; uCamW : caméra dans le repère de l'eau.
+const GLSL_COUPE = `
+uniform mat4 uWInv; uniform vec4 uCut; uniform vec3 uCamW; uniform vec3 uEau[4];
+float vagueC(float x, float z, float t){
+  return sin(x * 1.4 + t * 2.0) * 0.08 + sin(z * 1.12 + t * 2.4) * 0.048 + sin((x + z) * 0.7 + t * 1.4) * 0.032 + sin((x - z) * 0.84 + t * 3.0) * 0.024;
+}
+// couleur de l'eau à une profondeur donnée (surface, 4 m, 14 m, abysses)
+vec3 eauCol(float d){
+  vec3 c = mix(uEau[0], uEau[1], smoothstep(0.0, 4.0, d));
+  c = mix(c, uEau[2], smoothstep(3.0, 14.0, d));
+  return mix(c, uEau[3], smoothstep(12.0, 34.0, d));
+}
+// trajet dans l'eau entre le plan de coupe et le point w (monde) ; dc = profondeur sous la vague au plan de coupe (< 0 : dans l'air)
+float trajet(vec3 w, out float dc){
+  vec3 p = (uWInv * vec4(w, 1.0)).xyz, d = p - uCamW;
+  vec3 q = uCamW + d * clamp((uCut.x - uCamW.z) / max(d.z, 1e-4), 0.0, 1.0);
+  float a = vagueC(q.x, q.z, uCut.z) - q.y, b = vagueC(p.x, p.z, uCut.z) - p.y;
+  dc = a;
+  if (a <= 0.0 && b <= 0.0) return 0.0;
+  float L = length(p - q);
+  if (a > 0.0 && b > 0.0) return L;
+  return L * max(a, b) / (abs(a) + abs(b));
+}
+`;
 
-// --- coque (Universal Render Pipeline/Lit : metallic 0.221, smoothness 0.362), ombre du soleil, reflet MenuCielReflet
+// --- coque (Universal Render Pipeline/Lit : metallic 0.221, smoothness 1 depuis le 10/12), ombre du soleil, reflet MenuCielReflet
 const HULL_VS = HEAD + `
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor; layout(location=2) in vec2 aUv;
 uniform mat4 uModel, uVP;
 out vec3 vW; out vec3 vN; out vec2 vUv;
 void main(){ vec4 w = uModel * vec4(aPos, 1.0); vW = w.xyz; vN = mat3(uModel) * aNor; vUv = aUv; gl_Position = uVP * w; }`;
-const HULL_FS = HEAD + GLSL_LIN + `
+const HULL_FS = HEAD + GLSL_LIN + GLSL_COUPE + `
 uniform sampler2D uTex; uniform highp sampler2DShadow uShadow; uniform mat4 uLightVP;
 uniform vec3 uCam, uL, uLightCol, uAmb; uniform float uEnv, uTexel;
 uniform vec3 uSky[4]; uniform vec3 uSea[2];
@@ -142,12 +168,12 @@ vec3 envDir(float y){
   if (h <= 0.55) return mix(uSky[1], uSky[2], smoothstep(0.0, 1.0, (h - 0.15) / 0.4));
   return mix(uSky[2], uSky[3], smoothstep(0.0, 1.0, (h - 0.55) / 0.45));
 }
-// cubemap 64 px lu au niveau de mip de la rugosité (~4,8) : le dégradé, fortement flouté
-vec3 envBlur(vec3 r){
-  float a = asin(clamp(r.y, -1.0, 1.0));
+// cubemap 64 px lu au niveau de mip de la rugosité : flou proportionnel à la rugosité (lissé 1 = reflet net)
+vec3 envBlur(vec3 r, float pr){
+  float a = asin(clamp(r.y, -1.0, 1.0)), s = pr / 0.638;
   vec3 c = vec3(0.0);
-  c += toLin(envDir(sin(a - 0.7))) * 0.12; c += toLin(envDir(sin(a - 0.35))) * 0.22; c += toLin(envDir(sin(a))) * 0.32;
-  c += toLin(envDir(sin(a + 0.35))) * 0.22; c += toLin(envDir(sin(a + 0.7))) * 0.12;
+  c += toLin(envDir(sin(a - 0.7 * s))) * 0.12; c += toLin(envDir(sin(a - 0.35 * s))) * 0.22; c += toLin(envDir(sin(a))) * 0.32;
+  c += toLin(envDir(sin(a + 0.35 * s))) * 0.22; c += toLin(envDir(sin(a + 0.7 * s))) * 0.12;
   return c;
 }
 void main(){
@@ -155,7 +181,8 @@ void main(){
   if (!gl_FrontFacing) n = -n;
   vec3 V = normalize(uCam - vW);
   vec3 alb = texture(uTex, vUv).rgb;
-  const float metallic = 0.221, smoothness = 0.362;
+  // Sous-marin-classic_sans_ailerons.mat (réglé par Paul le 10/12) : Metallic 0.221, Smoothness 1
+  const float metallic = 0.221, smoothness = 1.0;
   float omr = 0.96 * (1.0 - metallic), refl = 1.0 - omr;
   vec3 diff = alb * omr, spec = mix(vec3(0.04), alb, metallic);
   float pr = 1.0 - smoothness, r = max(pr * pr, 0.0078125), r2 = max(r * r, 6.103515625e-5);
@@ -175,15 +202,18 @@ void main(){
   float NoV = clamp(dot(n, V), 0.0, 1.0);
   float fres = pow(1.0 - NoV, 4.0);
   vec3 c = uAmb * diff;
-  c += (1.0 / (r2 + 1.0)) * envBlur(R) * uEnv * mix(spec, vec3(grazing), fres);
-  // soleil (BRDF URP)
+  c += (1.0 / (r2 + 1.0)) * envBlur(R, pr) * uEnv * mix(spec, vec3(grazing), fres);
+  // soleil (BRDF URP ; plafond 100 comme URP sur mobile, sinon le reflet du lissé 1 n'est qu'un point infini)
   float NoL = clamp(dot(n, uL), 0.0, 1.0);
   vec3 H = normalize(uL + V);
   float NoH = clamp(dot(n, H), 0.0, 1.0), LoH = clamp(dot(uL, H), 0.0, 1.0);
   float d = NoH * NoH * (r2 - 1.0) + 1.00001;
-  float st = r2 / ((d * d) * max(0.1, LoH * LoH) * (r * 4.0 + 2.0));
+  float st = min(r2 / ((d * d) * max(0.1, LoH * LoH) * (r * 4.0 + 2.0)), 100.0);
   c += (diff + spec * st) * uLightCol * (sh * NoL);
-  if (uUnder.a > 0.0) c = mix(c, uUnder.rgb, 1.0 - exp(-length(uCam - vW) * uUnder.a));
+  if (uCut.y > 0.5) {
+    float dc, L = trajet(vW, dc);
+    if (L > 0.0) c = mix(c, eauCol(max(dc, 0.0)), 1.0 - exp(-(0.2 + L * uCut.w)));
+  } else if (uUnder.a > 0.0) c = mix(c, uUnder.rgb, 1.0 - exp(-length(uCam - vW) * uUnder.a));
   o = vec4(c, 1.0);
 }`;
 const DEPTH_VS = HEAD + `
@@ -196,13 +226,32 @@ const FULL_VS = HEAD + `
 out vec2 vNdc;
 void main(){ vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)) * 2.0 - 1.0; vNdc = p; gl_Position = vec4(p, 1.0, 1.0); }`;
 // CielMenu : quad (0, 2, 10) de 20 x 12 ; prolongé hors du quad (écrans larges) en bloquant u pour le dégradé
-const SKY_FS = HEAD + `
+const SKY_FS = HEAD + GLSL_COUPE + `
 uniform sampler2D uHalo, uStreak; uniform mat4 uInvVP; uniform vec3 uCam; uniform float uTime;
-uniform float uUnderBg; uniform vec4 uUnder; uniform vec3 uUnderHi, uUnderDeep, uWaterUp; uniform float uNearSurf;
+uniform float uUnderBg; uniform vec4 uUnder; uniform vec3 uUnderHi, uUnderDeep, uWaterUp, uFarSea; uniform float uNearSurf;
 in vec2 vNdc; out vec4 o;
 void main(){
   vec4 fp = uInvVP * vec4(vNdc, 1.0, 1.0);
   vec3 rd = normalize(fp.xyz / fp.w - uCam);
+  if (uCut.y > 0.5) {
+    // vue en coupe : le rayon traverse le plan de coupe ; sous la vague = l'eau vue de côté
+    vec3 dw = mat3(uWInv) * rd;
+    vec3 q = uCamW + dw * ((uCut.x - uCamW.z) / max(dw.z, 1e-4));
+    float d = vagueC(q.x, q.z, uCut.z) - q.y;
+    float aa = max(fwidth(d), 1e-5);
+    if (d > 0.0) {
+      vec3 c = eauCol(d);
+      // rayons de lumière obliques qui descendent de la surface, et clarté juste sous l'eau
+      float kx = q.x * 0.5 + d * 0.3;
+      float rays = pow(0.5 + 0.5 * sin(kx * 2.2 + uTime * 0.35), 4.0) * (0.55 + 0.45 * sin(kx * 5.1 - uTime * 0.5));
+      c += uUnderHi * (rays * 0.14 + 0.08 * exp(-d * 3.0)) * exp(-d * 0.2);
+      // liseré d'écume sur le bord de la coupe (la ligne d'eau)
+      c = mix(c, vec3(1.0), (1.0 - smoothstep(aa * 1.2, aa * 3.2, d)) * 0.85);
+      o = vec4(c, 1.0);
+      return;
+    }
+    if (dw.y < 0.0) { o = vec4(uFarSea, 1.0); return; }   // mer au loin, au-delà du maillage
+  }
   if (uUnderBg > 0.5) {
     float up = dot(rd, uWaterUp);
     vec3 c = mix(uUnderDeep, uUnder.rgb, smoothstep(-0.85, 0.0, up)); // à l'horizontale = brouillard de la surface (pas de ligne)
@@ -242,11 +291,18 @@ void main(){
 const CLOUD_VS = HEAD + `
 layout(location=0) in vec2 aCorner; layout(location=1) in vec4 aInst; layout(location=2) in float aAlpha;
 uniform mat4 uVP; uniform vec3 uRight;
-out vec2 vUv; out float vA;
-void main(){ vec3 w = aInst.xyz + uRight * aCorner.x * aInst.w + vec3(0.0, aCorner.y * aInst.w, 0.0); vUv = aCorner + 0.5; vA = aAlpha; gl_Position = uVP * vec4(w, 1.0); }`;
-const CLOUD_FS = HEAD + `
-uniform sampler2D uTex; in vec2 vUv; in float vA; out vec4 o;
-void main(){ vec4 t = texture(uTex, vUv); o = vec4(t.rgb + 0.00557, t.a * vA); }`;
+out vec2 vUv; out float vA; out vec3 vW;
+void main(){ vec3 w = aInst.xyz + uRight * aCorner.x * aInst.w + vec3(0.0, aCorner.y * aInst.w, 0.0); vUv = aCorner + 0.5; vA = aAlpha; vW = w; gl_Position = uVP * vec4(w, 1.0); }`;
+const CLOUD_FS = HEAD + GLSL_COUPE + `
+uniform sampler2D uTex; in vec2 vUv; in float vA; in vec3 vW; out vec4 o;
+void main(){
+  if (uCut.y > 0.5) { // en coupe : pas de nuage sous la ligne d'eau
+    float dc; trajet(vW, dc);
+    vec3 p = (uWInv * vec4(vW, 1.0)).xyz;
+    if (dc > 0.0 || p.y < vagueC(p.x, p.z, uCut.z)) discard;
+  }
+  vec4 t = texture(uTex, vUv); o = vec4(t.rgb + 0.00557, t.a * vA);
+}`;
 
 // --- mer : port de CartoonWater.shader (valeurs de WaterMaterial.mat) + vue de dessous
 const WATER_VS = HEAD + `
@@ -263,7 +319,7 @@ void main(){
   vec4 c = uVP * w;
   vUv = aUv; vXZ = aPos.xz; vW = w.xyz; vEyeZ = c.w; gl_Position = c;
 }`;
-const WATER_FS = HEAD + `
+const WATER_FS = HEAD + GLSL_COUPE + `
 uniform float uTime, uBelow; uniform vec3 uCam, uVCam; uniform mat3 uRotW;
 uniform sampler2D uDepth; uniform vec2 uScreen, uNF;
 uniform vec3 uDeep, uShallow, uCrest, uLineCol, uFresCol, uSunCol, uFogCol;
@@ -310,6 +366,7 @@ float lineMask(vec2 wxz, float t, float dist, float crest){
   return 1.0 - smoothstep(lw - aa, lw + aa, edge);
 }
 void main(){
+  if (uCut.y > 0.5 && vXZ.y < uCut.x) discard;   // vue en coupe : pas de mer devant le plan de coupe
   float t = uTime;
   vec3 V = normalize(uCam - vW);
   float dist = length(uCam - vW);
@@ -319,14 +376,18 @@ void main(){
   float wv = tw / (WH * 2.3) * 0.5 + 0.5;
   vec3 n = normalize(uRotW * waveN(vXZ.x, vXZ.y, t));
   float crest = smoothstep(0.45, 1.0, wv);
-  if (uBelow > 0.5) { // caméra sous la surface (décidé une fois pour toute la mer : au loin, la pente des vagues ferait des tirets)
+  float below = uBelow, cutD = 0.0;
+  if (uCut.y > 0.5) { trajet(vW, cutD); below = step(0.0, cutD); } // en coupe : vue de dessous si le rayon est entré dans l'eau par la coupe
+  if (below > 0.5) { // caméra sous la surface (décidé une fois pour toute la mer : au loin, la pente des vagues ferait des tirets)
     // vue de dessous : fenêtre de Snell claire, reflet total plus sombre autour, réseau de lumière des vagues
+    vec3 fc = uUnder.rgb; float fd = dist, fk = uUnder.a * 0.8;
+    if (uCut.y > 0.5) { float dc; fd = trajet(vW, dc); fc = eauCol(max(dc, 0.0)); fk = uCut.w * 0.5; } // en coupe : l'eau traversée depuis la coupe
     float c = clamp(dot(-n, V), 0.0, 1.0);
     float win = smoothstep(0.5, 0.78, c);
-    vec3 col = mix(uUnder.rgb * 1.35 + 0.015, uUnderHi, win);
-    float lf = 1.0 - clamp(dist / 12.0, 0.0, 1.0);
+    vec3 col = mix(fc * 1.35 + 0.015, uUnderHi, win);
+    float lf = 1.0 - clamp(fd / 12.0, 0.0, 1.0);
     col += uUnderHi * lineMask(vW.xz * 1.7, t, dist, crest) * 0.24 * lf * lf; // réseau plus fin et plus doux
-    col = mix(col, uUnder.rgb, 1.0 - exp(-dist * uUnder.a * 0.8));
+    col = mix(col, fc, 1.0 - exp(-fd * fk));
     o = vec4(col, 1.0);
     return;
   }
@@ -395,7 +456,7 @@ const FACE_VS = HEAD + `
 layout(location=0) in vec3 aPos; layout(location=2) in vec3 aUv;
 uniform mat4 uModel, uVP; out vec3 vUv; out vec3 vW;
 void main(){ vec4 w = uModel * vec4(aPos, 1.0); vW = w.xyz; vUv = aUv; gl_Position = uVP * w; }`;
-const FACE_FS = HEAD + `
+const FACE_FS = HEAD + GLSL_COUPE + `
 uniform sampler2D uFace; uniform vec3 uCam; uniform vec4 uUnder;
 in vec3 vUv; in vec3 vW; out vec4 o;
 vec3 cellAt(ivec2 c){ if (c.x < 0 || c.y < 0 || c.x >= ${GW} || c.y >= ${GH}) return vec3(0.0); return texelFetch(uFace, c, 0).rgb; }
@@ -417,7 +478,8 @@ void main(){
   float lit = clamp(dot(here, vec3(0.34, 0.33, 0.33)) * 3.0, 0.0, 1.0);
   vec3 c = here * px + here * here * px * 0.35 + halo * (0.8 * 0.3) * mask + vec3(0.04, 0.2, 0.18) * px * (1.0 - lit) * mask;
   c *= 1.15 * (1.0 - clamp(vUv.z, 0.0, 1.0));
-  if (uUnder.a > 0.0) c *= exp(-length(uCam - vW) * uUnder.a);
+  if (uCut.y > 0.5) { float dc, L = trajet(vW, dc); if (L > 0.0) c *= exp(-(0.2 + L * uCut.w)); }
+  else if (uUnder.a > 0.0) c *= exp(-length(uCam - vW) * uUnder.a);
   o = vec4(c, 1.0);
 }`;
 
@@ -426,7 +488,7 @@ const BAND_VS = HEAD + `
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor; layout(location=2) in vec2 aUv;
 uniform mat4 uModel, uVP; out vec2 vPos; out vec2 vUv; out vec3 vW;
 void main(){ vPos = aPos.yz; vUv = aUv; vec4 w = uModel * vec4(aPos, 1.0); vW = w.xyz; gl_Position = uVP * w; }`;
-const BAND_FS = HEAD + `
+const BAND_FS = HEAD + GLSL_COUPE + `
 uniform sampler2D uEdges, uGlass; uniform float uT, uLevel; uniform vec3 uColor, uCam; uniform vec4 uUnder;
 in vec2 vPos; in vec2 vUv; in vec3 vW; out vec4 o;
 // _YRange du matériau BandeHolo_classic : (début de la plage en Y, 1 / largeur)
@@ -458,7 +520,8 @@ void main(){
   vec3 here = uColor * lit;
   vec3 emis = (here + here * here * 0.35 + 0.35 * wh) * shape + here * (0.8 * 0.5 * 0.3 * 1.69) * (0.85 + 0.15 * exp(-dot(f, f) * 1.9)) * inside;
   emis *= 0.35 * 1.15 * uLevel;
-  if (uUnder.a > 0.0) emis *= exp(-length(uCam - vW) * uUnder.a);
+  if (uCut.y > 0.5) { float dc, L = trajet(vW, dc); if (L > 0.0) emis *= exp(-(0.2 + L * uCut.w)); }
+  else if (uUnder.a > 0.0) emis *= exp(-length(uCam - vW) * uUnder.a);
   o = vec4(emis, 0.0);
 }`;
 
@@ -490,8 +553,8 @@ void main(){
 }`;
 
 // --- particules en suspension sous l'eau
-const MOTE_VS = HEAD + `
-uniform mat4 uVP; uniform vec3 uCam, uBox, uUp; uniform float uTime, uPx, uPlane;
+const MOTE_VS = HEAD + GLSL_COUPE + `
+uniform mat4 uVP; uniform vec3 uCenter, uBox, uUp; uniform float uTime, uPx, uPlane; uniform vec2 uFadeD;
 out float vA;
 float h(float n){ return fract(sin(n * 127.1 + 3.7) * 43758.5453); }
 void main(){
@@ -499,14 +562,16 @@ void main(){
   vec3 p = vec3(h(i), h(i + 17.3), h(i + 41.9)) * uBox;
   p += uUp * uTime * (0.03 + 0.08 * h(i + 7.0));
   p.x += sin(uTime * 0.3 + i) * 0.15;
-  vec3 rel = mod(p - uCam + uBox * 0.5, uBox) - uBox * 0.5;
-  vec3 w = uCam + rel;
+  vec3 rel = mod(p - uCenter + uBox * 0.5, uBox) - uBox * 0.5;
+  vec3 w = uCenter + rel;
   vec4 c = uVP * vec4(w, 1.0);
   gl_Position = c;
   float d = max(c.w, 0.2);
   gl_PointSize = uPx * (0.01 + 0.018 * h(i + 3.0)) / d;
-  float below = smoothstep(0.0, 0.3, uPlane - dot(w, uUp));
-  vA = below * (1.0 - smoothstep(4.0, 9.0, d)) * (0.35 + 0.65 * h(i + 9.0));
+  float below;
+  if (uCut.y > 0.5) { vec3 pw = (uWInv * vec4(w, 1.0)).xyz; below = smoothstep(0.0, 0.3, vagueC(pw.x, pw.z, uCut.z) - pw.y) * step(uCut.x + 0.2, pw.z); }
+  else below = smoothstep(0.0, 0.3, uPlane - dot(w, uUp));
+  vA = below * (1.0 - smoothstep(uFadeD.x, uFadeD.y, d)) * (0.35 + 0.65 * h(i + 9.0));
 }`;
 const MOTE_FS = HEAD + `
 uniform vec3 uCol; in float vA; out vec4 o;
@@ -745,6 +810,40 @@ export async function mountMenuScene(canvas, opts = {}) {
   const boxPts = hullPts.slice();
   for (let i = 0; i < meshes.Pales.pos.length / 3; i += 17) boxPts.push([meshes.Pales.pos[i * 3], meshes.Pales.pos[i * 3 + 1], meshes.Pales.pos[i * 3 + 2]]);
 
+  // ---- vue en coupe (opts.coupe, accueil depuis le 15/12) : la caméra regarde le sous-marin de côté, de loin et au ras de l'eau,
+  // avec un champ étroit (presque sans perspective : rendu « 2D »). La mer est coupée juste devant le sous-marin.
+  const COUPE = !!opts.coupe;
+  const toWater = w => qRot(qInv(waterQ), [w[0] - waterP[0], w[1] - waterP[1], w[2] - waterP[2]]);
+  const toWorld = p => qRot(waterQ, p).map((v, i) => v + waterP[i]);
+  // emprise du sous-marin (coque + hélice) dans le repère de l'eau, sur toute la boucle du menu
+  const SUBW = { mn: [1e9, 1e9, 1e9], mx: [-1e9, -1e9, -1e9] };
+  for (let k = 0; k < 16; k++) {
+    const ps = pose(k * LOOP / 16), M = trs(ps.p, ps.q, 100);
+    for (const p of boxPts) { const w = toWater(xf(M, p)); for (let i = 0; i < 3; i++) { SUBW.mn[i] = Math.min(SUBW.mn[i], w[i]); SUBW.mx[i] = Math.max(SUBW.mx[i], w[i]); } }
+  }
+  SUBW.c = SUBW.mn.map((v, i) => (v + SUBW.mx[i]) / 2);
+  // D : distance caméra-sous-marin ; h : hauteur de la caméra au-dessus de l'eau ; pitch : vers le bas (négatif : vers le
+  // haut) ; fov : champ vertical de base ; zCut : plan de coupe ; dens : densité de l'eau (voile sur la partie immergée) ;
+  // vit : vitesse de descente de la caméra par rapport au défilement de la page (< 1 : le fond défile un peu moins vite)
+  // Caméra : celle du menu du jeu, à la même place par rapport à l'eau (0,34 m au-dessus, 3,16 m devant, 3° vers le
+  // haut, champ 60°) : le sous-marin en vraie 3D comme au menu (15/12, Paulo : en coupe de loin, à 20°, il faisait plat).
+  const CAM_EAU = qRot(qInv(waterQ), CAM0.p.map((v, i) => v - waterP[i]));
+  const CP = { D: SUBW.c[2] - CAM_EAU[2], h: CAM_EAU[1], fov: FOV, pitch: CAM0.pitch - 18, zCut: SUBW.mn[2] - 0.12, dens: 0.5, vit: 0.85 };
+  // couleurs de l'eau vue en coupe (linéaires, avant la saturation x2 du menu) : surface, 4 m, 14 m, abysses
+  const EAU = new Float32Array([0.238, 0.5075, 0.684, 0.0452, 0.0827, 0.255, 0.0142, 0.0249, 0.0798, 0.0019, 0.0031, 0.008]);
+  const vagueJS = (x, z, tt) => Math.sin(x * 1.4 + tt * 2) * 0.08 + Math.sin(z * 1.12 + tt * 2.4) * 0.048 + Math.sin((x + z) * 0.7 + tt * 1.4) * 0.032 + Math.sin((x - z) * 0.84 + tt * 3) * 0.024;
+  // même calcul que trajet() des shaders : longueur d'eau traversée entre la coupe et le point w
+  function trajetJS(w, camW, tt) {
+    const p = toWater(w), d = p.map((v, i) => v - camW[i]);
+    const k = clamp((CP.zCut - camW[2]) / Math.max(d[2], 1e-4), 0, 1);
+    const q = camW.map((v, i) => v + d[i] * k);
+    const a = vagueJS(q[0], q[2], tt) - q[1], b = vagueJS(p[0], p[2], tt) - p[1];
+    if (a <= 0 && b <= 0) return 0;
+    const L = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+    return a > 0 && b > 0 ? L : L * Math.max(a, b) / (Math.abs(a) + Math.abs(b));
+  }
+  let perScreen = 5, kNow = 1;   // hauteur de monde par écran au niveau du sous-marin ; 1 / tan(demi-champ)
+
   // nuages : les 15 du menu à l'instant relevé, puis le même émetteur (boîte x 2,5..7,5, y 2,5..3,5, z 2,5..5,5)
   const DUMP = [[-3.1169, 3.2009, 3.5988, 4.2578], [-7.9531, 3.0475, 5.1166, 5.9152], [-7.3875, 2.7069, 3.6127, 5.9866], [-7.5583, 2.7264, 2.5143, 5.5020],
     [-6.9445, 3.4183, 4.4774, 2.2510], [0.9896, 3.2620, 3.1557, 2.7752], [-1.7744, 2.5893, 4.1573, 2.5706], [-0.2783, 2.8213, 4.0117, 4.5659],
@@ -752,6 +851,11 @@ export async function mountMenuScene(canvas, opts = {}) {
     [3.0464, 2.9592, 2.5080, 4.6117], [5.2896, 2.5872, 2.9896, 3.5390], [3.7136, 3.3034, 4.6643, 1.7955]];
   const clouds = DUMP.map(([x, y, z, s]) => ({ x, y, z, s, a: 1 }));
   const cloudSpeed = s => lerp(0.08, 0.18, clamp((s - 6) / (2 - 6), 0, 1));
+  // en coupe : la même couche de nuages, posée plus loin et plus bas, dans la bande de ciel au-dessus de la ligne d'eau
+  // (hauteur et taille réglées au redimensionnement, selon la hauteur de cette bande)
+  const CL = { z: 9, y0: 1, ky: 0.3, ks: 0.3 };
+  const cloudDist = z => CP.D + CL.z + (z - 2.5) * 1.2;
+  const cloudW = c => COUPE ? toWorld([c.x, CL.y0 + (c.y - 2.5) * CL.ky, SUBW.c[2] + CL.z + (c.z - 2.5) * 1.2]) : [c.x, c.y, c.z];
   let nextCloud = 4 + Math.random() * 8, cloudsFilled = false;
   const rnd = (a, b) => a + Math.random() * (b - a);
 
@@ -765,6 +869,12 @@ export async function mountMenuScene(canvas, opts = {}) {
   let now = 0, last = 0, frozenT = 6;
 
   function cameraAt(s, maxS = 3) {
+    if (COUPE) {
+      // vue en coupe : la caméra du menu, face au sous-marin ; en défilant, elle descend tout droit avec la page
+      const y = CP.h - Math.max(0, s) * perScreen * CP.vit;
+      const pw = [SUBW.c[0], y, SUBW.c[2] - CP.D];
+      return { pos: toWorld(pw), q: qMul(waterQ, qX(CP.pitch)), depth: -y, dive: smooth(0, 1, s), deeper: 0, pw };
+    }
     // s = défilement / hauteur d'écran : la caméra reste au menu, puis passe sous la surface et descend.
     // La descente suit la longueur de la page : vers 10 m de fond tout en bas, quel que soit l'écran.
     const d = smooth(0.22, 1.15, s);
@@ -784,10 +894,10 @@ export async function mountMenuScene(canvas, opts = {}) {
     // FOV vertical d'Unity (60°) ; sur un écran plus étroit que 9:16, on garde la largeur du 9:16
     // (sinon le sous-marin déborde sur les téléphones allongés)
     // puis le zoom du cadrage (le sous-marin remplit sa zone de l'écran)
-    const fov = 2 * Math.atan(Math.tan(FOV * DEG / 2) * (aspect < 9 / 16 ? (9 / 16) / aspect : 1) / zoom) / DEG;
-    const proj = persp(fov, aspect, NEAR, FAR, sx, sy);
+    const proj = persp(fovNow(), aspect, NEAR, FAR, sx, sy);
     return { view, proj, vp: mul(proj, view) };
   }
+  function fovNow() { return 2 * Math.atan(Math.tan((COUPE ? CP.fov : FOV) * DEG / 2) * (aspect < 9 / 16 ? (9 / 16) / aspect : 1) / zoom) / DEG; }
   function resize() {
     vw = Math.max(1, innerWidth); vh = Math.max(1, innerHeight); aspect = vw / vh;
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -807,7 +917,7 @@ export async function mountMenuScene(canvas, opts = {}) {
         const ps = pose(k * LOOP / 16), M = trs(ps.p, ps.q, 100);
         for (const p of boxPts) {
           const w = xf(M, p);
-          if (qRot(qInv(waterQ), w.slice(0, 3).map((v, i) => v - waterP[i]))[1] < -0.04) continue;   // sous l'eau : caché
+          if (!COUPE && toWater(w)[1] < -0.04) continue;   // sous l'eau : caché (en coupe, tout le sous-marin se voit)
           const c = xf(base.vp, w);
           if (c[3] <= 0) continue;
           x0 = Math.min(x0, c[0]); x1 = Math.max(x1, c[0]); y0 = Math.min(y0, c[1]); y1 = Math.max(y1, c[1]);
@@ -815,11 +925,18 @@ export async function mountMenuScene(canvas, opts = {}) {
       }
       const [bx0, by0, bx1, by1] = f.box, [fx, fy] = f.fill || [1, 1];
       const zx0 = bx0 * 2 - 1, zx1 = bx1 * 2 - 1, zy0 = 1 - by1 * 2, zy1 = 1 - by0 * 2;
-      zoom = clamp(Math.min((zx1 - zx0) * fx / (x1 - x0), (zy1 - zy0) * fy / (y1 - y0)), 0.7, 2.5);
+      zoom = clamp(Math.min((zx1 - zx0) * fx / (x1 - x0), (zy1 - zy0) * fy / (y1 - y0)), COUPE ? 0.4 : 0.7, COUPE ? 3 : 2.5);
       shift = [(zx0 + zx1) / 2 - (x0 + x1) / 2 * zoom, (zy0 + zy1) / 2 - (y0 + y1) / 2 * zoom];
     } else {
       const c = xf(base.vp, [-0.08, 0.72, 1.0]);
       shift = [(f.x * 2 - 1) - c[0], (1 - f.y * 2) - c[1]];
+    }
+    kNow = 1 / Math.tan(fovNow() * DEG / 2);
+    perScreen = 2 * CP.D / kNow;
+    if (COUPE) {
+      // bande de ciel au-dessus de la ligne d'eau, à la distance des nuages : ils y passent, coupés par le haut de l'écran
+      const hs = cloudDist(4) * (1 - shift[1]) / kNow + CP.h;
+      CL.y0 = hs * 0.62; CL.ky = hs * 0.25; CL.ks = hs / 3.2;
     }
   }
 
@@ -911,6 +1028,7 @@ export async function mountMenuScene(canvas, opts = {}) {
     { const n = Math.hypot(...camRight) || 1; camRight[0] /= n; camRight[2] /= n; }
     const base = viewProj(cameraAt(0), shift[0], shift[1]);
     const edgeX = (z, side) => { // x monde du bord gauche/droit de l'écran à la profondeur z, hauteur des nuages
+      if (COUPE) return SUBW.c[0] + cloudDist(z) * (side - shift[0]) * aspect / kNow;
       const ip = inv(base.vp); const a = xf(ip, [side, 0.6, 0.98]); const cpos = CAM0.p;
       const k = (z - cpos[2]) / (a[2] - cpos[2]); return cpos[0] + (a[0] - cpos[0]) * k;
     };
@@ -980,8 +1098,17 @@ export async function mountMenuScene(canvas, opts = {}) {
     const fogDen = underCam ? lerp(0.11, 0.22, smooth(1, 12, dep)) : 0;
     const under = [...fogCol, fogDen];
     const nearSurf = 1 - smooth(2, 14, dep);
+    // uniformes de la vue en coupe (sans effet quand COUPE est faux : uCut.y = 0)
+    const camW = toWater(cam.pos);
+    const coupeU = prog => {
+      gl.uniformMatrix4fv(u(prog, 'uWInv'), false, waterInv);
+      gl.uniform4f(u(prog, 'uCut'), CP.zCut, COUPE ? 1 : 0, t, CP.dens);
+      gl.uniform3fv(u(prog, 'uCamW'), camW);
+      gl.uniform3fv(u(prog, 'uEau'), EAU);
+    };
 
     gl.useProgram(P.hull.p);
+    coupeU(P.hull);
     gl.uniformMatrix4fv(u(P.hull, 'uVP'), false, vpS.vp);
     gl.uniformMatrix4fv(u(P.hull, 'uLightVP'), false, lightVP);
     gl.uniform3fv(u(P.hull, 'uCam'), cam.pos);
@@ -1009,10 +1136,12 @@ export async function mountMenuScene(canvas, opts = {}) {
     // 3. transparents, dans l'ordre d'Unity : ciel, nuages, bande du hublot, mer, visage, lampe
     gl.depthMask(false); gl.disable(gl.CULL_FACE);
     gl.useProgram(P.sky.p);
+    coupeU(P.sky);
+    gl.uniform3fv(u(P.sky, 'uFarSea'), WC.uFogCol);
     gl.uniformMatrix4fv(u(P.sky, 'uInvVP'), false, inv(vpS.vp));
     gl.uniform3fv(u(P.sky, 'uCam'), cam.pos);
     gl.uniform1f(u(P.sky, 'uTime'), t);
-    gl.uniform1f(u(P.sky, 'uUnderBg'), underCam ? 1 : 0);
+    gl.uniform1f(u(P.sky, 'uUnderBg'), underCam && !COUPE ? 1 : 0);
     gl.uniform4fv(u(P.sky, 'uUnder'), under);
     gl.uniform3fv(u(P.sky, 'uUnderHi'), UW.hi);
     gl.uniform3fv(u(P.sky, 'uUnderDeep'), UW.deep.map((v, i) => lerp(v, UW.abyss[i], smooth(4, 20, dep))));
@@ -1023,13 +1152,14 @@ export async function mountMenuScene(canvas, opts = {}) {
     gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     gl.enable(gl.BLEND);
-    if (!underCam || cam.dive < 0.6) {
+    if (COUPE || !underCam || cam.dive < 0.6) {
       const n = Math.min(clouds.length, 32);
-      for (let i = 0; i < n; i++) { const c = clouds[i]; cloudInst.set([c.x, c.y, c.z, c.s], i * 4); cloudAlpha[i] = c.a; }
+      for (let i = 0; i < n; i++) { const c = clouds[i]; cloudInst.set([...cloudW(c), COUPE ? c.s * CL.ks : c.s], i * 4); cloudAlpha[i] = c.a; }
       gl.bindBuffer(gl.ARRAY_BUFFER, cloudKeep.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, cloudInst.subarray(0, n * 4));
       gl.bindBuffer(gl.ARRAY_BUFFER, cloudKeepA.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, cloudAlpha.subarray(0, n));
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(P.cloud.p);
+      coupeU(P.cloud);
       gl.uniformMatrix4fv(u(P.cloud, 'uVP'), false, vpS.vp);
       gl.uniform3fv(u(P.cloud, 'uRight'), camRight);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T.cloud); gl.uniform1i(u(P.cloud, 'uTex'), 0);
@@ -1040,6 +1170,7 @@ export async function mountMenuScene(canvas, opts = {}) {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.enable(gl.CULL_FACE); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-1, -1);
     gl.useProgram(P.band.p);
+    coupeU(P.band);
     gl.uniformMatrix4fv(u(P.band, 'uVP'), false, vpS.vp);
     gl.uniformMatrix4fv(u(P.band, 'uModel'), false, subM);
     gl.uniform1f(u(P.band, 'uT'), t);
@@ -1060,6 +1191,7 @@ export async function mountMenuScene(canvas, opts = {}) {
     ringFade += clamp(target - ringFade, -5 * dt, 5 * dt);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(P.water.p);
+    coupeU(P.water);
     gl.uniformMatrix4fv(u(P.water, 'uModel'), false, waterM);
     gl.uniformMatrix4fv(u(P.water, 'uVP'), false, vpS.vp);
     gl.uniformMatrix3fv(u(P.water, 'uRotW'), false, rotW);
@@ -1083,11 +1215,13 @@ export async function mountMenuScene(canvas, opts = {}) {
 
     // visage et lampe : au-dessus de la surface, donc cachés quand la caméra est sous l'eau
     // (l'eau n'écrit pas la profondeur : sans ce test ils transparaîtraient à travers elle)
-    if (!underCam) {
+    // (en coupe, ils restent dessinés : l'eau traversée les atténue, comme la coque)
+    if (COUPE || !underCam) {
     // visage (additif, collé à la vitre)
     gl.blendFunc(gl.ONE, gl.ONE);
     gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-1, -1);
     gl.useProgram(P.face.p);
+    coupeU(P.face);
     gl.uniformMatrix4fv(u(P.face, 'uVP'), false, vpS.vp);
     gl.uniformMatrix4fv(u(P.face, 'uModel'), false, subM);
     gl.uniform3fv(u(P.face, 'uCam'), cam.pos);
@@ -1098,7 +1232,8 @@ export async function mountMenuScene(canvas, opts = {}) {
 
     // lampe rouge du périscope (cœur posé + halo face caméra, respiration lente)
     gl.useProgram(P.lamp.p);
-    const lampFade = underCam ? Math.exp(-dep * 0.35) : 1;
+    const lampL = COUPE ? trajetJS(xf(subM, haloC).slice(0, 3), camW, t) : 0;
+    const lampFade = COUPE ? (lampL > 0 ? Math.exp(-(0.2 + lampL * CP.dens)) : 1) : underCam ? Math.exp(-dep * 0.35) : 1;
     const nrm = qRot(ps.q, [1, 0, 0]);
     gl.uniformMatrix4fv(u(P.lamp, 'uVP'), false, vpS.vp);
     gl.uniformMatrix4fv(u(P.lamp, 'uView'), false, vpS.view);
@@ -1127,18 +1262,21 @@ export async function mountMenuScene(canvas, opts = {}) {
     }
 
     // particules en suspension (sous l'eau seulement)
-    if (underCam) {
+    // (en coupe : dans l'eau derrière la coupe, autour de ce que voit la caméra, à la taille qu'elles auraient avec le champ du menu)
+    if (underCam || COUPE) {
       gl.blendFunc(gl.ONE, gl.ONE); // additif (le visage, qui le réglait avant, n'est plus dessiné sous l'eau)
       gl.useProgram(P.mote.p);
+      coupeU(P.mote);
       gl.uniformMatrix4fv(u(P.mote, 'uVP'), false, vpS.vp);
-      gl.uniform3fv(u(P.mote, 'uCam'), cam.pos);
-      gl.uniform3f(u(P.mote, 'uBox'), 10, 7, 10);
+      gl.uniform3fv(u(P.mote, 'uCenter'), COUPE ? toWorld([camW[0], camW[1] - CP.D * shift[1] / kNow, CP.zCut + 5]) : cam.pos);
+      gl.uniform3fv(u(P.mote, 'uBox'), COUPE ? [18, 2 * CP.D / kNow + 2, 10] : [10, 7, 10]);
+      gl.uniform2fv(u(P.mote, 'uFadeD'), COUPE ? [CP.D + 3, CP.D + 10] : [4, 9]);
       gl.uniform3fv(u(P.mote, 'uUp'), waterUp);
       gl.uniform1f(u(P.mote, 'uTime'), t);
-      gl.uniform1f(u(P.mote, 'uPx'), H * 1.2);
+      gl.uniform1f(u(P.mote, 'uPx'), H * 1.2 * (COUPE ? kNow * Math.tan(30 * DEG) : 1));
       gl.uniform1f(u(P.mote, 'uPlane'), waterUp[0] * waterP[0] + waterUp[1] * waterP[1] + waterUp[2] * waterP[2] - 0.1);
       gl.uniform3fv(u(P.mote, 'uCol'), UW.hi.map(v => v * (0.25 + 0.5 * nearSurf)));
-      gl.bindVertexArray(empty); gl.drawArrays(gl.POINTS, 0, 160);
+      gl.bindVertexArray(empty); gl.drawArrays(gl.POINTS, 0, COUPE ? 320 : 160);
     }
 
     // 4. étalonnage (saturation x2) et sortie sRGB

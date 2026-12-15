@@ -61,42 +61,37 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
   display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; justify-items: center; text-align: center;
 }
 .hero-texte { display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0; }
-.hero-logo { margin: 0; line-height: 0; }
-.hero-logo img { width: min(500px, 100%, calc(32svh * 1.625)); height: auto; margin-inline: auto; filter: drop-shadow(0 14px 18px rgba(0, 20, 60, 0.4)); animation: logo-in 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.2) both; }
+/* (15/12) l'icône du jeu à gauche du logo, à la même hauteur que lui (--th), les deux centrés ensemble.
+   --th suit l'écran ; la rangée (icône + écart + logo = 2,625 × --th + écart) tient toujours dans la largeur. */
+.hero-titre {
+  --tg: clamp(18px, 3.2vw, 50px);
+  --th: min(300px, calc((100vw - 36px - var(--tg)) / 2.625), 30svh);
+  display: flex; align-items: center; justify-content: center; gap: var(--tg); max-width: 100%;
+}
+.hero-titre .hero-icone { width: var(--th); height: var(--th); border-radius: 22.5%; box-shadow: 0 14px 26px rgba(0, 20, 60, 0.42); animation: logo-in 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.2) both; }
+.hero-logo { margin: 0; line-height: 0; flex: none; }
+.hero-logo img { width: calc(var(--th) * 1.625); height: auto; margin-inline: auto; filter: drop-shadow(0 14px 18px rgba(0, 20, 60, 0.4)); animation: logo-in 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.2) both; }
 @keyframes logo-in { from { transform: translateY(-30px) scale(0.92); opacity: 0; } to { transform: none; opacity: 1; } }
 .pitch { margin: 0; max-width: 30em; font-size: clamp(1.02rem, 1.5vw, 1.15rem); line-height: 1.5; color: var(--texte); text-wrap: balance; }
 .mentions-achat { margin: 0; font-size: 0.8rem; color: var(--doux); opacity: 0.85; }
 
-/* La fiche de l'appli : ce qui doit attirer l'œil après le logo. Icône en grand, nom, faits, badges officiels, QR. */
-.fiche-app {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "icone infos qr" "dispo dispo qr";
-  align-items: center; gap: 14px 18px; width: min(620px, 100%); margin-top: 18px; text-align: left; padding: 18px 20px 18px 18px;
-  border-radius: 28px; background: rgba(4, 24, 60, 0.55); border: 2px solid rgba(255, 255, 255, 0.75); backdrop-filter: blur(8px);
-  box-shadow: 0 8px 0 rgba(4, 22, 56, 0.55), 0 22px 40px rgba(0, 10, 40, 0.35);
-}
-.fiche-app .fiche-icone {
-  grid-area: icone; width: 108px; height: 108px; border-radius: 23%; border: 3px solid #fff;
-  box-shadow: 0 6px 0 rgba(10, 40, 100, 0.55), 0 0 0 7px rgba(143, 243, 255, 0.14), 0 14px 26px rgba(0, 10, 40, 0.45);
-}
-.fiche-infos { grid-area: infos; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 0; }
-.fiche-nom { margin: 0; font: 800 1.65rem/1 var(--title); color: #fff; letter-spacing: 0.01em; }
-.fiche-faits { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.fiche-faits b { padding: 5px 10px 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); font: 700 0.82rem/1.2 var(--body); color: #eaf6ff; white-space: nowrap; }
-.fiche-infos .lancement { padding: 6px 11px 5px; font-size: 0.66rem; }
-.fiche-app .dispo { grid-area: dispo; align-items: flex-start; margin: 0; --bh: 48px; }
-.fiche-app .badges { justify-content: flex-start; }
+/* Sous l'icône et le logo, sans cadre (15/12) : App Store à gauche (règle d'Apple), Google Play à droite, le QR sous les deux
+   (ordinateur seulement). Les deux badges restent visibles sur tous les appareils, iPhone et Android compris (15/12). */
+/* (15/12) de la respiration : plus d'écart sous l'icône et le logo, entre les deux badges, avant et après le QR
+   (écarts qui suivent la hauteur de l'écran, pour que tout tienne encore sur un portable) */
+.dispo.hero-stores { margin: clamp(12px, 3svh, 30px) 0 0; gap: clamp(20px, 3.2svh, 34px); --bh: clamp(54px, 7.4vw, 64px); }
+.hero-stores .badges { align-items: center; gap: calc(var(--bh) / 3) calc(var(--bh) / 2); }
+.hero-stores + .mentions-achat { margin-top: clamp(2px, 1.2svh, 14px); }
 
 @media (max-width: 960px) {
   .hero-grille { min-height: 0; }
-  .hero-logo img { width: min(360px, 78vw, calc(24svh * 1.625)); }
+  .hero-titre { --th: min(222px, calc((100vw - 36px - var(--tg)) / 2.625), 24svh); }
 }
+/* téléphone : les deux badges côte à côte sur une ligne (App Store 3,175 + Google Play 3,365 × --bh + écart --bh/2 = 7,04 × --bh),
+   jamais sous 40 px de haut (minimum d'Apple pour son badge à l'écran). 100vw - 50px = marges du site + une barre de
+   défilement éventuelle, pour garder un peu de marge. */
 @media (max-width: 560px) {
-  .fiche-app { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icone infos" "dispo dispo"; gap: 14px; padding: 14px; border-radius: 24px; }
-  .fiche-app .fiche-icone { width: 84px; height: 84px; }
-  .fiche-nom { font-size: 1.4rem; }
-  .fiche-faits b { font-size: 0.76rem; padding: 4px 8px 3px; }
-  .fiche-app .dispo { align-items: center; --bh: 46px; }
-  .fiche-app .badges { justify-content: center; }
+  .dispo.hero-stores { --bh: max(40px, min(clamp(50px, 15vw, 64px), calc((100vw - 50px) / 7.1))); }
 }
 
 /* ===================== TELEPHONE ET CASES (emplacements des visuels) =====================
@@ -215,8 +210,25 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--bh) / 4); }
 .badge { display: block; line-height: 0; border-radius: 9px; -webkit-tap-highlight-color: transparent; }
 .badge img { display: block; height: var(--bh); width: auto; }
+/* (15/12) les badges ressemblent à de vrais boutons : relief dessous, au survol ils montent avec un halo clair,
+   à l'appui ils s'enfoncent. Seul le lien qui les porte bouge ; le dessin officiel reste intact. */
+.badge {
+  border-radius: calc(var(--bh) * 0.17); cursor: pointer; transition: transform 0.14s ease, box-shadow 0.14s ease;
+  box-shadow: 0 calc(var(--bh) * 0.09) 0 rgba(0, 8, 26, 0.75), 0 calc(var(--bh) * 0.25) calc(var(--bh) * 0.4) rgba(0, 10, 40, 0.45);
+}
+@media (hover: hover) {
+  .badge:hover {
+    transform: translateY(calc(var(--bh) * -0.06));
+    box-shadow: 0 calc(var(--bh) * 0.15) 0 rgba(0, 8, 26, 0.75), 0 calc(var(--bh) * 0.32) calc(var(--bh) * 0.5) rgba(0, 10, 40, 0.5), 0 0 0 3px rgba(143, 243, 255, 0.55), 0 0 calc(var(--bh) * 0.45) rgba(143, 243, 255, 0.45);
+  }
+}
+.badge:active {
+  transform: translateY(calc(var(--bh) * 0.07));
+  box-shadow: 0 calc(var(--bh) * 0.02) 0 rgba(0, 8, 26, 0.75), 0 calc(var(--bh) * 0.1) calc(var(--bh) * 0.2) rgba(0, 10, 40, 0.4), 0 0 0 3px rgba(143, 243, 255, 0.55);
+}
+@media (prefers-reduced-motion: reduce) { .badge { transition: none; } }
 .badge:focus-visible, .pc:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-.badge[aria-disabled="true"], .pc[aria-disabled="true"] { cursor: default; }
+.pc[aria-disabled="true"] { cursor: default; }
 
 /* « Sortie prochaine » : pastille, tant qu'aucun lien n'est rempli */
 .lancement {
@@ -240,15 +252,14 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 .db-sortie .si-avant { display: none; }
 .db-sortie .badge[aria-disabled="true"], .db-sortie .pc[aria-disabled="true"] { display: none; }
 
-/* Sur téléphone, le hero ne montre que le badge du téléphone du visiteur (les deux restent en bas de page) */
-html[data-os="ios"] #stores-haut .badge.gp, html[data-os="android"] #stores-haut .badge.as { display: none; }
-html[data-os="ios"] #stores-haut .pc, html[data-os="android"] #stores-haut .pc { display: none; }
+/* (15/12) Plus de tri selon le téléphone : App Store et Google Play sont affichés partout, sur iPhone comme sur Android.
+   Sur l'autre plateforme, le lien ouvre simplement la page du store dans le navigateur. Ne pas remettre de règle data-os ici. */
 
 @media (max-width: 560px) {
   .dispo { --bh: 46px; }
   .dispo.grand { --bh: 48px; }
 }
-@media (max-width: 340px) { .dispo, .dispo.grand, .fiche-app .dispo { --bh: 42px; } }
+@media (max-width: 340px) { .dispo, .dispo.grand { --bh: 42px; } }
 
 /* ===================== ICÔNE DU JEU (retouche de Paul, 07/12) ===================== */
 .icone-jeu { display: block; width: 38px; height: 38px; flex: none; border-radius: 22%; object-fit: cover; box-shadow: 0 3px 8px rgba(0, 20, 60, 0.35); }
@@ -261,15 +272,16 @@ html[data-os="ios"] #stores-haut .pc, html[data-os="android"] #stores-haut .pc {
 .appel .qr-bloc { color: #eaf6ff; }
 @media (min-width: 900px) {
   html[data-os="autre"] .qr-bloc { display: flex; }
-  html[data-os="autre"] .dispo-ligne .qr-bloc, html[data-os="autre"] .fiche-app .qr-bloc { padding-left: 22px; border-left: 1.5px solid rgba(255, 255, 255, 0.25); }
-  html[data-os="autre"] .fiche-app .qr-bloc { width: 138px; align-self: stretch; justify-content: center; }
+  html[data-os="autre"] .dispo-ligne .qr-bloc { padding-left: 22px; border-left: 1.5px solid rgba(255, 255, 255, 0.25); }
+  /* hero : le QR sous les deux badges, sans trait de séparation */
+  html[data-os="autre"] .hero-stores .qr-bloc { width: auto; min-width: 116px; }
+  html[data-os="autre"] .hero-stores .qr-bloc img { width: clamp(88px, 12svh, 112px); height: clamp(88px, 12svh, 112px); }
 }
 
 /* ===================== PRÉ-INSCRIPTION GOOGLE PLAY (si preinscriptionUrl est rempli avant la sortie) ===================== */
 .badge.prereg { display: none; }
 .db-preinscription .badge.prereg { display: block; }
 .db-preinscription .badge.gp { display: none; }
-html[data-os="ios"] #stores-haut .badge.prereg { display: none; }
 
 /* ===================== FAQ ===================== */
 .faq { display: grid; gap: 10px; max-width: 760px; margin: 0 auto; }
@@ -326,7 +338,7 @@ html[data-os="ios"] #stores-haut .badge.prereg { display: none; }
 @media (min-width: 761px) { .dl-mobile { display: none !important; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-logo img, .dl-mobile, .lancement i { animation: none; }
+  .hero-logo img, .hero-icone, .dl-mobile, .lancement i { animation: none; }
 }
 
 /* Lisibilité : petite ombre sous les textes fins, quand une vague claire du fond passe derrière */
@@ -341,6 +353,16 @@ html[data-os="ios"] #stores-haut .badge.prereg { display: none; }
 .wiki-btn svg { width: 16px; height: 16px; flex: none; }
 .wiki-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #0f6a8c; }
 .wiki-btn:focus-visible, .mini-dl:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+/* (15/12) survol des boutons de l'en-tête : ils montent un peu et s'éclairent ; à l'appui ils s'enfoncent */
+.mini-dl, .wiki-btn, .barre .lang { transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease; }
+@media (hover: hover) {
+  .mini-dl:hover, .wiki-btn:hover, .barre .lang:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  .mini-dl:hover { box-shadow: 0 6px 0 #c4511a; }
+  .wiki-btn:hover { box-shadow: 0 6px 0 #0f6a8c; }
+}
+.mini-dl:active, .wiki-btn:active, .barre .lang:active { transform: translateY(2px); filter: none; }
+.mini-dl:active { box-shadow: 0 2px 0 #c4511a; }
+.wiki-btn:active { box-shadow: 0 2px 0 #0f6a8c; }
 @media (max-width: 380px) { .wiki-btn svg { display: none; } .wiki-btn, .mini-dl { padding-inline: 11px; } }
 
 /* ===================== PAGE WIKI BLITZ (wiki.html) ===================== */
@@ -358,13 +380,14 @@ html[data-os="ios"] #stores-haut .badge.prereg { display: none; }
    Un canvas fixe rend la scène du menu Unity (assets/js/menu-scene.js) : ciel, mer, sous-marin jaune qui flotte.
    Le contenu défile par-dessus ; en descendant, la caméra passe sous l'eau. --horizon = ligne d'horizon du dégradé de repli.
    Par défaut (téléphone) : le ciel et le sous-marin en haut, le logo et les badges dessous, sur l'eau. */
-.menu-3d { --horizon: 40%; }
+.menu-3d { --horizon: 30%; }
 .menu-3d .scene-menu { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.7s ease; }
 .menu-3d .scene-menu.pret { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .menu-3d .scene-menu { transition: none; } }
 .menu-3d .ciel-repli {
   position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--lumiere, 1);
-  background: linear-gradient(180deg, #45adf3 0%, #92d8ff calc(var(--horizon) - 0.4%), #2a8fe2 var(--horizon), #00a8ff calc(var(--horizon) + 9%), #00b2ff 100%);
+  /* vue en coupe : ciel, liseré d'écume sur la ligne d'eau, puis l'eau qui fonce vers le bas */
+  background: linear-gradient(180deg, #45adf3 0%, #b4e6ff calc(var(--horizon) - 0.4%), #ffffff var(--horizon), #23c2f2 calc(var(--horizon) + 0.5%), #1a8be0 60%, #0b4fae 100%);
 }
 html.sur-sousmarin, html.sur-sousmarin body { cursor: pointer; }
 .menu-3d .menu a { text-shadow: 0 1px 3px rgba(2, 30, 80, 0.55); }
@@ -376,20 +399,109 @@ html.sur-sousmarin, html.sur-sousmarin body { cursor: pointer; }
 .menu-3d .barre.pleine::before { opacity: 0; }
 /* sous l'eau, près de la surface, l'eau est claire : légendes en blanc */
 .menu-3d .capture figcaption > span, .menu-3d .mentions-achat { color: #e8f5ff; }
-.menu-3d .ouverture { padding-top: max(45svh, calc(var(--barre-h) + env(safe-area-inset-top, 0px) + 230px)); }
+/* téléphone et tablette : le sous-marin en haut, puis le logo et la fiche, grands (le logo suit la largeur et la hauteur de l'écran) */
+.menu-3d .ouverture { padding-top: max(39svh, calc(var(--barre-h) + env(safe-area-inset-top, 0px) + 200px)); }
 .menu-3d .hero-grille { min-height: 0; }
-.menu-3d .hero-logo img { width: min(330px, 74vw, calc(17svh * 1.625)); }
-.menu-3d .fiche-app { margin-top: 6px; }
+.menu-3d .hero-titre { --th: min(280px, calc((100vw - 36px - var(--tg)) / 2.625), 24svh); }
 
-/* Ordinateur (écran plus large que haut) : logo et fiche à gauche, le sous-marin flotte à droite (cadrage dans index.html) */
+/* Ordinateur (écran plus large que haut), vue en coupe depuis le 15/12 : le sous-marin flotte en haut au milieu, sur la ligne d'eau ;
+   le logo et une grande fiche de l'appli sont centrés dessous, dans l'eau (cadrage dans index.html) */
 @media (min-width: 761px) and (min-aspect-ratio: 5/4) {
-  .menu-3d { --horizon: 63%; }
-  .menu-3d .ouverture { min-height: 100svh; display: flex; align-items: center; padding-top: calc(var(--barre-h) + env(safe-area-inset-top, 0px) + 12px); }
-  .menu-3d .ouverture > .wrap { flex: 1; }
-  .menu-3d .hero-grille { grid-template-columns: minmax(0, min(600px, 56%)) 1fr; justify-items: start; text-align: left; }
-  .menu-3d .hero-texte { align-items: flex-start; width: 100%; }
-  .menu-3d .hero-logo img { margin-inline: 0; width: min(460px, 100%, calc(30svh * 1.625)); }
-  .menu-3d .fiche-app { width: 100%; margin-top: 8px; }
+  .menu-3d { --horizon: 22%; }
+  .menu-3d .ouverture { min-height: 100svh; padding-top: max(calc(var(--barre-h) + env(safe-area-inset-top, 0px) + 150px), 32svh); }
+  /* l'icône et le logo en grand ; dessous, les badges en gros boutons avec le QR au milieu */
+  .menu-3d .hero-titre { --th: min(300px, 27svh); }
+  .menu-3d .dispo.hero-stores { --bh: clamp(58px, 8svh, 72px); }
+}
+
+/* ===================== CLASSEMENT MONDIAL (15/12) =====================
+   Comme l'onglet Social du jeu : podium 2-1-3 (bleu, jaune, orange, couronnes du jeu), puis les places 4 à 10
+   en bulles bleues avec le record sur une languette. --u = hauteur d'une ligne, suit la hauteur de l'écran.
+   .ferme = « Le classement s'ouvre à la sortie du jeu » (podium sans noms) ; .ouvert = rempli par classement.js. */
+.classement { --u: clamp(30px, 4.3svh, 44px); width: min(100%, 460px); margin: clamp(26px, 5svh, 44px) auto 0; color: #fff; text-align: center; }
+.classement-titre {
+  margin: 0 0 calc(var(--u) * 0.25); font: 800 calc(var(--u) * 0.6)/1.1 var(--title); letter-spacing: 0.05em; text-transform: uppercase;
+  text-shadow: 0 3px 0 rgba(10, 50, 130, 0.55), 0 0 14px rgba(2, 16, 44, 0.35);
+}
+.podium { display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: end; gap: calc(var(--u) * 0.1); padding: 0 calc(var(--u) * 0.25); }
+.podium-place { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.couronne { position: relative; z-index: 1; width: calc(var(--u) * 1.2); height: auto; margin-bottom: calc(var(--u) * 0.05); filter: drop-shadow(0 4px 6px rgba(0, 20, 60, 0.35)); }
+/* (15/12) médaillon du joueur, comme dans le Social du jeu (assets/js/medaillon.js) : la couronne posée dessus */
+.medaillon { display: block; width: auto; opacity: 0; transition: opacity 0.3s; }
+.medaillon.pret { opacity: 1; }
+.podium-place .medaillon { height: calc(var(--u) * 1.6); margin: calc(var(--u) * -0.5) 0 calc(var(--u) * 0.04); }
+.p1 .medaillon { height: calc(var(--u) * 1.9); margin-top: calc(var(--u) * -0.62); }
+@media (prefers-reduced-motion: reduce) { .medaillon { transition: none; } }
+.p1 .couronne { width: calc(var(--u) * 1.55); }
+.podium-nom, .podium-record { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.podium-nom { font: 800 calc(var(--u) * 0.42)/1.25 var(--title); text-shadow: 0 2px 0 rgba(10, 50, 130, 0.6), 0 0 10px rgba(2, 16, 44, 0.4); }
+.podium-record {
+  margin-top: calc(var(--u) * 0.08); padding: calc(var(--u) * 0.07) calc(var(--u) * 0.28); border-radius: 999px;
+  background: linear-gradient(180deg, #3f90ff, #1f63e0); box-shadow: 0 2px 0 rgba(10, 40, 120, 0.45);
+  font: 800 calc(var(--u) * 0.34)/1.2 var(--title);
+}
+.podium-bloc {
+  position: relative; width: 100%; margin-top: calc(var(--u) * 0.32); display: grid; place-items: center;
+  font: 900 calc(var(--u) * 1.25)/1 var(--title); color: #fff; text-shadow: 0 calc(var(--u) * 0.08) 0 rgba(70, 40, 150, 0.35);
+  border-radius: 3px 3px 0 0; box-shadow: inset 0 -6px 12px rgba(0, 0, 0, 0.08);
+}
+/* la face du dessus, plus claire, pour l'effet de bloc en 3D du jeu */
+.podium-bloc::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: calc(var(--u) * 0.26);
+  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+}
+.p1 .podium-bloc { height: calc(var(--u) * 2.6); background: linear-gradient(180deg, #fff04a, #ffd21a 55%, #ffbf00); }
+.p1 .podium-bloc::before { background: #fff7a8; }
+.p2 .podium-bloc { height: calc(var(--u) * 2); background: linear-gradient(180deg, #6fd2ff, #45b4fa 60%, #3aa0ef); }
+.p2 .podium-bloc::before { background: #b2e8ff; }
+.p3 .podium-bloc { height: calc(var(--u) * 1.6); background: linear-gradient(180deg, #ffa53a, #ff8a10 55%, #ef6c06); }
+.p3 .podium-bloc::before { background: #ffc98e; }
+
+/* places 4 à 10 : un cadre bleu clair comme dans le jeu, une bulle par joueur */
+.classement-liste, .classement-annonce {
+  margin: 0; padding: calc(var(--u) * 0.22); border-radius: calc(var(--u) * 0.55);
+  background: linear-gradient(180deg, rgba(150, 214, 255, 0.96), rgba(110, 190, 250, 0.96)); border: 3px solid #c4ebff;
+  box-shadow: 0 8px 0 rgba(20, 80, 170, 0.45), 0 18px 34px rgba(0, 20, 60, 0.3);
+}
+.classement-liste { list-style: none; display: grid; gap: calc(var(--u) * 0.16); }
+.classement-liste:empty { display: none; }
+.classement-liste li {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: calc(var(--u) * 0.2);
+  height: var(--u); padding-left: calc(var(--u) * 0.14); border-radius: calc(var(--u) * 0.4); overflow: hidden;
+  background: linear-gradient(180deg, #8ed0ff, #69b8f7); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 3px 0 rgba(30, 100, 200, 0.35);
+}
+.cl-rang {
+  width: calc(var(--u) * 0.74); height: calc(var(--u) * 0.74); display: grid; place-items: center; border-radius: 50%;
+  background: #fff; color: #2a6fd6; font: 800 calc(var(--u) * 0.38)/1 var(--title); box-shadow: 0 2px 0 rgba(20, 70, 160, 0.4);
+}
+.cl-med { width: calc(var(--u) * 1.12); display: grid; place-items: center; }
+.cl-med .medaillon { height: calc(var(--u) * 0.86); }
+.cl-nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font: 800 calc(var(--u) * 0.42)/1 var(--title); text-shadow: 0 2px 0 rgba(20, 70, 160, 0.45); }
+.cl-record {
+  align-self: stretch; display: grid; place-items: center; padding: 0 calc(var(--u) * 0.32) 0 calc(var(--u) * 0.55);
+  background: linear-gradient(180deg, #3f90ff, #1f63e0); clip-path: polygon(calc(var(--u) * 0.32) 0, 100% 0, 100% 100%, 0 100%);
+  font: 800 calc(var(--u) * 0.4)/1 var(--title); white-space: nowrap;
+}
+/* avant la sortie : le podium attend ses champions, le cadre annonce l'ouverture */
+.classement-annonce { display: grid; gap: 6px; padding: calc(var(--u) * 0.45) calc(var(--u) * 0.4); font: 800 calc(var(--u) * 0.46)/1.2 var(--title); text-shadow: 0 2px 0 rgba(20, 70, 160, 0.45); }
+.classement-annonce small { font: 600 calc(var(--u) * 0.34)/1.35 var(--body); text-shadow: 0 1px 0 rgba(20, 70, 160, 0.4); }
+.classement.ouvert .classement-annonce { display: none; }
+.classement.ferme .classement-liste, .classement.ferme .classement-pied { display: none; }
+.classement.ferme .podium-nom, .classement.ferme .podium-record { display: none; }
+.classement-pied { margin: calc(var(--u) * 0.35) 0 0; font: 600 0.78rem/1.3 var(--body); color: #e8f5ff; opacity: 0.85; text-shadow: 0 1px 2px rgba(2, 16, 44, 0.6); }
+
+/* ordinateur assez large : le classement à droite ; l'icône, le logo, les badges (et le sous-marin) à gauche.
+   (15/12) Le haut du panneau (titre « Classement mondial ») est aligné sur le haut de l'icône et du logo, pas collé
+   sous la barre : le podium court le long de l'icône et du logo, la liste le long des badges et du QR.
+   --u suit la hauteur de l'écran pour qu'un top 10 complet fasse à peu près la hauteur du bloc de gauche. */
+@media (min-width: 1100px) and (min-aspect-ratio: 5/4) {
+  .menu-3d .hero-grille {
+    --cl: clamp(360px, 28vw, 520px); --cg: clamp(40px, 5vw, 96px);
+    max-width: 1440px; grid-template-columns: minmax(0, 1fr) var(--cl); column-gap: var(--cg); align-items: start;
+  }
+  /* l'icône et le logo tiennent dans la colonne de gauche (largeur du site - classement - écart - marges) */
+  .menu-3d .hero-titre { --th: min(300px, 27svh, calc((min(100vw, 1440px) - 80px - var(--cl) - var(--cg) - var(--tg)) / 2.625)); }
+  .menu-3d .classement { --u: clamp(28px, 3.6svh, 42px); width: 100%; margin: 0; }
 }
 
 /* ===================== PAGES DE TEXTE (body.page-doc : confidentialité, contact, mentions légales, conditions, crédits, presse, 404) =====================

@@ -14,6 +14,11 @@ window.DB_CONFIG = {
   // Il faut aussi deposer les 2 badges officiels « Preinscription » dans assets/img/badges/ (voir index.html).
   preinscriptionUrl: "",
 
+  // Classement mondial de l'accueil : false = « Le classement s'ouvre a la sortie du jeu ». Mettre true a la sortie.
+  // Les scores viennent de classement.json, recopie toutes les heures depuis le jeu (.github/scripts/classement.py).
+  // Pour le voir avant : ajouter ?classement=ouvert a l'adresse de la page.
+  classementOuvert: false,
+
   // Visuels de l'accueil : tant que c'est false / vide, le site affiche des cases vides a la place.
   // Captures : deposer assets/img/captures/capture-1.jpg ... capture-6.jpg (portrait 1080x1920, les memes que sur le store), puis mettre true.
   capturesPretes: false,

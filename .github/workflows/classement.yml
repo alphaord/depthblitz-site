@@ -1,0 +1,45 @@
+# Depth Blitz - site : recopie le classement mondial du jeu dans classement.json, toutes les heures (15/12/2026).
+# Le script (.github/scripts/classement.py) lit le top 10 Global dans Firestore avec une session anonyme jetable,
+# puis le site n'a plus qu'à lire classement.json : il ne touche jamais à la base du jeu.
+# Le fichier n'est réécrit (et donc commité) que si le classement a changé : pas de commit vide toutes les heures.
+# Pour le lancer à la main : onglet Actions du dépôt, « Classement du jeu », Run workflow.
+name: Classement du jeu
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # à hh:17 toutes les heures (heure UTC ; GitHub peut décaler de quelques minutes)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: classement
+  cancel-in-progress: false
+
+jobs:
+  classement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lire le classement du jeu
+        run: python .github/scripts/classement.py classement.json
+
+      - name: Publier s'il a changé
+        run: |
+          if git diff --quiet -- classement.json; then
+            echo "Classement inchangé : rien à publier."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add classement.json
+          git commit -m "Classement du jeu mis à jour"
+          git pull --rebase
+          git push

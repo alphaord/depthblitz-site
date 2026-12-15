@@ -19,9 +19,10 @@
   <link rel="icon" type="image/png" href="assets/img/favicon-64.png?v=2">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
   <link rel="stylesheet" href="assets/css/style.css?v=5">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=27">
-  <script src="assets/js/config.js?v=10"></script>
+  <link rel="stylesheet" href="assets/css/accueil.css?v=38">
+  <script src="assets/js/config.js?v=11"></script>
   <script src="assets/js/site.js?v=9"></script>
+  <script src="assets/js/classement.js?v=4" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -58,46 +59,41 @@
   </header>
 
   <main>
-    <!-- ===================== HERO : à gauche le logo puis la fiche de l'appli (icône + badges), à droite le sous-marin du menu qui flotte (scène 3D).
-         Sur mobile : le sous-marin en haut, le logo et les badges dessous, sur l'eau. Pas de logo ni d'icône dans la barre du haut : pas de répétition ===================== -->
+    <!-- ===================== HERO : le sous-marin du menu flotte en haut au milieu, sur la ligne d'eau (scène 3D vue en coupe) ;
+         dessous, dans l'eau, l'icône du jeu et le logo côte à côte, puis les badges et le QR, centrés, sans cadre. Même ordre sur mobile.
+         Pas de logo ni d'icône dans la barre du haut : pas de répétition ===================== -->
     <section class="ouverture" id="haut">
       <div class="wrap hero-grille">
         <div class="hero-texte">
-          <h1 class="hero-logo"><img src="assets/img/logo-depth-blitz.png" width="866" height="533" alt="Depth Blitz"></h1>
+          <!-- L'icône du jeu à gauche du logo, à la même hauteur que lui, les deux centrés ensemble (15/12) -->
+          <div class="hero-titre">
+            <img class="icone-jeu hero-icone" src="assets/img/icone-depth-blitz.jpg?v=2" width="512" height="512" alt="Icône de Depth Blitz">
+            <h1 class="hero-logo"><img src="assets/img/logo-depth-blitz.png" width="866" height="533" alt="Depth Blitz"></h1>
+          </div>
 
-          <!-- Fiche de l'appli, comme sur les stores : l'icône en grand, le nom, et les badges officiels juste dessous.
-               Badges Apple/Google non modifiés ; App Store en premier (Apple), même hauteur (Google).
-               Tant qu'aucun lien n'est rempli dans config.js : badges inactifs + « Sortie prochaine ».
-               Dès qu'un lien existe, site.js passe en mode sortie : seuls les badges qui ont un lien restent. -->
-          <div class="fiche-app">
-            <img class="icone-jeu fiche-icone" src="assets/img/icone-depth-blitz.jpg?v=2" width="512" height="512" alt="Icône de Depth Blitz">
-            <div class="fiche-infos">
-              <p class="fiche-nom">Depth Blitz</p>
-              <p class="fiche-faits"><b><span lang="fr">Gratuit</span><span lang="en">Free</span></b><b><span lang="fr">Hors ligne</span><span lang="en">Offline</span></b><b><span lang="fr">16 langues</span><span lang="en">16 languages</span></b></p>
-              <p class="lancement si-avant"><i aria-hidden="true"></i><span lang="fr">Sortie prochaine</span><span lang="en">Coming soon</span></p>
-            </div>
-            <div class="dispo" id="stores-haut">
-              <nav class="badges" aria-label="Télécharger">
-                <a class="badge as" href="#" data-store="appStoreUrl" aria-disabled="true">
-                  <img lang="fr" src="assets/img/badges/app-store-fr.svg" width="127" height="40" alt="Télécharger dans l'App Store">
-                  <img lang="en" src="assets/img/badges/app-store-en.svg" width="120" height="40" alt="Download on the App Store">
-                </a>
-                <a class="badge gp" href="#" data-store="playStoreUrl" aria-disabled="true">
-                  <img lang="fr" src="assets/img/badges/google-play-fr.png" width="646" height="192" alt="Disponible sur Google Play">
-                  <img lang="en" src="assets/img/badges/google-play-en.png" width="564" height="168" alt="Get it on Google Play">
-                </a>
-                <!-- Pré-inscription Google Play : visible seulement si preinscriptionUrl est rempli et qu'aucun store n'est encore ouvert.
-                     Les 2 images officielles sont à déposer dans assets/img/badges/ (Partner Marketing Hub de Google). -->
-                <a class="badge prereg" href="#" data-store="preinscriptionUrl" aria-disabled="true">
-                  <img lang="fr" data-src="assets/img/badges/google-play-preinscription-fr.png" width="646" height="192" alt="Préinscription sur Google Play">
-                  <img lang="en" data-src="assets/img/badges/google-play-preregister-en.png" width="646" height="192" alt="Pre-register on Google Play">
-                </a>
-              </nav>
-              <a class="pc" href="#" data-store="playPcUrl" aria-disabled="true">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v9h16V6H4Z"/></svg>
-                <span lang="fr">Aussi sur PC avec Google Play Jeux</span><span lang="en">Also on PC with Google Play Games</span>
+          <!-- En dessous, sans cadre : App Store à gauche (règle d'Apple : l'App Store en premier), Google Play à droite,
+               et le QR code sous les deux (ordinateur seulement).
+               Badges Apple/Google non modifiés, même hauteur (Google).
+               Tant qu'aucun lien n'est rempli dans config.js : badges inactifs.
+               Dès qu'un lien existe, site.js passe en mode sortie : seuls les badges qui ont un lien restent.
+               Pas de nom, de « Sortie prochaine » ni de ligne « Aussi sur PC » (PC et Mac désactivés dans les consoles le 14/12). -->
+          <div class="dispo hero-stores" id="stores-haut">
+            <nav class="badges" aria-label="Télécharger">
+              <a class="badge as" href="#" data-store="appStoreUrl" aria-disabled="true">
+                <img lang="fr" src="assets/img/badges/app-store-fr.svg" width="127" height="40" alt="Télécharger dans l'App Store">
+                <img lang="en" src="assets/img/badges/app-store-en.svg" width="120" height="40" alt="Download on the App Store">
               </a>
-            </div>
+              <a class="badge gp" href="#" data-store="playStoreUrl" aria-disabled="true">
+                <img lang="fr" src="assets/img/badges/google-play-fr.png" width="646" height="192" alt="Disponible sur Google Play">
+                <img lang="en" src="assets/img/badges/google-play-en.png" width="564" height="168" alt="Get it on Google Play">
+              </a>
+              <!-- Pré-inscription Google Play : visible seulement si preinscriptionUrl est rempli et qu'aucun store n'est encore ouvert.
+                   Les 2 images officielles sont à déposer dans assets/img/badges/ (Partner Marketing Hub de Google). -->
+              <a class="badge prereg" href="#" data-store="preinscriptionUrl" aria-disabled="true">
+                <img lang="fr" data-src="assets/img/badges/google-play-preinscription-fr.png" width="646" height="192" alt="Préinscription sur Google Play">
+                <img lang="en" data-src="assets/img/badges/google-play-preregister-en.png" width="646" height="192" alt="Pre-register on Google Play">
+              </a>
+            </nav>
             <!-- QR code (ordinateur seulement) : mène à depthblitz.fr/jouer, qui envoie chaque téléphone vers son store -->
             <div class="qr-bloc">
               <img src="assets/img/qr-jouer.svg" width="33" height="33" alt="QR code vers depthblitz.fr/jouer">
@@ -106,6 +102,39 @@
           </div>
           <p class="mentions-achat"><span lang="fr">Gratuit, avec achats intégrés facultatifs.</span><span lang="en">Free to play, with optional in-app purchases.</span></p>
         </div>
+
+        <!-- Classement mondial du jeu (15/12) : à droite sur ordinateur, sous les badges sur téléphone et tablette.
+             Podium 1-2-3 comme dans le jeu (mêmes couleurs, même couronne), puis les places 4 à 10.
+             Les données viennent de classement.json, recopié toutes les heures depuis le jeu par
+             .github/scripts/classement.py (GitHub Actions) : le site ne lit jamais la base du jeu.
+             Tant que classementOuvert est false dans config.js : « Le classement s'ouvre à la sortie du jeu »
+             (pour le voir quand même : ajouter ?classement=ouvert à l'adresse). Rempli par assets/js/classement.js. -->
+        <aside class="classement ferme" id="classement" aria-labelledby="classement-titre">
+          <h2 class="classement-titre" id="classement-titre"><span lang="fr">Classement mondial</span><span lang="en">World leaderboard</span></h2>
+          <div class="podium">
+            <div class="podium-place p2" data-rang="2">
+              <img class="couronne" src="assets/img/classement/couronne.png" width="256" height="256" alt="">
+              <span class="podium-nom"></span><span class="podium-record"></span>
+              <span class="podium-bloc" aria-hidden="true">2</span>
+            </div>
+            <div class="podium-place p1" data-rang="1">
+              <img class="couronne" src="assets/img/classement/couronne.png" width="256" height="256" alt="">
+              <span class="podium-nom"></span><span class="podium-record"></span>
+              <span class="podium-bloc" aria-hidden="true">1</span>
+            </div>
+            <div class="podium-place p3" data-rang="3">
+              <img class="couronne" src="assets/img/classement/couronne.png" width="256" height="256" alt="">
+              <span class="podium-nom"></span><span class="podium-record"></span>
+              <span class="podium-bloc" aria-hidden="true">3</span>
+            </div>
+          </div>
+          <ol class="classement-liste" start="4"></ol>
+          <p class="classement-annonce">
+            <span lang="fr">Le classement s'ouvre à la sortie du jeu</span><span lang="en">The leaderboard opens when the game comes out</span>
+            <small><span lang="fr">Les 10 meilleurs plongeurs du monde s'afficheront ici.</span><span lang="en">The world's 10 best divers will show up here.</span></small>
+          </p>
+          <p class="classement-pied"><span lang="fr">Mis à jour toutes les heures</span><span lang="en">Updated every hour</span></p>
+        </aside>
       </div>
     </section>
 
@@ -194,26 +223,25 @@
   </a>
 
   <script type="module">
-    // Fond : la scène 3D du menu du jeu (assets/js/menu-scene.js). Le sous-marin se place à droite de la fiche (ordinateur)
-    // ou en haut de l'écran (mobile) ; un clic dessus = yeux froncés, ses yeux suivent la souris.
-    // Cadrage : la zone libre que le sous-marin remplit (fractions de l'écran, en haut de page) ; la scène en tire
+    // Fond : la scène 3D du menu du jeu (assets/js/menu-scene.js), en vue en coupe (15/12) : la caméra du menu du jeu (le
+    // sous-marin en 3D, la mer un peu vue de dessus) ; il flotte en haut au milieu, sur l'eau, et on voit l'eau dessous en coupe.
+    // Un clic dessus = yeux froncés, ses yeux suivent la souris.
+    // Cadrage : la zone que le sous-marin entier remplit (fractions de l'écran, en haut de page) ; la scène en tire
     // le zoom, si bien qu'il garde la même place quel que soit le format.
-    // Ordinateur : à droite de la fiche, sous la barre. Mobile et tablette : entre la barre et le logo.
+    // Ordinateur : en haut au milieu de la page (15/12, Paulo : au milieu, même avec le classement à droite).
+    // Mobile et tablette : entre la barre et le logo.
     const ordi = matchMedia('(min-width: 761px) and (min-aspect-ratio: 5/4)');
-    const fiche = document.querySelector('.fiche-app');
     const tete = document.querySelector('.barre');
-    const logo = document.querySelector('.hero-logo img');
+    const logo = document.querySelector('.hero-titre');  // la rangée icône + logo, pas l'image (son animation d'entrée la décale)
     const cadrage = (vw, vh) => {
       const haut = tete.getBoundingClientRect().bottom;
-      if (!ordi.matches) {
-        const bas = logo.getBoundingClientRect().top + scrollY - 8;
-        return { box: [0.05, (haut + 6) / vh, 0.95, Math.max(haut + 120, bas) / vh], fill: [0.82, 0.94] };
-      }
-      const gauche = fiche.getBoundingClientRect().right + vw * 0.03;
-      return { box: [gauche / vw, (haut + vh * 0.03) / vh, 0.97, 0.86], fill: [0.86, 0.94] };
+      const r = logo.getBoundingClientRect();
+      const bas = r.top + scrollY;
+      if (!ordi.matches) return { box: [0.05, (haut + 6) / vh, 0.95, Math.max(haut + 120, bas - 8) / vh], fill: [0.82, 0.94] };
+      return { box: [0.3, 0.025, 0.7, Math.max(vh * 0.2, bas - 14) / vh], fill: [0.9, 0.97] };
     };
-    import('./assets/js/menu-scene.js?v=3')
-      .then(m => m.mountMenuScene(document.getElementById('scene-menu'), { framing: cadrage }))
+    import('./assets/js/menu-scene.js?v=5')
+      .then(m => m.mountMenuScene(document.getElementById('scene-menu'), { framing: cadrage, coupe: true }))
       .catch(() => null);
 
     // Repli (pas de WebGL 2) : le dégradé ciel/mer s'éteint et le fond s'assombrit en descendant.
