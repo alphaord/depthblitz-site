@@ -1,14 +1,14 @@
 {
- "majLe": "2026-12-15T23:09:18Z",
+ "majLe": "2026-12-16T19:56:08Z",
  "actif": true,
  "monde": [
   {
    "rang": 1,
    "pseudo": "ALPHAAAAA",
    "record": 7000,
-   "sm": "classic",
-   "couleur": "#f7d705",
-   "yeux": "yeux_classiques"
+   "sm": "future",
+   "couleur": "#eb241f",
+   "yeux": "yeux_des"
   },
   {
    "rang": 2,
@@ -40,6 +40,14 @@
    "record": 1622,
    "sm": "ecto",
    "couleur": "#d68b86",
+   "yeux": "yeux_classiques"
+  },
+  {
+   "rang": 6,
+   "pseudo": "Submarine_9717",
+   "record": 1305,
+   "sm": "classic",
+   "couleur": "#f7d705",
    "yeux": "yeux_classiques"
   }
  ]
