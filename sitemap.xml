@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://depthblitz.fr/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://depthblitz.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://depthblitz.fr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://depthblitz.fr/en/"/>
+  </url>
+  <url>
+    <loc>https://depthblitz.fr/en/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://depthblitz.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://depthblitz.fr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://depthblitz.fr/en/"/>
+  </url>
+  <url>
+    <loc>https://depthblitz.fr/wiki.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://depthblitz.fr/wiki.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://depthblitz.fr/en/wiki.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://depthblitz.fr/en/wiki.html"/>
+  </url>
+  <url>
+    <loc>https://depthblitz.fr/en/wiki.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://depthblitz.fr/wiki.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://depthblitz.fr/en/wiki.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://depthblitz.fr/en/wiki.html"/>
+  </url>
+  <url>
+    <loc>https://depthblitz.fr/presse.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://depthblitz.fr/presse.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://depthblitz.fr/en/presse.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://depthblitz.fr/en/presse.html"/>
+  </url>
+  <url>
+    <loc>https://depthblitz.fr/en/presse.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://depthblitz.fr/presse.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://depthblitz.fr/en/presse.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://depthblitz.fr/en/presse.html"/>
+  </url>
+  <url>
+    <loc>https://depthblitz.fr/contact.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://depthblitz.fr/credits.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://depthblitz.fr/cgu.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://depthblitz.fr/confidentialite.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://depthblitz.fr/suppression-compte.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://depthblitz.fr/mentions-legales.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://depthblitz.fr/jouer/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+</urlset>

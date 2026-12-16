@@ -1,27 +1,56 @@
 <!doctype html>
-<html lang="fr" data-lang="fr">
+<html lang="fr" data-lang="fr" data-page="fr" data-autre="/en/wiki.html">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Wiki Blitz – Depth Blitz</title>
-  <meta name="db-title-fr" content="Wiki Blitz – Depth Blitz">
-  <meta name="db-title-en" content="Wiki Blitz – Depth Blitz">
-  <meta name="description" content="Wiki Blitz : les mondes, les sous-marins et les questions fréquentes de Depth Blitz, le jeu de tir roguelike sous-marin.">
+  <title>Wiki Blitz – Sous-marins, mondes et FAQ de Depth Blitz</title>
+  <meta name="db-title-fr" content="Wiki Blitz – Sous-marins, mondes et FAQ de Depth Blitz">
+  <meta name="db-title-en" content="Wiki Blitz – Depth Blitz Submarines, Worlds and FAQ">
+  <meta name="description" content="Les 7 sous-marins et leurs pouvoirs, les 3 mondes (Aphotia, Bathysis, Catabyssia) et les réponses à tes questions sur le jeu Depth Blitz.">
   <meta name="theme-color" content="#1264b4">
-  <link rel="canonical" href="https://depthblitz.fr/wiki">
+  <link rel="canonical" href="https://depthblitz.fr/wiki.html">
+  <link rel="alternate" hreflang="fr" href="https://depthblitz.fr/wiki.html">
+  <link rel="alternate" hreflang="en" href="https://depthblitz.fr/en/wiki.html">
+  <link rel="alternate" hreflang="x-default" href="https://depthblitz.fr/en/wiki.html">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://depthblitz.fr/wiki">
+  <meta property="og:url" content="https://depthblitz.fr/wiki.html">
   <meta property="og:site_name" content="Depth Blitz">
-  <meta property="og:title" content="Wiki Blitz – Depth Blitz">
-  <meta property="og:description" content="Les mondes, les sous-marins et les questions fréquentes de Depth Blitz.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Wiki Blitz – Sous-marins, mondes et FAQ de Depth Blitz">
+  <meta property="og:description" content="Les 7 sous-marins et leurs pouvoirs, les 3 mondes (Aphotia, Bathysis, Catabyssia) et les réponses à tes questions sur le jeu Depth Blitz.">
   <meta property="og:image" content="https://depthblitz.fr/assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/img/favicon-64.png?v=2">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
   <link rel="stylesheet" href="assets/css/accueil.css?v=38">
   <script src="assets/js/config.js?v=10"></script>
-  <script src="assets/js/site.js?v=9"></script>
+  <script src="assets/js/site.js?v=10"></script>
+  <script type="application/ld+json">
+  {
+   "@context": "https://schema.org",
+   "@graph": [
+    {
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Depth Blitz",
+       "item": "https://depthblitz.fr/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Wiki Blitz",
+       "item": "https://depthblitz.fr/wiki.html"
+      }
+     ]
+    }
+   ]
+  }
+  </script>
 </head>
 <body class="accueil page-wiki">
   <!-- Wiki Blitz : page à part qui réunit ce qui était sur l'accueil (mondes, sous-marins, FAQ).
@@ -34,14 +63,14 @@
     <div class="wrap">
       <a class="marque" href="index.html" aria-label="Depth Blitz – accueil">
         <img class="icone-jeu" src="assets/img/icone-depth-blitz.jpg?v=2" width="512" height="512" alt="">
-        <img class="mot" src="assets/img/logo-depth-blitz.png" width="866" height="533" alt="">
+        <img class="mot" src="assets/img/logo-depth-blitz.webp" width="866" height="533" alt="">
       </a>
       <nav class="menu" aria-label="Sections">
         <a href="#monde"><span lang="fr">Mondes</span><span lang="en">Worlds</span></a>
         <a href="#flotte"><span lang="fr">Sous-marins</span><span lang="en">Submarines</span></a>
         <a href="#faq">FAQ</a>
       </nav>
-      <button class="lang" type="button">EN</button>
+      <a class="lang" href="/en/wiki.html" hreflang="en">EN</a>
       <a class="mini-dl" href="index.html#haut"><span lang="fr">Télécharger</span><span lang="en">Download</span></a>
     </div>
   </header>
@@ -114,7 +143,7 @@
           </details>
           <details>
             <summary><span lang="fr">Sur quels appareils ?</span><span lang="en">Which devices?</span></summary>
-            <p><span lang="fr">Android, iPhone, iPad, et PC avec Google Play Jeux.</span><span lang="en">Android, iPhone, iPad, and PC with Google Play Games.</span></p>
+            <p><span lang="fr">Android, iPhone et iPad.</span><span lang="en">Android, iPhone and iPad.</span></p>
           </details>
           <details>
             <summary><span lang="fr">Quand sort le jeu ?</span><span lang="en">When does it come out?</span></summary>

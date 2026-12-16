@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-page="en" data-autre="/">
+<head>
+  <meta charset="utf-8">
+  <!-- Page fabriquée par .github/scripts/version_anglaise.py : ne pas la modifier à la main -->
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Depth Blitz – Free Offline Submarine Shooter Game</title>
+  <meta name="db-title-fr" content="Depth Blitz – Jeu de sous-marin gratuit, même hors ligne">
+  <meta name="db-title-en" content="Depth Blitz – Free Offline Submarine Shooter Game">
+  <meta name="description" content="Pilot your submarine, blast sea monsters and beat giant bosses. A free roguelike shooter you can play offline. Coming soon to iPhone and Android.">
+  <meta name="theme-color" content="#1264b4">
+  <link rel="canonical" href="https://depthblitz.fr/en/">
+  <link rel="alternate" hreflang="fr" href="https://depthblitz.fr/">
+  <link rel="alternate" hreflang="en" href="https://depthblitz.fr/en/">
+  <link rel="alternate" hreflang="x-default" href="https://depthblitz.fr/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://depthblitz.fr/en/">
+  <meta property="og:site_name" content="Depth Blitz">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="Depth Blitz – Free Offline Submarine Shooter Game">
+  <meta property="og:description" content="Pilot your submarine, blast sea monsters and beat giant bosses. A free roguelike shooter you can play offline. Coming soon to iPhone and Android.">
+  <meta property="og:image" content="https://depthblitz.fr/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/img/favicon-64.png?v=2">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=38">
+  <script src="assets/js/config.js?v=11"></script>
+  <script src="assets/js/site.js?v=10"></script>
+  <script src="assets/js/classement.js?v=4" defer></script>
+  <script type="application/ld+json">
+  {
+   "@context": "https://schema.org",
+   "@graph": [
+    {
+     "@type": "WebSite",
+     "@id": "https://depthblitz.fr/#site",
+     "url": "https://depthblitz.fr/",
+     "name": "Depth Blitz",
+     "alternateName": [
+      "DepthBlitz",
+      "depthblitz.fr"
+     ],
+     "inLanguage": [
+      "fr",
+      "en"
+     ],
+     "publisher": {
+      "@id": "https://depthblitz.fr/#studio"
+     }
+    },
+    {
+     "@type": "Organization",
+     "@id": "https://depthblitz.fr/#studio",
+     "name": "Ordness",
+     "url": "https://depthblitz.fr/",
+     "email": "contact@depthblitz.fr"
+    },
+    {
+     "@type": [
+      "VideoGame",
+      "MobileApplication"
+     ],
+     "@id": "https://depthblitz.fr/#jeu",
+     "name": "Depth Blitz",
+     "url": "https://depthblitz.fr/",
+     "image": [
+      "https://depthblitz.fr/assets/img/og-image.jpg",
+      "https://depthblitz.fr/assets/img/icon-512.png"
+     ],
+     "description": "Roguelike submarine shooter: pilot your submarine, blast sea monsters and beat giant bosses, even offline.",
+     "genre": [
+      "Shoot 'em up",
+      "Roguelike",
+      "Arcade"
+     ],
+     "applicationCategory": "GameApplication",
+     "operatingSystem": "Android, iOS",
+     "gamePlatform": [
+      "Android",
+      "iOS"
+     ],
+     "playMode": "SinglePlayer",
+     "inLanguage": [
+      "fr",
+      "en",
+      "nl",
+      "de",
+      "it",
+      "es",
+      "pt",
+      "pl",
+      "tr",
+      "id",
+      "ru",
+      "uk",
+      "ja",
+      "ko",
+      "zh-Hant",
+      "zh-Hans"
+     ],
+     "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+     },
+     "author": {
+      "@id": "https://depthblitz.fr/#studio"
+     },
+     "publisher": {
+      "@id": "https://depthblitz.fr/#studio"
+     }
+    }
+   ]
+  }
+  </script>
+</head>
+<body class="accueil menu-3d">
+  <div class="ciel-repli" aria-hidden="true"></div>
+  <canvas class="scene-menu" id="scene-menu" aria-hidden="true"></canvas>
+
+  <header class="barre">
+    <div class="wrap">
+      <nav class="menu" aria-label="Sections">
+        <a href="/en/#jeu"><span lang="en">The game</span></a>
+        <a href="/en/#video"><span lang="en">Trailer</span></a>
+      </nav>
+      <a class="wiki-btn" href="/en/wiki.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h11a3 3 0 0 1 3 3v14a1 1 0 0 1-1 1H6a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2Zm0 2v13a1 1 0 0 0 1 1h11v-2H7V5H5Zm4 0v10h8V6a1 1 0 0 0-1-1H9Zm2 2h4v2h-4V7Z"/></svg>Wiki Blitz</a>
+      <a class="lang" href="/" hreflang="fr">FR</a>
+      <a class="mini-dl" href="/en/#haut"><span lang="en">Download</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="ouverture" id="haut">
+      <div class="wrap hero-grille">
+        <div class="hero-texte">
+          <div class="hero-titre">
+            <img class="icone-jeu hero-icone" src="assets/img/icone-depth-blitz.jpg?v=2" width="512" height="512" alt="Depth Blitz icon">
+            <h1 class="hero-logo"><img fetchpriority="high" src="assets/img/logo-depth-blitz.webp" width="866" height="533" alt="Depth Blitz"></h1>
+          </div>
+
+          <div class="dispo hero-stores" id="stores-haut">
+            <nav class="badges" aria-label="Download">
+              <a class="badge as" href="#" data-store="appStoreUrl" aria-disabled="true">
+                <img lang="en" src="assets/img/badges/app-store-en.svg" width="120" height="40" alt="Download on the App Store">
+              </a>
+              <a class="badge gp" href="#" data-store="playStoreUrl" aria-disabled="true">
+                <img lang="en" src="assets/img/badges/google-play-en.png" width="564" height="168" alt="Get it on Google Play">
+              </a>
+              <a class="badge prereg" href="#" data-store="preinscriptionUrl" aria-disabled="true">
+                <img lang="en" data-src="assets/img/badges/google-play-preregister-en.png" width="646" height="192" alt="Pre-register on Google Play">
+              </a>
+            </nav>
+            <div class="qr-bloc">
+              <img src="assets/img/qr-jouer.svg" width="33" height="33" alt="QR code to depthblitz.fr/jouer">
+              <span lang="en">Scan with your phone</span>
+            </div>
+          </div>
+          <p class="mentions-achat"><span lang="en">Free to play, with optional in-app purchases.</span></p>
+        </div>
+
+        <aside class="classement ferme" id="classement" aria-labelledby="classement-titre">
+          <h2 class="classement-titre" id="classement-titre"><span lang="en">World leaderboard</span></h2>
+          <div class="podium">
+            <div class="podium-place p2" data-rang="2">
+              <img class="couronne" src="assets/img/classement/couronne.png" width="256" height="256" alt="">
+              <span class="podium-nom"></span><span class="podium-record"></span>
+              <span class="podium-bloc" aria-hidden="true">2</span>
+            </div>
+            <div class="podium-place p1" data-rang="1">
+              <img class="couronne" src="assets/img/classement/couronne.png" width="256" height="256" alt="">
+              <span class="podium-nom"></span><span class="podium-record"></span>
+              <span class="podium-bloc" aria-hidden="true">1</span>
+            </div>
+            <div class="podium-place p3" data-rang="3">
+              <img class="couronne" src="assets/img/classement/couronne.png" width="256" height="256" alt="">
+              <span class="podium-nom"></span><span class="podium-record"></span>
+              <span class="podium-bloc" aria-hidden="true">3</span>
+            </div>
+          </div>
+          <ol class="classement-liste" start="4"></ol>
+          <p class="classement-annonce">
+            <span lang="en">The leaderboard opens when the game comes out</span>
+            <small><span lang="en">The world's 10 best divers will show up here.</span></small>
+          </p>
+          <p class="classement-pied"><span lang="en">Updated every hour</span></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bloc" id="jeu">
+      <div class="wrap">
+        <header class="tete">
+          <h2><span lang="en">Every dive is different</span></h2>
+        </header>
+        <div class="galerie" tabindex="0" aria-label="Game screenshots">
+          <figure class="capture">
+            <div class="tel"><div class="case" data-groupe="captures" data-visuel="captures/capture-1.jpg"></div></div>
+            <figcaption><b><span lang="en">Dive into the abyss</span></b><span lang="en">Your sub fires on its own.</span></figcaption>
+          </figure>
+          <figure class="capture">
+            <div class="tel"><div class="case" data-groupe="captures" data-visuel="captures/capture-2.jpg"></div></div>
+            <figcaption><b><span lang="en">Fight giant bosses</span></b><span lang="en">A boss at the end of every zone.</span></figcaption>
+          </figure>
+          <figure class="capture">
+            <div class="tel"><div class="case" data-groupe="captures" data-visuel="captures/capture-3.jpg"></div></div>
+            <figcaption><b><span lang="en">Become unstoppable</span></b><span lang="en">A new combo every run.</span></figcaption>
+          </figure>
+          <figure class="capture">
+            <div class="tel"><div class="case" data-groupe="captures" data-visuel="captures/capture-4.jpg"></div></div>
+            <figcaption><b><span lang="en">Customize your submarine</span></b><span lang="en">Colors, hats, eyes, trails…</span></figcaption>
+          </figure>
+          <figure class="capture">
+            <div class="tel"><div class="case" data-groupe="captures" data-visuel="captures/capture-5.jpg"></div></div>
+            <figcaption><b><span lang="en">Explore 3 worlds</span></b><span lang="en">From clear water to pitch black.</span></figcaption>
+          </figure>
+          <figure class="capture">
+            <div class="tel"><div class="case" data-groupe="captures" data-visuel="captures/capture-6.jpg"></div></div>
+            <figcaption><b><span lang="en">Challenge your friends</span></b><span lang="en">Gifts, records and leaderboards.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloc serre" id="video">
+      <div class="wrap">
+        <header class="tete">
+          <h2><span lang="en">See it in action</span></h2>
+        </header>
+        <div class="case video" id="bande-annonce">
+          <button class="lecture" type="button" hidden><span lang="en">Play the trailer</span></button>
+          <span class="bientot si-vide"><span lang="en">Trailer coming soon</span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pied">
+    <div class="wrap">
+      <div class="studio">
+        <div><b>Depth Blitz</b><span><span lang="en">A game by Ordness</span></span></div>
+      </div>
+      <nav aria-label="Links">
+        <a href="/en/wiki.html">Wiki Blitz</a>
+        <a href="cgu.html"><span lang="en">Terms of Use</span></a>
+        <a href="confidentialite.html"><span lang="en">Privacy</span></a>
+        <a href="mentions-legales.html"><span lang="en">Legal notice</span></a>
+        <a href="credits.html"><span lang="en">Credits</span></a>
+        <a href="contact.html"><span lang="en">Contact and support</span></a>
+        <a href="/en/presse.html"><span lang="en">Press</span></a>
+        <a href="https://portfolio.depthblitz.fr">Portfolio</a>
+      </nav>
+      <div class="copy">© <span data-year>2026</span> Ordness</div>
+      <p class="marques">
+        
+        <span lang="en">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</span>
+      </p>
+    </div>
+  </footer>
+
+  <a class="dl-mobile" id="dl-mobile" href="/en/#haut" hidden>
+    <img class="icone-jeu" src="assets/img/icone-depth-blitz.jpg?v=2" width="512" height="512" alt="">
+    <span class="nom">Depth Blitz<small class="si-avant"><span lang="en">Coming to mobile</span></small><small class="si-sortie"><span lang="en">Free on mobile</span></small></span>
+    <span class="go"><span lang="en">Download</span></span>
+  </a>
+
+  <script type="module">
+    // Fond : la scène 3D du menu du jeu (assets/js/menu-scene.js), en vue en coupe (15/12) : la caméra du menu du jeu (le
+    // sous-marin en 3D, la mer un peu vue de dessus) ; il flotte en haut au milieu, sur l'eau, et on voit l'eau dessous en coupe.
+    // Un clic dessus = yeux froncés, ses yeux suivent la souris.
+    // Cadrage : la zone que le sous-marin entier remplit (fractions de l'écran, en haut de page) ; la scène en tire
+    // le zoom, si bien qu'il garde la même place quel que soit le format.
+    // Ordinateur : en haut au milieu de la page (15/12, Paulo : au milieu, même avec le classement à droite).
+    // Mobile et tablette : entre la barre et le logo.
+    const ordi = matchMedia('(min-width: 761px) and (min-aspect-ratio: 5/4)');
+    const tete = document.querySelector('.barre');
+    const logo = document.querySelector('.hero-titre');  // la rangée icône + logo, pas l'image (son animation d'entrée la décale)
+    const cadrage = (vw, vh) => {
+      const haut = tete.getBoundingClientRect().bottom;
+      const r = logo.getBoundingClientRect();
+      const bas = r.top + scrollY;
+      if (!ordi.matches) return { box: [0.05, (haut + 6) / vh, 0.95, Math.max(haut + 120, bas - 8) / vh], fill: [0.82, 0.94] };
+      return { box: [0.3, 0.025, 0.7, Math.max(vh * 0.2, bas - 14) / vh], fill: [0.9, 0.97] };
+    };
+    import('./assets/js/menu-scene.js?v=5')
+      .then(m => m.mountMenuScene(document.getElementById('scene-menu'), { framing: cadrage, coupe: true }))
+      .catch(() => null);
+
+    // Repli (pas de WebGL 2) : le dégradé ciel/mer s'éteint et le fond s'assombrit en descendant.
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    const hex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+    const fondHaut = [0, 140, 230], fondBas = [4, 18, 46];
+    let prochain = 0;
+    function profondeur() {
+      prochain = 0;
+      const p = Math.min(1, Math.max(0, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+      document.body.style.setProperty('--fond', hex(mix(fondHaut, fondBas, p)));
+      document.body.style.setProperty('--lumiere', Math.max(0, 1 - scrollY / innerHeight).toFixed(3));
+    }
+    addEventListener('scroll', () => { if (!prochain) prochain = requestAnimationFrame(profondeur); }, { passive: true });
+    profondeur();
+
+    // En-tête : fond plein dès qu'on a quitté le haut de page
+    const barre = document.querySelector('.barre');
+    const majBarre = () => barre.classList.toggle('pleine', scrollY > 12);
+    addEventListener('scroll', majBarre, { passive: true });
+    majBarre();
+
+    // Mobile : la barre « Télécharger » apparaît quand les badges du hero ne sont plus visibles
+    // (elle se cache aussi quand le pied de page est à l'écran)
+    const dl = document.getElementById('dl-mobile');
+    const zones = ['stores-haut', 'pied'].map(id => document.getElementById(id));
+    const majDl = () => {
+      dl.hidden = zones.some(el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+    };
+    addEventListener('scroll', majDl, { passive: true });
+    addEventListener('resize', majDl);
+    majDl();
+  </script>
+</body>
+</html>

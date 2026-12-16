@@ -3,15 +3,33 @@
   var cfg = window.DB_CONFIG || {};
   var root = document.documentElement;
 
-  // ---------- langue : ?lang=en (le jeu l'ajoute), puis le choix memorise, puis la langue du navigateur ----------
-  function store(get, value) {
-    try { if (get) return localStorage.getItem("db_lang"); localStorage.setItem("db_lang", value); } catch (e) { return null; }
-    return null;
-  }
+  // ---------- langue ----------
+  // Ordre : ?lang=en dans l'adresse (le jeu l'ajoute), puis le choix memorise, puis la langue du navigateur.
+  // Accueil, wiki et presse ont une adresse par langue (/ et /en/, voir .github/scripts/version_anglaise.py) : html[data-page] = langue
+  // de la page, html[data-autre] = la meme page dans l'autre langue. Google recommande une adresse par langue : son robot se
+  // presente en anglais, il lisait donc tout le site en anglais. Un robot n'est jamais envoye ailleurs : il lit la page demandee.
+  function lire(s) { try { return window[s].getItem("db_lang"); } catch (e) { return null; } }
+  function noter(s, v) { try { window[s].setItem("db_lang", v); } catch (e) { } }
+  function ok(l) { return l === "fr" || l === "en"; }
+  var robot = /[^u]bot|crawl|spider|slurp|inspectiontool|lighthouse|facebookexternalhit|preview/i.test(navigator.userAgent || "");
   var params = new URLSearchParams(location.search);
-  var lang = params.get("lang");
-  if (lang !== "fr" && lang !== "en") lang = store(true);
-  if (lang !== "fr" && lang !== "en") lang = (navigator.language || "fr").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+  var demande = params.get("lang"), page = root.getAttribute("data-page"), autre = root.getAttribute("data-autre");
+  if (ok(demande)) noter("sessionStorage", demande);
+  var memo = ok(demande) ? demande : lire("sessionStorage");
+  if (!ok(memo)) memo = lire("localStorage");
+  var navig = robot || (navigator.language || "fr").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+  var lang = page || (ok(memo) ? memo : navig);
+  if (page === "en" && demande !== "fr") noter("sessionStorage", "en");   // les pages legales suivent la meme langue
+  // Page francaise demandee par un visiteur qui lit l'anglais : direction /en/. La page anglaise, elle, ne renvoie vers le
+  // francais que si l'adresse le demande (?lang=fr).
+  var voulue = page === "en" ? (ok(demande) ? demande : "en") : (ok(memo) ? memo : navig);
+  if (page && autre && voulue !== page) {
+    params.delete("lang");
+    var reste = params.toString();
+    root.style.visibility = "hidden";
+    location.replace(autre + (reste ? "?" + reste : "") + location.hash);
+    return;
+  }
 
   function applyLang(l) {
     root.setAttribute("data-lang", l);
@@ -37,11 +55,16 @@
   else if (cfg.preinscriptionUrl) root.classList.add("db-preinscription");
 
   document.addEventListener("DOMContentLoaded", function () {
+    // Une seule langue dans la page la ou le bouton mene a une autre adresse, et pour les robots (sinon Google melange
+    // les deux langues dans ses extraits).
+    if (page || robot) document.querySelectorAll('body [lang="' + (lang === "fr" ? "en" : "fr") + '"]').forEach(function (e) { e.remove(); });
     applyLang(lang);
     var b = document.querySelector(".lang");
     if (b) b.addEventListener("click", function () {
-      lang = lang === "fr" ? "en" : "fr";
-      store(false, lang);
+      var l = lang === "fr" ? "en" : "fr";
+      noter("localStorage", l); noter("sessionStorage", l);
+      if (page) return;   // accueil, wiki, presse : le bouton est un vrai lien vers l'autre adresse
+      lang = l;
       applyLang(lang);
     });
 

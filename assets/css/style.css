@@ -117,6 +117,8 @@ img { max-width: 100%; height: auto; display: block; }
   cursor: pointer;
   letter-spacing: 0.06em;
   white-space: nowrap;
+  text-decoration: none;
+  text-align: center;
 }
 .lang:active { transform: translateY(2px); border-bottom-width: 2px; }
 .logo + .lang { margin-left: auto; }
