@@ -22,8 +22,6 @@ window.DB_CONFIG = {
   // Visuels de l'accueil : tant que c'est false / vide, le site affiche des cases vides a la place.
   // Captures : deposer assets/img/captures/capture-1.jpg ... capture-6.jpg (portrait 1080x1920, les memes que sur le store), puis mettre true.
   capturesPretes: false,
-  // Mondes : deposer assets/img/mondes/monde-1.jpg (Aphotia), monde-2.jpg (Bathysis), monde-3.jpg (Catabyssia), en paysage (1600x1000 par ex.), puis mettre true.
-  mondesPrets: false,
   // Bande-annonce : lien YouTube (https://youtu.be/... ou https://www.youtube.com/watch?v=...). La video ne se charge qu'au clic.
   bandeAnnonce: "",
 

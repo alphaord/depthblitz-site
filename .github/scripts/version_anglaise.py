@@ -1,5 +1,5 @@
 # Fabrique les pages anglaises du site (/en/) et le plan du site (sitemap.xml) à partir des pages françaises.
-# À relancer après CHAQUE modification de index.html, wiki.html ou presse.html :   py .github/scripts/version_anglaise.py
+# À relancer après CHAQUE modification de index.html ou presse.html :   py .github/scripts/version_anglaise.py
 # Les pages de /en/ ne se modifient jamais à la main : elles sont réécrites à chaque fois.
 import datetime, json, os, re
 
@@ -7,7 +7,6 @@ SITE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 URL = 'https://depthblitz.fr/'
 DESC = {
     'index.html': 'Pilot your submarine, blast sea monsters and beat giant bosses. A free roguelike shooter you can play offline. Coming soon to iPhone and Android.',
-    'wiki.html': 'The 7 submarines and their powers, the 3 worlds (Aphotia, Bathysis, Catabyssia) and answers to your questions about Depth Blitz.',
     'presse.html': 'Fact sheet, description, logo and icon to download: everything you need to cover Depth Blitz, the roguelike submarine shooter for mobile.',
 }
 JEU = "Roguelike submarine shooter: pilot your submarine, blast sea monsters and beat giant bosses, even offline."

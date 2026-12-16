@@ -1,7 +1,6 @@
 /* Accueil Depth Blitz v5 (07/12) : structure des sites de jeux mobiles (Brawl Stars, Alto's Odyssey, Monument Valley, Subway Surfers).
    Peu de texte : un titre court par section, une ligne au plus. L'œil va d'abord au logo, puis à la fiche de l'appli (icône + badges).
-   En-tete fixe (menu seul, pas de logo : il est déjà en grand dans le hero) -> hero centré (logo, fiche appli) -> 6 captures -> bande-annonce -> mondes -> sous-marins
-   -> FAQ -> telecharger -> pied de page. Les visuels sont des cases vides tant que config.js ne dit pas qu'ils sont prêts.
+   En-tete fixe (menu seul, pas de logo : il est déjà en grand dans le hero) -> hero centré (logo, fiche appli) -> 6 captures -> bande-annonce -> telecharger -> pied de page. Les visuels sont des cases vides tant que config.js ne dit pas qu'ils sont prêts.
    Fond : PatternWaves sur l'eau. Charge apres style.css. */
 
 body.accueil {
@@ -27,7 +26,7 @@ body.accueil {
 html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 
 /* titres facon jeu : blanc, contour bleu nuit, ombre decalee vers le bas */
-.accueil h2, .monde-nom, .wiki-titre {
+.accueil h2 {
   color: #fff;
   text-shadow: -2px 0 var(--encre-titre), 2px 0 var(--encre-titre), 0 -2px var(--encre-titre), 0 2px var(--encre-titre),
     -1.5px -1.5px var(--encre-titre), 1.5px -1.5px var(--encre-titre), -1.5px 1.5px var(--encre-titre), 1.5px 1.5px var(--encre-titre), 0 5px 0 var(--encre-titre);
@@ -151,44 +150,6 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 .case.video.lancee::after { display: none; }
 .case.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-/* ===================== LES MONDES : une case paysage + le nom ===================== */
-.mondes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
-.monde {
-  display: flex; flex-direction: column; overflow: hidden; border-radius: 26px; border: 3px solid rgba(255, 255, 255, 0.9);
-  background: var(--bg); box-shadow: 0 8px 0 var(--ep), 0 20px 34px rgba(0, 10, 40, 0.35);
-}
-.monde .case.paysage { aspect-ratio: 16 / 10; background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)), rgba(0, 10, 30, 0.28); border-bottom: 3px solid rgba(255, 255, 255, 0.9); }
-.monde-nom { --encre-titre: var(--ep); margin: 0; padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 6px; font: 800 clamp(1.6rem, 2.6vw, 2.1rem)/1 var(--title); letter-spacing: 0.04em; }
-.monde-nom small { font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85); text-shadow: none; }
-.b-a { --bg: linear-gradient(170deg, #48c2ff 0%, #1268c4 50%, #062456 100%); --ep: #08306a; }
-.b-b { --bg: linear-gradient(170deg, #36dcb6 0%, #0e8a72 50%, #03302a 100%); --ep: #04443a; }
-.b-c { --bg: linear-gradient(170deg, #f3b066 0%, #b44a2e 42%, #6a2350 72%, #1c2c48 100%); --ep: #4a2208; }
-@media (max-width: 900px) {
-  .mondes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 20px; scrollbar-width: thin; }
-  .monde { flex: 0 0 min(78%, 360px); scroll-snap-align: start; }
-}
-
-/* ===================== LA FLOTTE : 7 socles ===================== */
-.quai { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
-/* OMEGA (03/12) : plus de rendu du sous-marin ; nom sur la plaque, puis l'icône du pouvoir en grand */
-.socle {
-  display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 18px 6px 18px; border-radius: 22px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--t) 22%, transparent), var(--panneau)); border: 1.5px solid var(--filet);
-  transition: transform 0.2s, border-color 0.2s;
-}
-.socle:hover { transform: translateY(-6px); border-color: var(--t); }
-.plaque {
-  font: 800 clamp(0.72rem, 1.1vw, 0.95rem)/1 var(--title); letter-spacing: 0.08em; padding: 6px 10px 5px; border-radius: 10px; color: #fff;
-  background: linear-gradient(180deg, #ffe58a, #ffcf3a 50%, #e8a800); border: 2px solid #fff; box-shadow: 0 4px 0 #a87200; text-shadow: 0 2px 0 #7a4a00;
-}
-.pv { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font: 700 clamp(0.72rem, 1vw, 0.86rem)/1.2 var(--body); color: var(--doux); }
-.pv img { width: clamp(52px, 5vw, 72px); height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 10, 30, 0.35)); }
-@media (max-width: 1100px) {
-  .quai { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 2px 16px; scrollbar-width: thin; }
-  .socle { flex: 0 0 min(42%, 190px); scroll-snap-align: start; }
-  .plaque { font-size: 0.9rem; } .pv { font-size: 0.82rem; }
-}
-
 /* ===================== TELECHARGER : panneau facon popup du jeu ===================== */
 .appel {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
@@ -283,20 +244,6 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 .db-preinscription .badge.prereg { display: block; }
 .db-preinscription .badge.gp { display: none; }
 
-/* ===================== FAQ ===================== */
-.faq { display: grid; gap: 10px; max-width: 760px; margin: 0 auto; }
-.faq details { border-radius: 18px; background: var(--panneau); border: 1.5px solid var(--filet); backdrop-filter: blur(6px); }
-.faq summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; cursor: pointer; list-style: none;
-  font: 800 1.05rem/1.3 var(--title); color: #fff;
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem; line-height: 1; background: rgba(255, 255, 255, 0.14); transition: transform 0.2s; }
-.faq details[open] summary::after { transform: rotate(45deg); }
-.faq summary:focus-visible { outline: 3px solid #fff; outline-offset: -3px; border-radius: 18px; }
-.faq details p { margin: 0; padding: 0 20px 18px; color: var(--doux); line-height: 1.6; }
-.faq details a { color: #8ff3ff; }
-
 /* ===================== PAGE /jouer (lien unique) ===================== */
 .page-jouer { min-height: 100svh; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .jouer-carte { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; width: min(560px, 100%); }
@@ -344,37 +291,24 @@ html { scroll-padding-top: calc(var(--barre-h, 64px) + 10px); }
 /* Lisibilité : petite ombre sous les textes fins, quand une vague claire du fond passe derrière */
 .pitch, .mentions-achat, .tete p, .capture figcaption > span, .pc, .qr-bloc { text-shadow: 0 1px 2px rgba(2, 16, 44, 0.75), 0 0 10px rgba(2, 16, 44, 0.45); }
 
-/* ===================== BOUTON WIKI BLITZ (en-tête de l'accueil, visible aussi sur téléphone) ===================== */
-.wiki-btn {
-  display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px 8px; border-radius: 999px; text-decoration: none; white-space: nowrap;
-  font: 800 0.85rem/1 var(--title); letter-spacing: 0.04em; color: #fff;
-  background: linear-gradient(180deg, #4fd8ee, #1a9fc4); border: 2px solid #fff; box-shadow: 0 4px 0 #0f6a8c; text-shadow: 0 1px 0 #0b5470;
-}
-.wiki-btn svg { width: 16px; height: 16px; flex: none; }
-.wiki-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #0f6a8c; }
-.wiki-btn:focus-visible, .mini-dl:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+/* ===================== BOUTONS DE L'EN-TETE ===================== */
+.mini-dl:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 /* (15/12) survol des boutons de l'en-tête : ils montent un peu et s'éclairent ; à l'appui ils s'enfoncent */
-.mini-dl, .wiki-btn, .barre .lang { transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease; }
+.mini-dl, .barre .lang { transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease; }
 @media (hover: hover) {
-  .mini-dl:hover, .wiki-btn:hover, .barre .lang:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  .mini-dl:hover, .barre .lang:hover { transform: translateY(-2px); filter: brightness(1.1); }
   .mini-dl:hover { box-shadow: 0 6px 0 #c4511a; }
-  .wiki-btn:hover { box-shadow: 0 6px 0 #0f6a8c; }
 }
-.mini-dl:active, .wiki-btn:active, .barre .lang:active { transform: translateY(2px); filter: none; }
+.mini-dl:active, .barre .lang:active { transform: translateY(2px); filter: none; }
 .mini-dl:active { box-shadow: 0 2px 0 #c4511a; }
-.wiki-btn:active { box-shadow: 0 2px 0 #0f6a8c; }
-@media (max-width: 380px) { .wiki-btn svg { display: none; } .wiki-btn, .mini-dl { padding-inline: 11px; } }
+@media (max-width: 380px) { .mini-dl { padding-inline: 11px; } }
 
-/* ===================== PAGE WIKI BLITZ (wiki.html) ===================== */
-/* Ici la page n'a pas de grand logo : la marque de l'en-tête ramène à l'accueil */
+/* ===================== MARQUE DANS L'EN-TETE (pages de texte : elle ramène à l'accueil) ===================== */
 .marque { display: flex; align-items: center; gap: 10px; margin-right: 10px; text-decoration: none; }
 .marque .mot { height: 34px; width: auto; filter: drop-shadow(0 3px 4px rgba(0, 20, 60, 0.4)); }
 @media (max-width: 420px) { .marque .mot { height: 28px; } .marque .icone-jeu { width: 32px; height: 32px; } }
 @media (max-width: 340px) { .marque .mot { display: none; } }
-@media (max-width: 900px) { .marque, .wiki-btn { margin-right: auto; } }
-.wiki-ouverture { padding-top: calc(var(--barre-h) + env(safe-area-inset-top, 0px) + clamp(28px, 6vw, 64px)); text-align: center; }
-.wiki-titre { margin: 0; font: 800 clamp(2.6rem, 8vw, 4.6rem)/1 var(--title); letter-spacing: 0.03em; }
-.wiki-ouverture + .bloc { padding-top: clamp(28px, 4vw, 48px); }
+@media (max-width: 900px) { .marque { margin-right: auto; } }
 
 /* ===================== ACCUEIL = LE MENU DU JEU EN 3D (index.html seulement : body.menu-3d) =====================
    Un canvas fixe rend la scène du menu Unity (assets/js/menu-scene.js) : ciel, mer, sous-marin jaune qui flotte.

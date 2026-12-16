@@ -1,11 +1,13 @@
 // Depth Blitz - site : langue FR/EN, reglages (config.js), jauge de profondeur, plancton lumineux.
+// Adresse tapée en http:// : on repasse en https:// (le réglage « Enforce HTTPS » de GitHub Pages fait la même chose, en mieux).
+if (location.protocol === "http:" && /(^|\.)depthblitz\.fr$/.test(location.hostname)) location.replace("https:" + location.href.slice(5));
 (function () {
   var cfg = window.DB_CONFIG || {};
   var root = document.documentElement;
 
   // ---------- langue ----------
   // Ordre : ?lang=en dans l'adresse (le jeu l'ajoute), puis le choix memorise, puis la langue du navigateur.
-  // Accueil, wiki et presse ont une adresse par langue (/ et /en/, voir .github/scripts/version_anglaise.py) : html[data-page] = langue
+  // Accueil et presse ont une adresse par langue (/ et /en/, voir .github/scripts/version_anglaise.py) : html[data-page] = langue
   // de la page, html[data-autre] = la meme page dans l'autre langue. Google recommande une adresse par langue : son robot se
   // presente en anglais, il lisait donc tout le site en anglais. Un robot n'est jamais envoye ailleurs : il lit la page demandee.
   function lire(s) { try { return window[s].getItem("db_lang"); } catch (e) { return null; } }
@@ -63,7 +65,7 @@
     if (b) b.addEventListener("click", function () {
       var l = lang === "fr" ? "en" : "fr";
       noter("localStorage", l); noter("sessionStorage", l);
-      if (page) return;   // accueil, wiki, presse : le bouton est un vrai lien vers l'autre adresse
+      if (page) return;   // accueil, presse : le bouton est un vrai lien vers l'autre adresse
       lang = l;
       applyLang(lang);
     });
@@ -120,7 +122,7 @@
     });
 
     // ---------- visuels de l'accueil : cases vides tant que config.js ne dit pas qu'ils sont prets ----------
-    var prets = { captures: !!cfg.capturesPretes, mondes: !!cfg.mondesPrets };
+    var prets = { captures: !!cfg.capturesPretes };
     document.querySelectorAll(".case[data-visuel]").forEach(function (c) {
       if (!prets[c.getAttribute("data-groupe")]) return;
       var im = new Image();

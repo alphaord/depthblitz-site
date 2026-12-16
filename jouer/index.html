@@ -2,6 +2,7 @@
 <html lang="fr" data-lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jouer à Depth Blitz</title>
   <meta name="db-title-fr" content="Jouer à Depth Blitz">
@@ -14,23 +15,17 @@
   <meta property="og:title" content="Jouer à Depth Blitz">
   <meta property="og:description" content="Plonge. Tire. Survis. Le jeu de tir roguelike sous-marin.">
   <meta property="og:image" content="https://depthblitz.fr/assets/img/og-image.jpg">
-  <link rel="icon" type="image/png" href="../assets/img/favicon-64.png?v=2">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/favicon-96.png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=2">
   <link rel="stylesheet" href="../assets/css/style.css?v=6">
-  <link rel="stylesheet" href="../assets/css/accueil.css?v=38">
-  <script src="../assets/js/config.js?v=9"></script>
+  <link rel="stylesheet" href="../assets/css/accueil.css?v=39">
+  <script src="../assets/js/config.js?v=12"></script>
   <!-- LIEN UNIQUE depthblitz.fr/jouer (vidéos, Discord, invitations du jeu, QR code du site) :
        iPhone/iPad -> App Store, Android -> Google Play, dès que le lien correspondant est rempli dans config.js.
        Sinon (ordinateur, ou avant la sortie) la page s'affiche avec les badges. -->
-  <script>
-    (function () {
-      var c = window.DB_CONFIG || {}, ua = navigator.userAgent || "";
-      var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      var cible = ios ? c.appStoreUrl : /Android/i.test(ua) ? c.playStoreUrl : "";
-      if (cible) location.replace(cible);
-    })();
-  </script>
-  <script src="../assets/js/site.js?v=10"></script>
+  <script src="../assets/js/jouer.js?v=1"></script>
+  <script src="../assets/js/site.js?v=11"></script>
 </head>
 <body class="accueil page-jouer">
   <div class="lumiere" aria-hidden="true"></div>
@@ -63,18 +58,5 @@
     <a class="decouvrir" href="../"><span lang="fr">Découvrir le jeu</span><span lang="en">Discover the game</span> →</a>
     <button class="lang" type="button">EN</button>
   </main>
-  <script>
-    (function () {
-      var code = (new URLSearchParams(location.search).get("c") || "").replace(/\D/g, "").slice(0, 12);
-      if (!code) return;
-      document.getElementById("code-ami-val").textContent = code;
-      document.getElementById("code-ami").hidden = false;
-      var b = document.getElementById("code-ami-copier");
-      b.addEventListener("click", function () {
-        var ok = function () { b.classList.add("copie"); setTimeout(function () { b.classList.remove("copie"); }, 1500); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok, function () {});
-      });
-    })();
-  </script>
 </body>
 </html>

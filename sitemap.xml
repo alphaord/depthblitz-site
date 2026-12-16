@@ -15,20 +15,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://depthblitz.fr/en/"/>
   </url>
   <url>
-    <loc>https://depthblitz.fr/wiki.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://depthblitz.fr/wiki.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://depthblitz.fr/en/wiki.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://depthblitz.fr/en/wiki.html"/>
-  </url>
-  <url>
-    <loc>https://depthblitz.fr/en/wiki.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://depthblitz.fr/wiki.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://depthblitz.fr/en/wiki.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://depthblitz.fr/en/wiki.html"/>
-  </url>
-  <url>
     <loc>https://depthblitz.fr/presse.html</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://depthblitz.fr/presse.html"/>
