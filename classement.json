@@ -1,5 +1,5 @@
 {
- "majLe": "2026-12-19T02:13:29Z",
+ "majLe": "2026-12-19T22:11:06Z",
  "actif": true,
  "monde": [
   {
@@ -20,14 +20,6 @@
   },
   {
    "rang": 3,
-   "pseudo": "Submarine_7491",
-   "record": 4859,
-   "sm": "classic",
-   "couleur": "#f7d705",
-   "yeux": "yeux_classiques"
-  },
-  {
-   "rang": 4,
    "pseudo": "ALP",
    "record": 4495,
    "sm": "classic",
@@ -35,7 +27,7 @@
    "yeux": "yeux_classiques"
   },
   {
-   "rang": 5,
+   "rang": 4,
    "pseudo": "Submarine_6202",
    "record": 1622,
    "sm": "ecto",
@@ -43,9 +35,17 @@
    "yeux": "yeux_classiques"
   },
   {
-   "rang": 6,
+   "rang": 5,
    "pseudo": "Submarine_9717",
    "record": 1305,
+   "sm": "classic",
+   "couleur": "#f7d705",
+   "yeux": "yeux_classiques"
+  },
+  {
+   "rang": 6,
+   "pseudo": "Submarine_7818",
+   "record": 345,
    "sm": "classic",
    "couleur": "#f7d705",
    "yeux": "yeux_classiques"
