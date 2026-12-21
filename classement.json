@@ -1,13 +1,13 @@
 {
- "majLe": "2026-12-19T22:11:06Z",
+ "majLe": "2026-12-21T18:58:54Z",
  "actif": true,
  "monde": [
   {
    "rang": 1,
    "pseudo": "ALPHAAAAA",
    "record": 7000,
-   "sm": "classic",
-   "couleur": "#f7d705",
+   "sm": "ecto",
+   "couleur": "#529acc",
    "yeux": "yeux_classiques"
   },
   {
