@@ -1,15 +1,14 @@
 {
- "majLe": "2026-12-24T10:39:56Z",
+ "majLe": "2026-12-27T00:51:11Z",
  "actif": true,
  "monde": [
   {
    "rang": 1,
    "pseudo": "ALPHAAAAA",
    "record": 7000,
-   "sm": "classic",
-   "couleur": "#eb241f",
-   "yeux": "yeux_classiques",
-   "motif": "cartes_classic"
+   "sm": "future",
+   "couleur": "#cb6779",
+   "yeux": "yeux_classiques"
   },
   {
    "rang": 2,
