@@ -16,7 +16,7 @@ const cadrage = (vw, vh) => {
   if (!ordi.matches) return { box: [0.05, (haut + 6) / vh, 0.95, Math.max(haut + 120, bas - 8) / vh], fill: [0.82, 0.94] };
   return { box: [0.3, 0.025, 0.7, Math.max(vh * 0.2, bas - 14) / vh], fill: [0.9, 0.97] };
 };
-import('./menu-scene.js?v=5')
+import('./menu-scene.js?v=7')
   .then(m => m.mountMenuScene(document.getElementById('scene-menu'), { framing: cadrage, coupe: true }))
   .catch(() => null);
 

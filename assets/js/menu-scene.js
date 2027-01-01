@@ -583,6 +583,14 @@ export async function mountMenuScene(canvas, opts = {}) {
   if (!gl) return null;
   const floatRT = !!gl.getExtension('EXT_color_buffer_float');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 01/01/2027 : bords lissés (MSAA 4x) sur la scène, sinon le sous-marin est crénelé sur téléphone
+  const colorFmt = floatRT ? gl.RGBA16F : gl.RGBA8;
+  let MSAA = 0;
+  try {
+    const s = gl.getInternalformatParameter(gl.RENDERBUFFER, colorFmt, gl.SAMPLES);
+    if (s && s.length) MSAA = Math.min(4, Math.max(...s));
+  } catch (e) { MSAA = 0; }
+  const anisoExt = gl.getExtension('EXT_texture_filter_anisotropic');
 
   // ---- chargement
   const img = name => new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = rej; i.src = new URL(name, BASE).href; });
@@ -675,18 +683,25 @@ export async function mountMenuScene(canvas, opts = {}) {
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-    const internal = alpha ? (srgb ? gl.SRGB8_ALPHA8 : gl.RGBA8) : (srgb ? gl.SRGB8 : gl.RGB8);
-    gl.texImage2D(gl.TEXTURE_2D, 0, internal, alpha ? gl.RGBA : gl.RGB, gl.UNSIGNED_BYTE, im);
+    // SRGB8 ne peut pas recevoir de mipmaps (format non « rendable ») : une texture sRGB à mipmaps passe en SRGB8_ALPHA8
+    const rgba = alpha || (srgb && opt.mips);
+    const internal = rgba ? (srgb ? gl.SRGB8_ALPHA8 : gl.RGBA8) : (srgb ? gl.SRGB8 : gl.RGB8);
+    gl.texImage2D(gl.TEXTURE_2D, 0, internal, rgba ? gl.RGBA : gl.RGB, gl.UNSIGNED_BYTE, im);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     const wrap = opt.repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE;
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    if (opt.mips) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_NEAREST); }
+    if (opt.mips) {
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, opt.fine ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR_MIPMAP_NEAREST);
+      if (opt.fine && anisoExt) gl.texParameterf(gl.TEXTURE_2D, anisoExt.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(anisoExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 1));
+    }
     else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     return t;
   }
   const T = {
-    hull: texImage(images[0], true, false),
+    // coque 2048 px réduite à l'écran : mipmaps + anisotrope, sinon elle scintille et se pixelise sur téléphone
+    hull: texImage(images[0], true, false, { mips: true, fine: true }),
     halo: texImage(images[1], true, false),
     streak: texImage(images[2], false, false, { repeat: true, mips: true }),
     cloud: texImage(images[3], true, true)
@@ -711,17 +726,35 @@ export async function mountMenuScene(canvas, opts = {}) {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
   // ---- cibles de rendu (HDR) à la taille de l'écran
-  let W = 0, H = 0, sceneFbo, sceneTex, sceneDepth, copyFbo, copyTex;
+  // drawFbo = là où la scène se dessine : le tampon MSAA s'il existe (résolu dans sceneTex avant l'étalonnage), sinon sceneFbo
+  let W = 0, H = 0, sceneFbo, sceneTex, sceneDepth = null, copyFbo, copyTex, msFbo = null, msColor = null, msDepth = null, drawFbo;
+  function freeMsaa() {
+    if (msFbo) { gl.deleteFramebuffer(msFbo); gl.deleteRenderbuffer(msColor); gl.deleteRenderbuffer(msDepth); }
+    msFbo = msColor = msDepth = null;
+  }
   function targets(w, h) {
-    if (sceneFbo) { gl.deleteFramebuffer(sceneFbo); gl.deleteTexture(sceneTex); gl.deleteRenderbuffer(sceneDepth); gl.deleteFramebuffer(copyFbo); gl.deleteTexture(copyTex); }
+    if (sceneFbo) { gl.deleteFramebuffer(sceneFbo); gl.deleteTexture(sceneTex); if (sceneDepth) gl.deleteRenderbuffer(sceneDepth); gl.deleteFramebuffer(copyFbo); gl.deleteTexture(copyTex); freeMsaa(); sceneDepth = null; }
     sceneTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, sceneTex);
-    gl.texStorage2D(gl.TEXTURE_2D, 1, floatRT ? gl.RGBA16F : gl.RGBA8, w, h);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, colorFmt, w, h);
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    sceneDepth = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, sceneDepth);
-    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h);
+    if (MSAA) {
+      msColor = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, msColor);
+      gl.renderbufferStorageMultisample(gl.RENDERBUFFER, MSAA, colorFmt, w, h);
+      msDepth = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, msDepth);
+      gl.renderbufferStorageMultisample(gl.RENDERBUFFER, MSAA, gl.DEPTH_COMPONENT24, w, h);
+      msFbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, msFbo);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, msColor);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, msDepth);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) { freeMsaa(); MSAA = 0; }
+    }
     sceneFbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, sceneFbo);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, sceneTex, 0);
-    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, sceneDepth);
+    if (!MSAA) {
+      sceneDepth = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, sceneDepth);
+      gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, sceneDepth);
+    }
+    drawFbo = MSAA ? msFbo : sceneFbo;
     copyTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, copyTex);
     gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, w, h);
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
@@ -860,7 +893,7 @@ export async function mountMenuScene(canvas, opts = {}) {
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   // ---- état
-  let vw = 1, vh = 1, aspect = 1, shift = [0, 0], scale = 1, zoom = 1;
+  let vw = 1, vh = 1, aspect = 1, shift = [0, 0], scale = 1, zoom = 1, scaleCap = Infinity;
   let scrollY0 = 0, pointer = null, pointerTouch = false, pointerAt = -99;
   let mood = 'idle', moodStart = 0, nextBlink = 1.2, blinkStart = -9, nextGaze = 1.5;
   const gaze = { x: 0, y: 0 }, gazeT = { x: 0, y: 0 };
@@ -900,10 +933,13 @@ export async function mountMenuScene(canvas, opts = {}) {
   function fovNow() { return 2 * Math.atan(Math.tan((COUPE ? CP.fov : FOV) * DEG / 2) * (aspect < 9 / 16 ? (9 / 16) / aspect : 1) / zoom) / DEG; }
   function resize() {
     vw = Math.max(1, innerWidth); vh = Math.max(1, innerHeight); aspect = vw / vh;
+    // définition de l'écran (plafond 2 : au-delà l'œil ne voit plus la différence). Elle ne baisse que si l'appareil
+    // n'arrive plus à suivre (scaleCap, posé par la mesure des images : adapt()), jamais sous 1 pixel par pixel CSS.
+    // Avant le 01/01/2027 : 0,8 × l'écran partout, d'où un sous-marin flou et pixelisé sur téléphone.
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    scale = Math.max(1, dpr * 0.8);
+    scale = Math.max(Math.min(1, dpr), Math.min(dpr, scaleCap));
     const w = Math.round(vw * scale), h = Math.round(vh * scale);
-    canvas.width = w; canvas.height = h;
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     if (w !== W || h !== H) targets(w, h);
     // cadrage (décentrage + zoom, la caméra ne tourne pas) : soit le sous-marin au point voulu de l'écran,
     // soit sa partie hors de l'eau remplit une zone de l'écran (box : x0, y0, x1, y1 en fractions, y vers le bas ;
@@ -986,18 +1022,72 @@ export async function mountMenuScene(canvas, opts = {}) {
   addEventListener('pointermove', onMove, { passive: true });
   addEventListener('pointermove', onHover, { passive: true });
   addEventListener('pointerdown', onDown, { passive: true });
-  addEventListener('resize', () => { resize(); kick(); });
+  addEventListener('resize', () => { perf.hold = 1; resize(); kick(); });
   addEventListener('scroll', () => kick(), { passive: true });
+
+  // ---- définition adaptative (01/01/2027) : durée moyenne des images, par tranches d'une seconde.
+  // Sous ~45 images/s : un cran plus bas (définition -15 % ; au plancher de 1 pixel par pixel CSS, le lissage MSAA
+  // saute en dernier). Après quelques secondes à 60 : un cran plus haut ; si ça retombe aussitôt, l'essai suivant
+  // attend deux fois plus. 30 images/s bien réguliers : soit la cadence est imposée (économie d'énergie), soit
+  // l'appareil est juste trop lent (l'image attend la 2e synchro) : on essaie un cran plus bas ; si rien ne change,
+  // on remet la définition et on ne retente que plus tard (30 s, puis 60, 120, 240).
+  const perf = { n: 0, sum: 0, dur: 0, at30: 0, good: 0, wait: 4, up: -99, hold: 1.5, probe: null, nextProbe: 0, probeWait: 30 };
+  function lower(floor) {
+    if (scale > floor + 0.01) scaleCap = Math.max(floor, scale * 0.85);
+    else if (MSAA) { MSAA = 0; W = 0; }   // W = 0 : les cibles sont refaites sans tampon multi-échantillons
+    else return false;
+    resize(); perf.hold = 0.5;
+    return true;
+  }
+  function adapt(ms) {
+    if (reduce) return;
+    if (!(ms > 0) || ms > 250) { perf.n = perf.sum = perf.dur = perf.at30 = 0; return; }
+    if (perf.hold > 0) { perf.hold -= ms / 1000; return; }
+    perf.n++; perf.sum += ms; perf.dur += ms; if (Math.abs(ms - 33.3) < 4) perf.at30++;
+    if (perf.dur < 1000) return;
+    const avg = perf.sum / perf.n, steady30 = perf.at30 >= perf.n * 0.85;
+    perf.n = perf.sum = perf.dur = perf.at30 = 0;
+    const dpr = Math.min(devicePixelRatio || 1, 2), floor = Math.min(1, dpr);
+    if (steady30) {
+      perf.good = 0;
+      if (perf.probe) {   // un cran plus bas n'a rien changé : cadence imposée, on remet comme avant
+        const p = perf.probe; perf.probe = null;
+        scaleCap = p.cap; if (p.msaa !== MSAA) { MSAA = p.msaa; W = 0; }
+        perf.nextProbe = now + perf.probeWait; perf.probeWait = Math.min(240, perf.probeWait * 2);
+        resize(); perf.hold = 0.5;
+      } else if (now - perf.up < 3) {   // la montée vient de faire tomber à 30 : on redescend
+        perf.wait = Math.min(32, perf.wait * 2); lower(floor);
+      } else if (now >= perf.nextProbe) {   // essai franc (≈ 2 crans) ; s'il rend 60, la remontée retrouve le bon réglage
+        const p = { cap: scaleCap, msaa: MSAA };
+        if (scale > floor + 0.01) { scaleCap = Math.max(floor, scale * 0.7); resize(); perf.hold = 0.5; perf.probe = p; }
+        else if (lower(floor)) perf.probe = p;
+      }
+      return;
+    }
+    perf.probe = null;   // l'essai a donné plus que 30 images/s (ou aucun essai en cours) : on garde
+    if (avg > 22) {
+      perf.good = 0;
+      if (now - perf.up < 3) perf.wait = Math.min(32, perf.wait * 2);
+      lower(floor);
+    } else if (avg < 18.5) {
+      if (scale < dpr - 0.01 && ++perf.good >= perf.wait) {
+        perf.good = 0; perf.up = now;
+        scaleCap = scale * 1.15 >= dpr - 0.01 ? Infinity : scale * 1.15; resize(); perf.hold = 0.5;
+      }
+    } else perf.good = 0;
+  }
 
   // ---- rendu d'une image
   const u = (prog, name) => prog.u(name);
   function frame(tms) {
     raf = 0;
-    const dt = Math.min(0.05, Math.max(0, (tms - last) / 1000));
+    const rawMs = tms - last;
+    const dt = Math.min(0.05, Math.max(0, rawMs / 1000));
     last = tms;
     now = (tms - t0) / 1000;
     const t = reduce ? frozenT : now + 6;   // temps « Unity » (les vagues, le ciel)
     if (!reduce) raf = requestAnimationFrame(frame);
+    adapt(rawMs);
 
     // regard : le pointeur (souris), sinon des coups d'œil au hasard comme au menu
     const s = scrollY / vh;
@@ -1081,7 +1171,7 @@ export async function mountMenuScene(canvas, opts = {}) {
     }
 
     // 2. scène opaque (coque, moyeu, pales)
-    gl.bindFramebuffer(gl.FRAMEBUFFER, sceneFbo);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, drawFbo);
     gl.viewport(0, 0, W, H);
     gl.clearColor(clearLin[0], clearLin[1], clearLin[2], 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -1129,9 +1219,9 @@ export async function mountMenuScene(canvas, opts = {}) {
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null);
 
     // copie de la profondeur opaque (_CameraDepthTexture) pour l'écume de l'eau
-    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, sceneFbo); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, copyFbo);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, drawFbo); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, copyFbo);
     gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.DEPTH_BUFFER_BIT, gl.NEAREST);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, sceneFbo);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, drawFbo);
 
     // 3. transparents, dans l'ordre d'Unity : ciel, nuages, bande du hublot, mer, visage, lampe
     gl.depthMask(false); gl.disable(gl.CULL_FACE);
@@ -1281,6 +1371,10 @@ export async function mountMenuScene(canvas, opts = {}) {
 
     // 4. étalonnage (saturation x2) et sortie sRGB
     gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
+    if (MSAA) {   // bords lissés : les 4 échantillons fondus dans sceneTex
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, msFbo); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, sceneFbo);
+      gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.useProgram(P.post.p);
